@@ -2,7 +2,7 @@
 
 **Overall status:** Portfolio (60 works), services and catalogue, homepage, blog and global content managed in Sanity and live on the hosted preview; no price figures outside the Policandre catalogue (price wording allowed since v6.3, no automatic blocker)
 **Current phase:** Phase 7 done 2026-11-05; design v6 "Clarity" locked 2026-11-17 (v6.2 release candidate); v6 phase V0 (gap list, schema reconciliation) done and approved 2026-11-17; V1–V7 done 2026-11-18; v6.3 pass (phase V8): V8.0 (no price blocker) and V8.1 (Uși: five copper models, doors at scale; content written 2026-11-21) done 2026-11-21, V8.2 (Works wall + fixed shelf) done 2026-11-23, local commits; Studio price-validation removal waits for a deploy OK — see [design-plan](design-plan.md) and [handoff](handoff.md)
-**Last updated:** 2026-11-23
+**Last updated:** 2026-11-24
 
 ## Accepted decisions
 
@@ -154,6 +154,13 @@ These items do not block completing the rest of Phase 0.
   `--webpack` workaround is no longer required.
 
 ## Change log
+
+### 2026-11-24 (new works 2026, parked)
+
+- Scanned the 16 folders in `2026+ assets/lucrari noi PB 2026`; plan,
+  inventory and client questions in [new-works-2026-plan.md](new-works-2026-plan.md).
+  Parked until the client answers. No Sanity write. Added
+  `scripts/contact-sheets.mjs` (sampled contact sheet per work folder).
 
 ### 2026-11-23 (v6.3, V8.2 Works)
 
