@@ -1,7 +1,8 @@
-# New works 2026: import plan (parked)
+# New works 2026: import plan
 
-**Status:** resumed 2026-11-29 (user). Parked 2026-11-24 waiting for the
-client; nothing written to Sanity yet.
+**Status:** the 11 clear works are **published** (2026-11-29, user's OK at each
+step); the 5 unclear folders still wait for the client. See “Done 2026-11-29”
+below. Parked 2026-11-24, resumed 2026-11-29.
 
 **Scope decided 2026-11-29 (user):** import the 11 clear works; **ignore** the
 unclear folders *75 Prinderi reședința Patriarhiei*, *79 Skopje*, *82 Tei*,
@@ -99,3 +100,34 @@ Not in scope: `PB Video 2026` (videos go on YouTube, then their links on the wor
    description. Each write and the publish need the user's OK.
 4. Check the wall and the Project panel at 1440 and 390; update
    `docs/migration-status.md` and `docs/handoff.md`; local commit, push only on OK.
+
+## Done 2026-11-29
+
+- **Shortlist** `scripts/new-works-shortlist.mjs` (exact + near-duplicates by
+  dHash, sharpest kept; candidates and sheets in `.migration/new-works-2026/`).
+- **Picks** (user's OK): `scripts/new-works-2026-picks.mjs`, written up with
+  alt text in [v8-new-works-picks.md](v8-new-works-picks.md); sheets by
+  `scripts/new-works-picks-sheets.mjs`. 201 photos, 12–21 per work.
+- **Countries** (user's OK): Italy (IT) added (Studio list, dictionaries, map
+  point, `lib/works.ts`, “Italia” label on the Hartă drawing; not on the
+  homepage map story, which has one hand-placed card per country). GR reads
+  **“Grecia”** everywhere; only the empty homepage card keeps “Muntele Athos”.
+  Map points by locality for Chiari, Barcelona and Zavorda. Studio commit
+  `6ef1aba`, deployed from a clean worktree of that commit (the Studio working
+  tree holds another session's uncommitted price-validation removal, not deployed).
+- **Import** `scripts/v8-new-works.mts`: dataset export
+  `.migration/backups/2026-11-29-before-new-works-2026.tar.gz` (146 documents;
+  this CLI leaves image-asset records out), drafts `drafts.new2026-<id>`, then
+  published as `new2026-<id>`: smeu, viile, cluj, zavorda, horos, barcelona,
+  brescia, manastur, nechit, targoviste, arges (60 → 71 projects).
+- **Checked** on a production build at 1440 and 390: the walls lead with the new
+  works, Project panels (Nechit, Brescia, Zavorda), Hartă rows and labels.
+
+### Open
+
+- Client: real names, the 8 questions above, the 5 unclear folders, Argeș year
+  (folder says 2026, photos 2025), bell types for Smeu and Barcelona.
+- CMS copy (needs the user's OK): the homepage countries figure (“5 țări …
+  Grecia (Muntele Athos)”, now 6 with Italy) and the works lead (“Peste 60 de
+  lucrări … la Muntele Athos”; now 71).
+- Italy has no outline on the map drawing and no homepage map-story card.

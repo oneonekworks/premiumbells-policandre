@@ -1,8 +1,8 @@
 # Migration Status
 
-**Overall status:** Portfolio (60 works), services and catalogue, homepage, blog and global content managed in Sanity and live on the hosted preview; no price figures outside the Policandre catalogue (price wording allowed since v6.3, no automatic blocker)
+**Overall status:** Portfolio (71 works: 11 new 2026 works added 2026-11-29), services and catalogue, homepage, blog and global content managed in Sanity and live on the hosted preview; no price figures outside the Policandre catalogue (price wording allowed since v6.3, no automatic blocker)
 **Current phase:** Phase 7 done 2026-11-05; design v6 "Clarity" locked 2026-11-17 (v6.2 release candidate); v6 phase V0 (gap list, schema reconciliation) done and approved 2026-11-17; V1–V7 done 2026-11-18; v6.3 pass (phase V8): V8.0 (no price blocker) and V8.1 (Uși: five copper models, doors at scale; content written 2026-11-21) done 2026-11-21, V8.2 (Works wall + fixed shelf) done 2026-11-23, local commits; Studio price-validation removal waits for a deploy OK — see [design-plan](design-plan.md) and [handoff](handoff.md)
-**Last updated:** 2026-11-24
+**Last updated:** 2026-11-29
 
 ## Accepted decisions
 
@@ -154,6 +154,14 @@ These items do not block completing the rest of Phase 0.
   `--webpack` workaround is no longer required.
 
 ## Change log
+
+### 2026-11-29 (new works 2026, published)
+
+- 11 clear works from `lucrari noi PB 2026` published as `new2026-<id>`
+  (201 photos, ≤ 21 each, Romanian alt, provisional titles and summaries);
+  Italy (IT) added and GR relabelled “Grecia” (Studio `6ef1aba` deployed).
+  Export before the write: `.migration/backups/2026-11-29-before-new-works-2026.tar.gz`.
+  Details and what is open: [new-works-2026-plan.md](new-works-2026-plan.md).
 
 ### 2026-11-24 (new works 2026, parked)
 
