@@ -1,7 +1,15 @@
 # New works 2026: import plan (parked)
 
-**Status:** parked 2026-11-24, waiting for the client's answers (questions
-below). Nothing written to Sanity, no code changed. Resume from this file.
+**Status:** resumed 2026-11-29 (user). Parked 2026-11-24 waiting for the
+client; nothing written to Sanity yet.
+
+**Scope decided 2026-11-29 (user):** import the 11 clear works; **ignore** the
+unclear folders *75 Prinderi reședința Patriarhiei*, *79 Skopje*, *82 Tei*,
+*84 Tulghes Oinacu* and *drive-download-…* (RAW) until the client answers.
+Use the provisional titles below (the client corrects names later); Smeu =
+one work; bell types only where the photos make them clear. Brescia needs
+Italy (IT) as a new country (Studio change + deploy with the user's OK);
+Zavorda needs the Greece label decision below.
 
 **Task (user, 2026-11-24):** add the new works in
 `/Users/amanoila/Dev/premiumbells/2026+ assets/lucrari noi PB 2026/` to
