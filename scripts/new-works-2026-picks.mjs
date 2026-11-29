@@ -107,7 +107,7 @@ export const WORKS = [
     ],
   },
   {
-    id: 'zavorda', title: 'Mănăstirea Zavorda, Grecia', category: 'Clopote', country: 'GR', year: 2024, bellTypes: ['fara-balans'],
+    id: 'zavorda', title: 'Mănăstirea Zavorda, Grecia', category: 'Clopote', locality: 'Zavorda', country: 'GR', year: 2024, bellTypes: ['fara-balans'],
     description: 'Clopote noi, fără balans, montate în clopotnița de piatră a mănăstirii, deasupra lacului.',
     photos: [
       zEd('4B6A2502.jpg', 'Clopotul în arcada clopotniței de piatră'),
@@ -159,7 +159,7 @@ export const WORKS = [
     ],
   },
   {
-    id: 'barcelona', title: 'Biserica Sfântul Gheorghe, Barcelona', category: 'Clopote', country: 'ES', year: 2024,
+    id: 'barcelona', title: 'Biserica Sfântul Gheorghe, Barcelona', category: 'Clopote', locality: 'Barcelona', country: 'ES', year: 2024,
     description: 'Clopote noi, cu icoana Sfântului Gheorghe, montate în turnul de cărămidă al bisericii, cu clopotar electronic.',
     photos: [
       bB('DSCF9282.jpg', 'Clopotele noi în turnul de cărămidă'),
@@ -184,7 +184,7 @@ export const WORKS = [
     ],
   },
   {
-    id: 'brescia', title: 'Chiari, Brescia', category: 'Policandre', locality: 'Chiari', country: 'IT', year: 2025,
+    id: 'brescia', title: 'Chiari, Brescia', category: 'Policandre', locality: 'Chiari', county: 'Brescia', country: 'IT', year: 2025,
     description: 'Policandru din alamă aurită pentru biserica ortodoxă din Chiari, montat în fața catapetesmei.',
     photos: [
       brescia('P1000336.JPG', 'Policandrul în fața catapetesmei'),

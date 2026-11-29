@@ -57,7 +57,7 @@ function CrossIcon({className = ''}: {className?: string}) {
  * on the server. While a project is open over the wall (its address is a
  * project path) the wall keeps the last list state.
  */
-export function WorksBrowser({works, categories, base, initial, lang, t, countries, athos, projects, children}: {
+export function WorksBrowser({works, categories, base, initial, lang, t, countries, projects, children}: {
   works: BrowserWork[];
   categories: BrowserCategory[];
   /** The Works path in this language (`/lucrarile-noastre`). */
@@ -66,7 +66,6 @@ export function WorksBrowser({works, categories, base, initial, lang, t, countri
   lang: Lang;
   t: T;
   countries: Record<string, string>;
-  athos: string;
   /** Plural forms for "60 de lucrări". */
   projects: readonly string[];
   /** The hero, rendered on the server. */
@@ -93,7 +92,7 @@ export function WorksBrowser({works, categories, base, initial, lang, t, countri
   const inView = useMemo(() => filterWorks(works, state, categories, countries, {place: false}), [works, state, categories, countries]);
   const matches = useMemo(() => filterWorks(works, state, categories, countries), [works, state, categories, countries]);
   const shown = matches.slice(0, visibleCount(state.page));
-  const rows = useMemo(() => placeRows(inView, countries, athos), [inView, countries, athos]);
+  const rows = useMemo(() => placeRows(inView, countries), [inView, countries]);
   const placeName = state.place ? [...rows.romania, ...rows.abroad].find((row) => samePlace(row.place, state.place))?.name
     ?? (state.place.kind === 'tara' ? countries[state.place.value.toUpperCase()]?.split(' · ')[0] : state.place.value) : null;
 

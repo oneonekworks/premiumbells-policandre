@@ -56,7 +56,7 @@ export type WorkLike = {
 export const FIRST_PAGE = 23;
 export const PAGE_STEP = 24;
 export const SEARCH_MAX = 80;
-const countries = ['ro', 'md', 'es', 'be', 'gr'];
+const countries = ['ro', 'md', 'es', 'be', 'gr', 'it'];
 
 const single = (value: string | string[] | undefined | null) => (typeof value === 'string' ? value : '');
 
@@ -219,7 +219,7 @@ export const MAP_SLOT = 3;
 export type PlaceRow = {place: Place; name: string; count: number};
 
 /** România by county (alphabetical), then the countries abroad, with counts. */
-export function placeRows(works: WorkLike[], countryNames: Record<string, string>, athos: string): {romania: PlaceRow[]; abroad: PlaceRow[]} {
+export function placeRows(works: WorkLike[], countryNames: Record<string, string>): {romania: PlaceRow[]; abroad: PlaceRow[]} {
   const rows = new Map<string, PlaceRow>();
   for (const work of works) {
     const place = placeOf(work);
@@ -227,7 +227,7 @@ export function placeRows(works: WorkLike[], countryNames: Record<string, string
     const key = `${place.kind}:${place.value}`;
     const name = place.kind === 'judet'
       ? work.location!.county!.trim()
-      : place.value === 'gr' ? athos : countryNames[place.value.toUpperCase()]?.split(' · ')[0] ?? place.value;
+      : countryNames[place.value.toUpperCase()]?.split(' · ')[0] ?? place.value;
     const row = rows.get(key);
     rows.set(key, {place, name: row?.name ?? name, count: (row?.count ?? 0) + 1});
   }

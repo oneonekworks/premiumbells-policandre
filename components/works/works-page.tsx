@@ -62,7 +62,7 @@ export async function WorksPage({lang, category, searchParams, panel}: {
   return (
     <div className="v6-page mood-subtle">
       <WorksBrowser works={works.map((work) => toBrowser(work, lang))} categories={categories} base={localizedHref(lang, worksPath)}
-        initial={initial} lang={lang} t={t} countries={dictionary.countries} athos={dictionary.home6.athos}
+        initial={initial} lang={lang} t={t} countries={dictionary.countries}
         projects={dictionary.portfolio.projects}>
         <h1 className="sr-only">{t.title}</h1>
       </WorksBrowser>

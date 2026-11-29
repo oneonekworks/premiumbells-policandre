@@ -52,12 +52,12 @@ const countryOf = (work: Project) => (work.location?.country ?? 'RO') as MapCoun
 
 function choosePins(works: Project[], dictionary: Dictionary): Pin[] {
   const t = dictionary.home6;
-  const name = (country: MapCountry) => (country === 'GR' ? t.athos : dictionary.countries[country]);
+  const name = (country: MapCountry) => dictionary.countries[country];
   const toPin = (work: Project): Pin => {
     const country = countryOf(work);
     const place = country === 'RO'
       ? [work.categoryTitle, work.location?.county].filter(Boolean).join(' · ')
-      : country === 'GR' ? t.athos : [name(country), work.location?.locality ?? t.locality].join(' · ');
+      : [name(country), work.location?.locality ?? t.locality].join(' · ');
     return {
       key: work._id, country, title: work.title ?? '', line: place,
       metal: craftMetal(work.craft), lonLat: placeLonLat(work.location ?? {}), project: work,
@@ -168,7 +168,7 @@ export function HomeMapStory({section, works, places, lang, dictionary}: {
 
   const counts = new Map<string, number>();
   for (const place of places) counts.set(place.country ?? 'RO', (counts.get(place.country ?? 'RO') ?? 0) + 1);
-  const countryName = (country: MapCountry) => (country === 'GR' ? t.athos : dictionary.countries[country]);
+  const countryName = (country: MapCountry) => dictionary.countries[country];
   const rows = mapCountries.map((country) => {
     const count = counts.get(country) ?? 0;
     return {

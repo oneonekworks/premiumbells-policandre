@@ -23,7 +23,7 @@ const ro = {
   menu: {open: 'Deschide meniul', close: 'Închide meniul', title: 'Meniu', quickContact: 'Contact rapid'},
   contact: {call: 'Sunați-ne', email: 'Scrieți-ne', heading: 'Contact'},
   language: {label: 'Limba', ro: 'Română', en: 'English', switchTo: 'Switch to English'},
-  countries: {RO: 'România', MD: 'Moldova', ES: 'Spania', BE: 'Belgia', GR: 'Grecia · Muntele Athos'},
+  countries: {RO: 'România', MD: 'Moldova', ES: 'Spania', BE: 'Belgia', GR: 'Grecia', IT: 'Italia'},
   portfolio: {
     categories: 'Categorii de lucrări',
     projects: ['lucrare', 'lucrări', 'de lucrări'],
@@ -159,7 +159,7 @@ const ro = {
   },
   works6: {
     title: 'Lucrările noastre',
-    lead: 'Parohii, mănăstiri și catedrale: {works}, din România până la Muntele Athos, din care {bells}.',
+    lead: 'Parohii, mănăstiri și catedrale: {works}, din România până în Grecia, din care {bells}.',
     bellTowers: ['clopotniță', 'clopotnițe', 'de clopotnițe'],
     all: 'Toate',
     crafts: {policandre: 'Policandre', clopote: 'Clopote', 'iconostase-usi': 'Iconostase și uși', reconditionari: 'Recondiționări'},
@@ -263,7 +263,7 @@ const en: Dictionary = {
   menu: {open: 'Open menu', close: 'Close menu', title: 'Menu', quickContact: 'Quick contact'},
   contact: {call: 'Call us', email: 'Email us', heading: 'Contact'},
   language: {label: 'Language', ro: 'Română', en: 'English', switchTo: 'Treceți la română'},
-  countries: {RO: 'Romania', MD: 'Moldova', ES: 'Spain', BE: 'Belgium', GR: 'Greece · Mount Athos'},
+  countries: {RO: 'Romania', MD: 'Moldova', ES: 'Spain', BE: 'Belgium', GR: 'Greece', IT: 'Italy'},
   portfolio: {
     categories: 'Work categories',
     projects: ['project', 'projects', 'projects'],
@@ -396,7 +396,7 @@ const en: Dictionary = {
   },
   works6: {
     title: 'Our work',
-    lead: 'Parishes, monasteries and cathedrals: {works}, from Romania to Mount Athos, {bells} among them.',
+    lead: 'Parishes, monasteries and cathedrals: {works}, from Romania to Greece, {bells} among them.',
     bellTowers: ['bell tower', 'bell towers', 'bell towers'],
     all: 'All',
     crafts: {policandre: 'Chandeliers', clopote: 'Bells', 'iconostase-usi': 'Iconostases and doors', reconditionari: 'Restorations'},

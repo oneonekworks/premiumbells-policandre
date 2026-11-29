@@ -62,10 +62,10 @@ const counties: Record<string, [number, number]> = {
 
 // Works abroad, by locality; then one point per country.
 const localities: Record<string, [number, number]> = {
-  Chișinău: [28.86, 47.01], Lleida: [0.62, 41.62],
+  Chișinău: [28.86, 47.01], Lleida: [0.62, 41.62], Barcelona: [2.17, 41.39], Zavorda: [21.45, 40.3], Chiari: [9.93, 45.53],
 };
 const countries: Record<string, [number, number]> = {
-  MD: [28.86, 47.01], ES: [0.62, 41.62], BE: [4.35, 50.85], GR: [24.33, 40.16],
+  MD: [28.86, 47.01], ES: [0.62, 41.62], BE: [4.35, 50.85], GR: [24.33, 40.16], IT: [9.93, 45.53],
 };
 
 export type MapPlace = {country?: string | null; county?: string | null; locality?: string | null};
@@ -78,6 +78,6 @@ export function placeLonLat({country, county, locality}: MapPlace): [number, num
   return null;
 }
 
-/** The countries of the map story, in list order; GR is shown as Mount Athos. */
+/** The countries of the homepage map story (one hand-placed card each), in list order; an empty GR card reads Mount Athos. IT is placed on the Works map only. */
 export const mapCountries = ['RO', 'MD', 'ES', 'BE', 'GR'] as const;
 export type MapCountry = (typeof mapCountries)[number];

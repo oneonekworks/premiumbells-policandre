@@ -12,9 +12,9 @@ import type {BrowserWork} from './work-tile';
 type T = Dictionary['works6'];
 
 // Country names on the drawings, from the homepage map story.
-const countryLabels: {country: (typeof mapCountries)[number]; at: [number, number]; anchor?: 'start'}[] = [
+const countryLabels: {country: (typeof mapCountries)[number] | 'IT'; at: [number, number]; anchor?: 'start'}[] = [
   {country: 'RO', at: [1010, 347.6]}, {country: 'MD', at: [1096, 262], anchor: 'start'},
-  {country: 'ES', at: [414.3, 515.5]}, {country: 'BE', at: [633.3, 290]}, {country: 'GR', at: [975.5, 534.7]},
+  {country: 'ES', at: [414.3, 515.5]}, {country: 'BE', at: [633.3, 290]}, {country: 'GR', at: [975.5, 534.7]}, {country: 'IT', at: [765, 443]},
 ];
 
 /**
