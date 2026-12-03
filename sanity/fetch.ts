@@ -5,7 +5,8 @@ import {client} from './client';
 
 // Backup refresh in case a publish webhook is missed; the webhook revalidates
 // tags immediately (app/api/revalidate).
-const REVALIDATE_SECONDS = 3600;
+// Inlined by next.config.ts: an hour, or a minute on Netlify branch deploys (no webhook there).
+const REVALIDATE_SECONDS = Number(process.env.CONTENT_REVALIDATE_SECONDS) || 3600;
 
 // Local review of unpublished drafts (docs/design-plan.md, phase C): with
 // SANITY_PREVIEW_DRAFTS=1 on this machine, reads use the drafts perspective

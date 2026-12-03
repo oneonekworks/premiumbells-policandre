@@ -112,7 +112,8 @@ Before implementing framework features, consult the versioned documentation in
 #### Implemented (2026-10-31)
 
 Every published read goes through `sanityFetch()` (`sanity/fetch.ts`), which
-caches it with `next: {tags, revalidate: 3600}`; the hourly refresh is only a
+caches it with `next: {tags, revalidate: 3600}` (60 on Netlify branch deploys,
+which the publish webhook does not reach; `next.config.ts`); the hourly refresh is only a
 backup for a missed webhook. Loaders in `sanity/portfolio.ts` are wrapped in
 React `cache()` so a page and its metadata share one read. Tags
 (`sanity/cache-tags.ts`; every read also carries `sanity`):

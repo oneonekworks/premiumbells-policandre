@@ -197,6 +197,7 @@ export const SITE_QUERY = defineQuery(`{
     "address": ${localized('address')}, "tagline": ${fallback('tagline')},
     "social": social[]{_key, network, url},
     "responseTime": ${localized('responseTime')},
+    "credit": credit{"text": ${localized('text')}, name, url},
     "showroom": showroom{town, street, postcode, mapsUrl, wazeUrl, photo{${imageFields}}},
     "partnersLink": partnersLink{${linkFields}},
     "seo": defaultSeo{"title": ${localized('metaTitle')}, "description": ${localized('metaDescription')}, shareImage{${imageFields}}}

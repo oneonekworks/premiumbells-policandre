@@ -68,6 +68,14 @@ export function PhoneV6Icon(props: IconProps) {
   );
 }
 
+export function MailIcon(props: IconProps) {
+  return (
+    <Outline strokeWidth={1.8} {...props}>
+      <path d="M4 6h16v12H4zM4 7l8 6 8-6" />
+    </Outline>
+  );
+}
+
 /** Two-line menu glyph of the v6 phone header. */
 export function MenuV6Icon(props: IconProps) {
   return (

@@ -4,7 +4,7 @@ import type {Dictionary} from '@/lib/i18n/dictionaries';
 import {localizedHref, type Lang} from '@/lib/i18n/routing';
 import type {Shell, ShellLink} from '@/lib/shell';
 import {BottomBar} from './bottom-bar';
-import {ArrowV6Icon, FacebookIcon, InstagramIcon, PhoneV6Icon, PinIcon, YouTubeIcon} from './icons';
+import {ArrowV6Icon, FacebookIcon, InstagramIcon, MailIcon, PhoneV6Icon, PinIcon, YouTubeIcon} from './icons';
 import {LanguageToggle} from './language-switcher';
 import {Logo} from './logo';
 
@@ -40,6 +40,8 @@ export function SiteFooter({lang, dictionary, shell}: {lang: Lang; dictionary: D
   const mapsHref = showroom.mapsUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   const wazeHref = showroom.wazeUrl ?? `https://waze.com/ul?q=${encodeURIComponent(`${showroom.street}, ${showroom.town}`)}&navigate=yes`;
   const offerNote = shell.responseTime ? footer.offerNote.replace('[X] zile lucrătoare', shell.responseTime).replace('[X] working days', shell.responseTime) : footer.offerNote;
+  // The ♥ in the text is drawn as the gold heart.
+  const [creditBefore, creditAfter] = shell.credit.text.split(/[♥❤]\uFE0F?/, 2);
   const legal = [
     `© ${new Date().getFullYear()} ${company.legalName}`,
     `CUI ${company.cui}`,
@@ -102,8 +104,8 @@ export function SiteFooter({lang, dictionary, shell}: {lang: Lang; dictionary: D
                 <PhoneV6Icon className="size-4" />{company.phone.display}
               </a>
               <a href={`mailto:${company.email}`}
-                className="order-3 mt-1 flex min-h-11 w-fit items-center break-all text-[0.9375rem] font-medium text-teal-tint underline underline-offset-[5px] md:mt-0 md:min-h-9 md:font-normal md:text-on-dark md:no-underline md:hover:underline">
-                <span className="md:hidden">{offer.write}:&nbsp;</span>{company.email}
+                className="order-3 mt-1 flex min-h-11 w-fit items-center break-all text-[0.9375rem] font-medium text-teal-tint underline underline-offset-[5px] md:mt-0 md:min-h-9 md:pl-4.5 md:font-normal md:text-on-dark md:no-underline md:hover:underline">
+                <MailIcon className="mr-2 size-4 flex-none max-md:hidden" /><span className="md:hidden">{offer.write}:&nbsp;</span>{company.email}
               </a>
               <p className="order-3 mt-1.5 max-w-[240px] text-[0.8125rem] leading-normal text-on-dark-soft max-md:max-w-none">{offerNote}</p>
               <a href={shell.partners} className={`${link} order-6 mt-1 gap-1 md:mt-2.5`}>
@@ -116,12 +118,12 @@ export function SiteFooter({lang, dictionary, shell}: {lang: Lang; dictionary: D
             <p className="hidden text-[0.8125rem] leading-normal text-on-dark-soft md:block">{legal}</p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 max-md:w-full max-md:justify-between">
               <p className="inline-flex items-center gap-1.5 text-[0.8125rem] text-on-dark-soft">
-                {footer.credit}
-                <svg width="12" height="12" viewBox="0 0 24 24" role="img" aria-label={footer.creditHeart} className="flex-none text-focus-on-dark">
+                {creditBefore.trim()}
+                {creditAfter !== undefined && <svg width="12" height="12" viewBox="0 0 24 24" role="img" aria-label={footer.creditHeart} className="flex-none text-focus-on-dark">
                   <path fill="currentColor" d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" />
-                </svg>
-                {footer.creditBy}
-                <a href="https://11k.io" target="_blank" rel="noopener" className="inline-flex min-h-10 items-center font-semibold text-on-dark hover:underline hover:underline-offset-4">11k.io</a>
+                </svg>}
+                {creditAfter?.trim()}
+                <a href={shell.credit.href} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center font-semibold text-on-dark hover:underline hover:underline-offset-4">{shell.credit.name}</a>
               </p>
               <span className="flex items-center gap-2">
                 <LanguageToggle current={lang} names={dictionary.language} missing={shell.missingPaths} variant="footer" />

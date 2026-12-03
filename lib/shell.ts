@@ -57,6 +57,8 @@ export type Shell = {
   showroom: {town: string; street: string; postcode: string; photo: SanityImageValue | null; mapsUrl: string | null; wazeUrl: string | null};
   /** "… primiți oferta în [X] zile lucrătoare": null keeps the [X] placeholder. */
   responseTime: string | null;
+  /** "Realizat cu ♥ de 11k.io": siteSettings.credit, else the dictionary line. */
+  credit: {text: string; name: string; href: string};
   /** "Colaborează cu noi": siteSettings.partnersLink, else an e-mail. */
   partners: string;
   header: ShellLink[];
@@ -187,7 +189,13 @@ export const getShell = cache(async (lang: Lang, dictionary: Dictionary): Promis
       }
       // The showroom (no. 110, confirmed 2026-11-17) until the CMS has it.
       : {town: 'Buftea', street: 'Strada Agricultori 110', postcode: '070000', photo: null, mapsUrl: null, wazeUrl: null},
-    responseTime: settings.responseTime ?? null,
+    // The sentence adds its own full stop.
+    responseTime: settings.responseTime?.trim().replace(/\.+$/, '') || null,
+    credit: {
+      text: settings.credit?.text ?? dictionary.footer.credit,
+      name: settings.credit?.name ?? '11k.io',
+      href: settings.credit?.url ?? 'https://11k.io',
+    },
     partners: linkHref(settings.partnersLink, lang, contact) ?? `mailto:${email}`,
     header: withBlog(header),
     serviceGroups: groups,

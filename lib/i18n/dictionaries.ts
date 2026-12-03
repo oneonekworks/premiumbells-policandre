@@ -92,8 +92,7 @@ const ro = {
     showroom: 'Showroom',
     openInMaps: 'deschideți în hărți',
     photo: '[fotografie]',
-    credit: 'Realizat cu',
-    creditBy: 'de',
+    credit: 'Realizat cu ♥ de',
     creditHeart: 'drag',
   },
   home: {
@@ -331,8 +330,7 @@ const en: Dictionary = {
     showroom: 'Showroom',
     openInMaps: 'open in maps',
     photo: '[photo]',
-    credit: 'Made with',
-    creditBy: 'by',
+    credit: 'Made with ♥ by',
     creditHeart: 'love',
   },
   home: {
