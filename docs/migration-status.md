@@ -1,8 +1,8 @@
 # Migration Status
 
 **Overall status:** Portfolio (71 works: 11 new 2026 works added 2026-11-29), services and catalogue, homepage, blog and global content managed in Sanity and live on the hosted preview; no price figures outside the Policandre catalogue (price wording allowed since v6.3, no automatic blocker)
-**Current phase:** Phase 7 done 2026-11-05; design v6 "Clarity" locked 2026-11-17 (v6.2 release candidate); v6 phase V0 (gap list, schema reconciliation) done and approved 2026-11-17; V1–V7 done 2026-11-18; v6.3 pass (phase V8): V8.0 (no price blocker) and V8.1 (Uși: five copper models, doors at scale; content written 2026-11-21) done 2026-11-21, V8.2 (Works wall + fixed shelf) done 2026-11-23, local commits; Studio price-validation removal committed 2026-12-03 (`3355aca`), deploy pending — see [design-plan](design-plan.md) and [handoff](handoff.md)
-**Last updated:** 2026-11-29
+**Current phase:** Phase 7 done 2026-11-05; design v6 "Clarity" locked 2026-11-17 (v6.2 release candidate); v6 phase V0 (gap list, schema reconciliation) done and approved 2026-11-17; V1–V7 done 2026-11-18; v6.3 pass (phase V8): V8.0 (no price blocker) and V8.1 (Uși: five copper models, doors at scale; content written 2026-11-21) done 2026-11-21, V8.2 (Works wall + fixed shelf) done 2026-11-23, local commits; Studio price-validation removal deployed 2026-12-03 (`3355aca`). **Next: Phase 8** — see [design-plan](design-plan.md) and [handoff](handoff.md)
+**Last updated:** 2026-12-03
 
 ## Accepted decisions
 
@@ -164,7 +164,7 @@ These items do not block completing the rest of Phase 0.
   `catalogues.enabled` set to true (export
   `.migration/backups/2026-12-03-before-catalogues-on.tar.gz`); both PDFs show.
   Rule rewritten in content-model.md (*Prices*), rules.md, design-plan.md,
-  migration-plan.md, rebuild-brief.md. **Studio deploy pending the user's OK.**
+  migration-plan.md, rebuild-brief.md. Studio deployed 2026-12-03.
 
 ### 2026-11-29 (new works 2026, published)
 

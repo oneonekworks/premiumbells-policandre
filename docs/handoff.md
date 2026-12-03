@@ -1,5 +1,45 @@
 # Session handoff
 
+## Start here (2026-12-03)
+
+**Phases 0–7 are closed** (6 on 2026-11-04, 7 on 2026-11-05). The v6 "Clarity"
+redesign that followed (design-plan V0–V8.2) is built with real content.
+**Next: Phase 8** (final SEO, accessibility, production readiness), then
+**Phase 9** (staged deployment and cutover), both in
+[migration-plan.md](migration-plan.md). Unticked boxes in its Phases 0–4 are
+partly stale: check them against the code before treating them as work.
+
+**Done 2026-11-29 → 12-03:** 11 new works published (71 in all), Italy and
+"Grecia"; Clopotar electronic films and hero photo; new Clopote photo in the
+home hero (the Policandre photo stays as it is, user); prices allowed and the
+Cataloage section on; footer reply time and credit editable in Setări site.
+Site pushed at `15c2a42`, Studio deployed at `f745df6`.
+
+**Open, to settle before or during Phase 8**
+- **Next.js security notice:** `next dev` / `next build` sometimes stop with a
+  known-vulnerability notice. The upgrade was deliberately not run (retry the
+  command); it needs the user's decision before launch.
+- **Publish webhook** reaches only `premiumbells-preview.netlify.app`. Branch
+  deploys refresh after a minute instead; point the webhook at the final host
+  in Phase 9.
+- **Home copy in the CMS** still says "5 țări … Grecia (Muntele Athos)" and
+  "Peste 60 de lucrări … la Muntele Athos" (now 71 works; Italy added).
+- **Footer:** reply time reads "5..10 zile"; suggest "5–10" to the user.
+- **Italy** has no outline on the map and no home-map card.
+- **Weak grid covers** on Works: design-plan V8.2 "Open".
+- **From the client:** real names of the new works, the 5 unclear folders,
+  other questions in [new-works-2026-plan.md](new-works-2026-plan.md);
+  English copy; the YouTube uploads; "Content still needed" in design-plan.
+- **Studio repo** has 3 local commits not pushed to its remote.
+
+**Rules:** no Sanity write, publish, Studio deploy or git push without the
+user's explicit OK for that action (an earlier OK does not carry over); export
+the dataset before any write, dry run first; tokens stay in `.env.local`.
+
+---
+
+## Earlier notes
+
 **Updated:** 2026-11-29 · **New works 2026:** the 11 clear works are published (`new2026-<id>`, `scripts/v8-new-works.mts`), Italy added, GR reads “Grecia”; the 5 unclear folders, real names and two CMS copy lines (countries figure, works lead still say Muntele Athos / 60) wait: see [new-works-2026-plan.md](new-works-2026-plan.md) “Done 2026-11-29”. Earlier, 2026-11-24 · parked the import for the client. Before that, 2026-11-23 · V8.2 Works wall + fixed shelf done, then no “Toate” (Works opens on Policandre, CHANGES-v6.3 §6) (local commits `e5c0c8a`, `8cc24e0`); next: the user marks weak grid covers in `.migration/works-grid-covers.html` (see design-plan V8.2 “Open”). Earlier: 2026-11-20 · v6.3 pass started: see “v6.3 changes: kickoff prompt” below. Earlier: The design is locked as **v6 "Clarity" (v6.2 release
 candidate)**. Implementation continues from `docs/design/clarity-v6/` with the
 plan in `docs/design-plan.md`. Start a new Claude Code session with the
