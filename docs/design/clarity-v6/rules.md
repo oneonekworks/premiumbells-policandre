@@ -13,11 +13,17 @@ board; ask before building it that way.
   That includes La comandă, Recondiționare, Clopote, Automatizări (kits without
   prices), Iconostase, Uși, the Project panel and the Lightbox. Currency, VAT and
   scope are open (open-questions.md q51–53).
-- **No automatic price blocker (v6.3, 2026-11-21).** Price wording (e.g.
-  “Prețul depinde de complexitatea lucrării…”, TVA, estimare) is allowed on any
-  page; prices are an editorial and design decision, not a code or Studio
-  check. Price figures stay in the Policandre catalogue until a design change
-  says otherwise.
+- **No automatic price blocker (v6.3, 2026-11-21; Studio deployed 2026-12-03).**
+  Price wording (e.g. “Prețul depinde de complexitatea lucrării…”, TVA,
+  estimare) is allowed on any page; prices are an editorial and design
+  decision, not a code or Studio check. Price figures stay in the Policandre
+  catalogue until a design change says otherwise.
+- **Catalogue PDFs may carry prices (user, 2026-12-03).** The old rule
+  (only reviewed, price-free PDFs) existed because the legacy catalogues had
+  old, outdated prices that must not be republished. It does not constrain
+  new editions: prices are updated as they go, and the Cataloage card on the
+  home page shows the published catalogues by default. A new edition goes
+  live by replacing the PDF or adding a catalogue; “Afișat pe site” hides one.
 - **CTA wording "Cereți o ofertă".** The per-card "Cereți o ofertă" link on the
   Policandre models is gone.
 - **Real photos only.** Stand-ins on the boards are labelled; placeholders stay

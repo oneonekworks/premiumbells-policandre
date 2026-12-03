@@ -344,22 +344,18 @@ render inside a service's catalogue section.
 | `anchorIds` | Ancore de link vechi | string[] | read-only (`Policandru-N`) |
 | `legacy` | Proveniență | legacySource | |
 
-Both types run a document-level price check (`lib/priceValidation.ts`, rules
-in `lib/priceText.ts`): any currency or amount is an error that blocks
-publishing; pricing words ("preț", "negociabil", "la estimare", a bare "lei",
-a number like 13.112) are a warning. Read-only `legacy` is skipped (the
-importer checks it). A Studio test asserts no schema `name`/`title`/`value`
-matches `preț|price|cost|tva`. Desk: "Servicii" (principale, variante, toate)
+Until 2026-11-21 both types ran a document-level price check
+(`priceTextValidation`) that blocked publishing any currency or amount; it was
+removed in V8.0 and the Studio without it was deployed on 2026-12-03 (see
+*Prices* below). Desk: "Servicii" (principale, variante, toate)
 and "Catalog" (one list per family; new items get the family).
 
-There is intentionally no public `price` field. Legacy price values must not be
-copied into Portable Text, descriptions, captions, SEO, or image metadata. A
-future private quotation system would be a separate model with separate access
-controls, not an extension of this public document.
-
-The same restriction applies to prices embedded in images and PDFs. Catalogue
-downloads require a reviewed price-free derivative before publication. Original
-catalogues are reference sources, not automatically approved public assets.
+**Prices.** Prices are allowed (user, 2026-12-03). The old no-prices rule existed because the legacy catalogues and pages carried old, outdated prices that must not be republished. It is not a constraint on new content: editors may enter current prices, and catalogue PDFs with prices can be uploaded and shown. The Cataloage section on the home page shows the published catalogues by default, so a new edition goes live by replacing the PDF or adding a catalogue.
+Legacy price values are still not copied by the importer (it drops `price`
+keys), because they are out of date. `catalogDownload.reviewed` is now the
+“Afișat pe site” switch (default on; the site lists every published
+catalogue with a file unless it is switched off); until 2026-12-03 it was the
+page-by-page no-prices check and blocked publishing.
 
 ### `blogPost`
 

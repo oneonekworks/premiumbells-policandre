@@ -117,6 +117,10 @@ dated model, warranty, availability, and company claims before publication.
 Prices must be absent from text, metadata, images, and downloadable files, except the numeric price fields of the Policandre catalogue items (2026-11-17, see `docs/design/clarity-v6/rules.md`).
 Do not republish original priced PDFs; prepare reviewed price-free derivatives
 if downloads are retained. Preserve original sources unchanged.
+*Superseded 2026-12-03 (user):* these rules were about the old site's outdated
+prices. New prices may be entered as they change, and new catalogue PDFs (with
+current prices) can be uploaded and shown; the home Cataloage section shows the
+published catalogues by default.
 
 ## Next milestones and gates
 

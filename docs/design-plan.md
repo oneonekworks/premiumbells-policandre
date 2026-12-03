@@ -652,6 +652,10 @@ sentence as its own line). Studio (`../studio-premiumbells`, not committed,
 **not deployed**): `priceTextValidation` removed from the 10 document types,
 `lib/priceText*` and `lib/priceValidation*` deleted, the “Fără prețuri…”
 field hints removed; tsc and its 13 tests pass. Deploy waits for the user's OK.
+*Studio part committed and deployed 2026-12-03* (user: the Cataloage section
+must show and no rule may constrain prices; the remaining “Fără prețuri” hints
+went too, and the catalogue's „Verificat pagină cu pagină” gate became the
+„Afișat pe site” switch; the site lists every catalogue not switched off).
 
 **V8.1 · Uși: five copper models, doors at scale** (CHANGES-v6.3 §1; boards
 `V6ServiceUsi` + `Mobile`; components “Doors at scale · Uși” and “Model block
@@ -800,8 +804,8 @@ lightbox, Elevation).
 
 ## Rules that stay in force
 
-- No prices anywhere: no amounts, no "preț"/"negociabil", no price links;
-  catalogues only as price-free, reviewed PDFs. CTA wording "Cereți o ofertă".
+- Prices: superseded by v6.3 and 2026-12-03. Prices are allowed (user, 2026-12-03). The old no-prices rule existed because the legacy catalogues and pages carried old, outdated prices that must not be republished. It is not a constraint on new content: editors may enter current prices, and catalogue PDFs with prices can be uploaded and shown. The Cataloage section on the home page shows the published catalogues by default, so a new edition goes live by replacing the PDF or adding a catalogue.
+  CTA wording "Cereți o ofertă".
 - Every Sanity write, publish, Studio deploy and git push is a separate
   approved action; export the dataset before any write. Tokens stay in
   `.env.local` and are never printed.
@@ -1039,7 +1043,7 @@ preview.
 
 - Director photo at full resolution (3:2: bell, both hands on the ropes, face).
 - Foundry video on YouTube (ID, place, duration) and its poster.
-- The two price-free catalogue PDFs.
+- ~~The two price-free catalogue PDFs~~ (uploaded; prices allowed since 2026-12-03).
 - Contact email and company address for the footer (fields exist, values
   to confirm).
 - Bell recording details (place, which bells) for the listening strip.

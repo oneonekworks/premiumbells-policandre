@@ -48,9 +48,9 @@ test('every home section renders in order, without horizontal scroll', async ({p
   await expect(journal.getByRole('listitem').first()).toContainText(/\d+ min/);
   await expect(journal.getByRole('listitem').first().getByRole('link')).toHaveAttribute('href', /^\/blog\/[\w-]+$/);
 
-  // The footer carries the offer; the catalogue card stays off until price-free PDFs exist.
+  // The footer carries the offer; the catalogue card offers each published PDF (on since 2026-12-03).
   await expect(page.locator('footer#oferta')).toContainText('Cereți o ofertă');
-  await expect(page.locator('#servicii a[download]')).toHaveCount(0);
+  await expect(page.locator('#servicii a[download]').first()).toBeVisible();
 
   expect(await noOverflow(page)).toBe(true);
   expect(errors).toEqual([]);

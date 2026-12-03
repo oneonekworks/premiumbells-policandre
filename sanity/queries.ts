@@ -270,9 +270,10 @@ export const HOME_QUERY = defineQuery(`
   }
 `);
 
-// Only files someone checked page by page are offered for download.
+// Every published catalogue with a file, unless switched off in the Studio ("Afișat pe site",
+// stored as `reviewed`; until 2026-12-03 it was the page-by-page no-prices check).
 export const CATALOG_DOWNLOADS_QUERY = defineQuery(`
-  *[_type == "catalogDownload" && ${notDraft} && reviewed == true && defined(file.asset)] | order(displayOrder asc, _id asc){
+  *[_type == "catalogDownload" && ${notDraft} && reviewed != false && defined(file.asset)] | order(displayOrder asc, _id asc){
     _id, "title": ${fallback('title')}, edition, language, cover{${imageFields}},
     "url": file.asset->url, "size": file.asset->size
   }

@@ -195,11 +195,11 @@ Plan accepted 2026-11-04 with the recommended defaults:
 
 - [x] Rebuild the homepage using named, typed sections.
 - [x] Import global company, navigation, footer, and contact information.
-- [ ] Import only reviewed price-free catalogue PDF records. The
-      `catalogDownload` type, its review gate and the home section exist;
-      the section stays off until the user sends price-free PDFs
-      (decision 3). Each PDF then goes through the review in the Phase 7
-      plan, section 5.
+- [x] Catalogue PDF records. *2026-12-03:* the two catalogues are in the
+      Studio and the home section is on. The original "price-free, reviewed
+      PDFs only" rule (decision 3) was about the legacy catalogues' old
+      prices; it no longer constrains new editions, which may carry current
+      prices (see content-model.md, *Prices*).
 - [x] Migrate testimonial and audio content.
 - [x] Migrate blog metadata and hard-coded article bodies to Portable Text.
 - [x] Migrate about video with a valid poster and interactive controls. The
@@ -277,7 +277,7 @@ The migration is complete only when:
 - All approved legacy content and media reconcile against reports.
 - Old URLs resolve or redirect correctly.
 - Modal navigation is shareable and browser-history aware.
-- No prices are publicly exposed.
+- No outdated legacy prices are publicly exposed (current prices are allowed since 2026-12-03).
 - The app passes build, type, lint, browser, accessibility, and content checks.
 - Backup, billing, publishing, and rollback procedures are documented.
 

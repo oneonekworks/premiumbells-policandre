@@ -88,7 +88,7 @@ failures remain visible. This workflow has not yet been accepted on a phone.
    remain on the website. Publish the change and refresh. Unpublish the project
    and confirm it disappears, including its direct detail URL.
 
-Only upload public-safe, price-free content. Draft documents are excluded from
+Only upload public-safe content (current prices are fine since 2026-12-03; old, outdated prices are not). Draft documents are excluded from
 the frontend; uploaded assets are not private files and must not contain
 confidential material. Check photo metadata and visible text before uploading.
 
