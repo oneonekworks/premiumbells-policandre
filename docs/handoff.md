@@ -16,9 +16,7 @@ Cataloage section on; footer reply time and credit editable in Setări site.
 Site pushed at `15c2a42`, Studio deployed at `f745df6`.
 
 **Open, to settle before or during Phase 8**
-- **Next.js security notice:** `next dev` / `next build` sometimes stop with a
-  known-vulnerability notice. The upgrade was deliberately not run (retry the
-  command); it needs the user's decision before launch.
+- **Next.js security notice:** settled 2026-12-04, updated to 16.4.6.
 - **Publish webhook** reaches only `premiumbells-preview.netlify.app`. Branch
   deploys refresh after a minute instead; point the webhook at the final host
   in Phase 9.
@@ -182,7 +180,7 @@ is cheaper than continuing a long conversation, and these docs carry the state.
 ## Where we are
 
 - **Website** (`rbells_policandre`, branch `prototype/mobile-publishing`,
-  remote `oneonekworks/premiumbells-policandre`, private): Next.js 16.4.3, Tailwind 4, bilingual shell (Romanian
+  remote `oneonekworks/premiumbells-policandre`, private): Next.js 16.4.6, Tailwind 4, bilingual shell (Romanian
   unprefixed, English under `/en` via `proxy.ts`), design tokens, header,
   mobile menu, footer. Portfolio: `/lucrarile-noastre` overview, category pages
   with sidebar and grid, project slide-over (intercepted route), full project

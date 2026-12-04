@@ -155,6 +155,15 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-04 (Next.js 16.4.6)
+
+- Next.js and `eslint-config-next` 16.4.3 → 16.4.6 (user's decision): clears the
+  seven moderate advisories (fixed in 16.4.5). Production build, lint and unit
+  tests pass; browser tests 72 passed, 4 skipped, 2 failed, the same as before
+  the update (`shell.spec.ts:98` expects a google.com/maps link, the footer now
+  has a maps.app.goo.gl one). `npm run typecheck` still reports two older errors
+  in `scripts/v8-usi-models.mts`.
+
 ### 2026-12-03 (prices allowed, Cataloage on)
 
 - No rule constrains prices any more (user): the no-prices rule was about the
