@@ -215,7 +215,7 @@ export function WorksBrowser({works, categories, base, initial, lang, t, countri
           })}
         </>
       ) : (
-        <span role="group" aria-label={t.bellGroup} className="works-sub ml-1 mr-1.5 inline-flex items-center gap-1 overflow-hidden border-l border-hairline pl-2">
+        <span role="group" aria-label={t.bellGroup} className="works-sub ml-1.5 mr-1.5 inline-flex items-center gap-1 overflow-hidden">
           {bellTypes.map((tip) => {
             const on = state.tip === tip;
             return (
@@ -231,8 +231,12 @@ export function WorksBrowser({works, categories, base, initial, lang, t, countri
     return (
       <>
         {chip('policandre', t.crafts.policandre)}
-        {chip('clopote', t.crafts.clopote)}
-        {sub}
+        {phone ? <>{chip('clopote', t.crafts.clopote)}{sub}</> : (
+          // Clopote and its bell types share one tray, like Galerie | Hartă.
+          <span className={`inline-flex flex-none items-center rounded-pill transition-colors duration-(--duration-line) ${sub ? 'mx-1 bg-band' : ''}`}>
+            {chip('clopote', t.crafts.clopote)}{sub}
+          </span>
+        )}
         {chip('iconostase-usi', t.crafts['iconostase-usi'])}
         {chip('reconditionari', t.crafts.reconditionari)}
       </>
