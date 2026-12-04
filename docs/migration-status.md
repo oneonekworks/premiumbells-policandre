@@ -155,6 +155,17 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-04 (Uși, and the Accesorii category prepared)
+
+- The Works filter "Iconostase și uși" reads "Uși" until there is an iconostasis
+  work (user's request; the craft value stays `iconostase-usi`).
+- New craft `accesorii` on the site and in the Studio schema (not deployed). Its
+  filter button shows once its category is published.
+- First work: the stair-carpet fixings at the Patriarchal Residence, Bucharest
+  (folder 75; 12 of its 14 photos). `scripts/v8-accesorii.mts` is dry-run only so
+  far: **nothing is written to Sanity yet**. Export before the write:
+  `.migration/backups/production-2026-12-04-before-accesorii.tar.gz` (no image records).
+
 ### 2026-12-04 (Works filter bar leads, quiet menu)
 
 - User's request: on Lucrările noastre the menu looked more important than the

@@ -161,7 +161,8 @@ const ro = {
     lead: 'Parohii, mănăstiri și catedrale: {works}, din România până în Grecia, din care {bells}.',
     bellTowers: ['clopotniță', 'clopotnițe', 'de clopotnițe'],
     all: 'Toate',
-    crafts: {policandre: 'Policandre', clopote: 'Clopote', 'iconostase-usi': 'Iconostase și uși', reconditionari: 'Recondiționări'},
+    // 'iconostase-usi' reads Uși until there is an iconostasis work to show (user, 2026-12-04).
+    crafts: {policandre: 'Policandre', clopote: 'Clopote', 'iconostase-usi': 'Uși', reconditionari: 'Recondiționări', accesorii: 'Accesorii'},
     categoryGroup: 'Categorie',
     bellGroup: 'Tipul clopotului',
     bell: {'cu-jug': 'Cu jug', 'fara-balans': 'Fără balans'},
@@ -397,7 +398,7 @@ const en: Dictionary = {
     lead: 'Parishes, monasteries and cathedrals: {works}, from Romania to Greece, {bells} among them.',
     bellTowers: ['bell tower', 'bell towers', 'bell towers'],
     all: 'All',
-    crafts: {policandre: 'Chandeliers', clopote: 'Bells', 'iconostase-usi': 'Iconostases and doors', reconditionari: 'Restorations'},
+    crafts: {policandre: 'Chandeliers', clopote: 'Bells', 'iconostase-usi': 'Doors', reconditionari: 'Restorations', accesorii: 'Accessories'},
     categoryGroup: 'Category',
     bellGroup: 'Bell type',
     bell: {'cu-jug': 'With yoke', 'fara-balans': 'Fixed'},

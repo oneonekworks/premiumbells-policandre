@@ -12,7 +12,7 @@
 
 import {fold, countySlug} from './portfolio-filters';
 
-export const crafts = ['policandre', 'clopote', 'iconostase-usi', 'reconditionari'] as const;
+export const crafts = ['policandre', 'clopote', 'iconostase-usi', 'reconditionari', 'accesorii'] as const;
 export type Craft = (typeof crafts)[number];
 export const bellTypes = ['cu-jug', 'fara-balans'] as const;
 export type BellType = (typeof bellTypes)[number];
@@ -20,7 +20,7 @@ export type WorksView = 'galerie' | 'harta';
 export type Metal = 'gold' | 'bronze' | 'gilt';
 
 /** A work category's craft (workCategory.craft) → its metal: gold for
- * Policandre and Recondiționări, bronze for Clopote, gilt for Iconostase și uși. */
+ * Policandre, Recondiționări and Accesorii, bronze for Clopote, gilt for Iconostase și uși. */
 export function craftMetal(craft: string | null | undefined): Metal {
   return craft === 'clopote' ? 'bronze' : craft === 'iconostase-usi' ? 'gilt' : 'gold';
 }
@@ -132,7 +132,7 @@ export const hasBellType = (work: Pick<WorkLike, 'bellTypes'>, tip: BellType) =>
 
 /**
  * Toate: CMS featured first, then the crafts alternating (Policandre, Clopote,
- * Iconostase și uși, Recondiționări), each in the CMS order. A filtered list
+ * Iconostase și uși, Recondiționări, Accesorii), each in the CMS order. A filtered list
  * keeps the CMS order (featured, display order, newest).
  */
 export function orderWorks<T extends WorkLike>(works: T[]): T[] {

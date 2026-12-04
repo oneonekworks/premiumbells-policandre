@@ -793,7 +793,12 @@ export type WorkCategory = {
   publishedLanguages?: Array<string>;
   title?: LocaleString;
   slug?: LocaleSlug;
-  craft?: "policandre" | "clopote" | "iconostase-usi" | "reconditionari";
+  craft?:
+    | "policandre"
+    | "clopote"
+    | "iconostase-usi"
+    | "reconditionari"
+    | "accesorii";
   offerLine?: LocaleString;
   summary?: LocaleText;
   coverImage?: ImageWithMetadata;
@@ -1229,7 +1234,13 @@ export type CATEGORIES_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
   slug: string | null;
-  craft: "clopote" | "iconostase-usi" | "policandre" | "reconditionari" | null;
+  craft:
+    | "accesorii"
+    | "clopote"
+    | "iconostase-usi"
+    | "policandre"
+    | "reconditionari"
+    | null;
   displayOrder: number | null;
   coverImage: {
     asset: SanityImageAssetReference | null;
@@ -1335,7 +1346,13 @@ export type WORKS_QUERY_RESULT = Array<{
   categoryId: string | null;
   categorySlug: string | null;
   categoryTitle: string | null;
-  craft: "clopote" | "iconostase-usi" | "policandre" | "reconditionari" | null;
+  craft:
+    | "accesorii"
+    | "clopote"
+    | "iconostase-usi"
+    | "policandre"
+    | "reconditionari"
+    | null;
   specs: Array<{
     value: string | null;
     unit: string | null;
@@ -1392,7 +1409,12 @@ export type PROJECT_QUERY_RESULT = {
     title: string | null;
     slug: string | null;
     craft:
-      "clopote" | "iconostase-usi" | "policandre" | "reconditionari" | null;
+      | "accesorii"
+      | "clopote"
+      | "iconostase-usi"
+      | "policandre"
+      | "reconditionari"
+      | null;
     offerLine: string | null;
   } | null;
   coverImage: {
@@ -2537,7 +2559,12 @@ export type HOME_QUERY_RESULT = {
       } | null;
       categoryTitle: string | null;
       craft:
-        "clopote" | "iconostase-usi" | "policandre" | "reconditionari" | null;
+        | "accesorii"
+        | "clopote"
+        | "iconostase-usi"
+        | "policandre"
+        | "reconditionari"
+        | null;
       featured: boolean | null;
       coverImage: {
         asset: SanityImageAssetReference | null;
@@ -2569,7 +2596,12 @@ export type HOME_QUERY_RESULT = {
     } | null;
     categoryTitle: string | null;
     craft:
-      "clopote" | "iconostase-usi" | "policandre" | "reconditionari" | null;
+      | "accesorii"
+      | "clopote"
+      | "iconostase-usi"
+      | "policandre"
+      | "reconditionari"
+      | null;
     featured: boolean | null;
     coverImage: {
       asset: SanityImageAssetReference | null;
@@ -2600,7 +2632,12 @@ export type HOME_QUERY_RESULT = {
     } | null;
     categoryTitle: string | null;
     craft:
-      "clopote" | "iconostase-usi" | "policandre" | "reconditionari" | null;
+      | "accesorii"
+      | "clopote"
+      | "iconostase-usi"
+      | "policandre"
+      | "reconditionari"
+      | null;
     featured: boolean | null;
     coverImage: {
       asset: SanityImageAssetReference | null;
@@ -3140,7 +3177,12 @@ export type BLOG_POST_QUERY_RESULT = {
     } | null;
     categorySlug: string | null;
     craft:
-      "clopote" | "iconostase-usi" | "policandre" | "reconditionari" | null;
+      | "accesorii"
+      | "clopote"
+      | "iconostase-usi"
+      | "policandre"
+      | "reconditionari"
+      | null;
     coverImage: {
       asset: SanityImageAssetReference | null;
       crop: SanityImageCrop | null;

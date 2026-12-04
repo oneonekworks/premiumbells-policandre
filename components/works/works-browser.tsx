@@ -25,9 +25,10 @@ export type BrowserCategory = WorkCategory & {title: string | null};
 const chipOn: Record<Craft, string> = {
   policandre: 'bg-[#6e5020] border-[#6e5020]', clopote: 'bg-graphite border-graphite',
   'iconostase-usi': 'bg-[#7a3f1e] border-[#7a3f1e]', reconditionari: 'bg-teal-900 border-teal-900',
+  accesorii: 'bg-[#6e5020] border-[#6e5020]',
 };
-const craftBar: Record<Craft, string> = {policandre: 'bar-gold', clopote: 'bar-bronze', 'iconostase-usi': 'bar-gilt', reconditionari: 'bar-gold'};
-const moodClass: Record<Craft, string> = {policandre: 'fx-pol', clopote: 'fx-clo', 'iconostase-usi': 'fx-ico', reconditionari: 'fx-rec'};
+const craftBar: Record<Craft, string> = {policandre: 'bar-gold', clopote: 'bar-bronze', 'iconostase-usi': 'bar-gilt', reconditionari: 'bar-gold', accesorii: 'bar-gold'};
+const moodClass: Record<Craft, string> = {policandre: 'fx-pol', clopote: 'fx-clo', 'iconostase-usi': 'fx-ico', reconditionari: 'fx-rec', accesorii: 'fx-pol'};
 
 const placeKey = (place: Place | null) => (place ? `${place.kind}:${place.value}` : '');
 const same = (a: WorksState, b: WorksState) =>
@@ -239,6 +240,8 @@ export function WorksBrowser({works, categories, base, initial, lang, t, countri
         )}
         {chip('iconostase-usi', t.crafts['iconostase-usi'])}
         {chip('reconditionari', t.crafts.reconditionari)}
+        {/* Only once its category is published. */}
+        {craftHref.accesorii ? chip('accesorii', t.crafts.accesorii) : null}
       </>
     );
   };
