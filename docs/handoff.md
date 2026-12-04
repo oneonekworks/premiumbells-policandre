@@ -189,7 +189,7 @@ is cheaper than continuing a long conversation, and these docs carry the state.
   and year/county filters on category grids. Services (Phase 6),
   the homepage, blog and global content (Phase 7) come from Sanity; `/en`
   keeps a placeholder home page and has no blog until English content
-  exists. The whole site is noindex.
+  exists. The whole site is noindex until `NEXT_PUBLIC_SITE_INDEXABLE=1` is set at launch.
 - **Hosting** (2026-11-02): Netlify Free, project `premiumbells-preview`,
   <https://premiumbells-preview.netlify.app>, public visibility (the team-login
   wall also blocks the webhook), deploys on push to `prototype/mobile-publishing`;
@@ -379,8 +379,8 @@ is cheaper than continuing a long conversation, and these docs carry the state.
     copy. Studio validation is clean apart from three "split the
     specification" hints on older records.
 11. **Next: Phase 8** — final SEO, accessibility and production readiness
-    (migration plan); includes `robots.txt`, sitemaps and the noindex switch
-    at cutover (the user's Lighthouse SEO 66 on the preview comes from these).
+    (migration plan); `robots.txt`, the sitemap and the launch switch are built
+    (2026-12-04), the switch is turned on at cutover (the user's Lighthouse SEO 66 on the preview comes from these).
 12. **Parked:** Studio tab/Publish styling — see [backlog](backlog.md).
 
 ## Kickoff prompt

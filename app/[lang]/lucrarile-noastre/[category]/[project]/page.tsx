@@ -20,18 +20,21 @@ async function load(params: Props['params']) {
 
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {lang, category, project, projectSlug} = await load(params);
+  // A work without a text is described by its facts: "Clopote · Schitul Duca, Brașov · 2022".
+  const description = project.seo?.description ?? truncate(project.summary)
+    ?? [category.title, subject(project.title, project.location?.locality, project.location?.county), project.year].filter(Boolean).join(' · ');
   const share = project.seo?.shareImage ?? project.coverImage;
   const image = share ? sanityImageUrl(share, 1200, 630) : undefined;
   return {
     title: project.seo?.title ?? project.title,
-    description: project.seo?.description ?? truncate(project.summary),
+    description,
     alternates: languageAlternates(lang, {
       ro: category.slugs.ro && projectPath(category.slugs.ro, projectSlug),
       en: category.slugs.en && project.publishedLanguages?.includes('en') ? projectPath(category.slugs.en, projectSlug) : null,
     }),
     openGraph: {
       title: project.title ?? undefined,
-      description: truncate(project.summary),
+      description,
       images: image && share
         ? [{url: image, width: 1200, height: 630, alt: photoAlt(share, subject(project.title, project.location?.locality))}]
         : undefined,

@@ -155,6 +155,22 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-04 (sitemap, robots, sharing metadata)
+
+- `app/sitemap.ts` (92 published pages; leaves out `noIndex` documents) and
+  `app/robots.ts`. Category pages and `/blog` have a sharing image; a work
+  without a text gets a description from its facts; the English placeholders
+  (`/en`, `/en/our-work`) are always noindex.
+- Launch switch: `NEXT_PUBLIC_SITE_INDEXABLE=1`, read at build, only on the
+  production host of www.policandre.ro. Unset (today, previews, branch deploys)
+  the whole site stays noindex and `robots.txt` does not name the sitemap.
+- Checked on the production build with the switch on (every sitemap URL: 200,
+  self-canonical, description, sharing image) and off (noindex); browser tests
+  unchanged (72 passed, 4 skipped, the 2 known failures).
+- Open, content: the Policandre works category has "noIndex" on in the Studio, so
+  `/lucrarile-noastre/policandre` would stay out of Google after launch; the
+  works categories share one description until they have their own.
+
 ### 2026-12-04 (Next.js 16.4.6)
 
 - Next.js and `eslint-config-next` 16.4.3 → 16.4.6 (user's decision): clears the

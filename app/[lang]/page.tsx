@@ -36,7 +36,8 @@ export async function generateMetadata({params}: PageProps<'/[lang]'>): Promise<
       description,
       images: image && share ? [{url: image, width: 1200, height: 630, alt: photoAlt(share, title ?? settings?.name ?? '')}] : undefined,
     },
-    ...(home?.seo?.noIndex ? {robots: {index: false}} : {}),
+    // A language without a published home page shows a placeholder.
+    ...(!home || home.seo?.noIndex ? {robots: {index: false}} : {}),
   };
 }
 

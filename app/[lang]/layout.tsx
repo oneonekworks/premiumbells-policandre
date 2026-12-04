@@ -24,8 +24,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {default: 'Premium Bells', template: '%s | Premium Bells'},
   description: 'Policandre, clopote și iconostase pentru biserici ortodoxe.',
-  // The whole site stays noindex until launch.
-  robots: {index: false, follow: false},
+  // Noindex until launch (NEXT_PUBLIC_SITE_INDEXABLE).
+  ...(site.indexable ? {} : {robots: {index: false, follow: false}}),
 };
 
 export function generateStaticParams() {

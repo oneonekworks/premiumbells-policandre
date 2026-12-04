@@ -157,7 +157,8 @@ only paths that bring visits, e.g. catalogue PDFs.
   Netlify it runs first at the edge (2026-11-04).
 - The services routes keep the nested legacy paths:
   `app/[lang]/servicii/[service]/[variant]` (built 2026-11-03).
-- Generate `sitemap.ts` and `robots.ts` from published content and submit the
-  sitemap in Search Console; remove the noindex at launch.
+- `sitemap.ts` and `robots.ts` are generated from published content (built
+  2026-12-04). At launch set `NEXT_PUBLIC_SITE_INDEXABLE=1` on the production
+  host, rebuild, and submit the sitemap in Search Console.
 - After DNS cutover, re-check every row (a script over this table) and watch
   Search Console → Pages for new 404s for a few weeks.

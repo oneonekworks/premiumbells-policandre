@@ -4,10 +4,12 @@ import {BlogIndex, type BlogEntry} from '@/components/blog/blog-index';
 import {BylineCard} from '@/components/blog/byline-card';
 import {FeaturedPost} from '@/components/blog/featured-post';
 import {Breadcrumb} from '@/components/services/story-hero';
+import {photoAlt} from '@/lib/alt';
 import {getDictionary} from '@/lib/i18n/dictionaries';
 import {languages, localizedHref} from '@/lib/i18n/routing';
 import {languageAlternates} from '@/lib/seo';
 import {getBlogPosts} from '@/sanity/blog';
+import {sanityImageUrl} from '@/sanity/image';
 import {routeLang} from '@/sanity/portfolio-routes';
 
 // Blog v6.2 (boards V6Blog, V6BlogMobile; pages.md "Blog index"): white hero
@@ -24,12 +26,20 @@ async function load(params: PageProps<'/[lang]/blog'>['params']) {
 }
 
 export async function generateMetadata({params}: PageProps<'/[lang]/blog'>): Promise<Metadata> {
-  const {lang, dictionary} = await load(params);
+  const {lang, posts, dictionary} = await load(params);
   const withPosts = await Promise.all(languages.map(async (code) => [code, (await getBlogPosts(code)).length > 0] as const));
+  // Shared links show the newest post's cover.
+  const cover = posts.find((post) => post.cover?.asset)?.cover;
+  const image = cover ? sanityImageUrl(cover, 1200, 630) : undefined;
   return {
     title: dictionary.nav.blog,
     description: dictionary.blog.intro,
     alternates: languageAlternates(lang, Object.fromEntries(withPosts.map(([code, has]) => [code, has ? '/blog' : null]))),
+    openGraph: {
+      title: dictionary.nav.blog,
+      description: dictionary.blog.intro,
+      images: image && cover ? [{url: image, width: 1200, height: 630, alt: photoAlt(cover, dictionary.nav.blog)}] : undefined,
+    },
   };
 }
 

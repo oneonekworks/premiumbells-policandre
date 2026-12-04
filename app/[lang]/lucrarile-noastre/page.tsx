@@ -1,9 +1,15 @@
+import type {Metadata} from 'next';
 import {redirect} from 'next/navigation';
 import {WorksPage, worksData} from '@/components/works/works-page';
 import {getDictionary} from '@/lib/i18n/dictionaries';
 import {localizedHref} from '@/lib/i18n/routing';
 import {defaultCategory, parseWorksState, worksHref} from '@/lib/works';
 import {routeLang, worksPath} from '@/sanity/portfolio-routes';
+
+// Only a language without works renders here (the rest redirect), so nothing to list.
+export async function generateMetadata({params}: PageProps<'/[lang]/lucrarile-noastre'>): Promise<Metadata> {
+  return {title: getDictionary(routeLang((await params).lang)).works6.title, robots: {index: false}};
+}
 
 // Lucrările noastre has no "Toate" view (client, 2026-11-23): the address opens
 // Policandre, or the first craft with works for a place / search it carries

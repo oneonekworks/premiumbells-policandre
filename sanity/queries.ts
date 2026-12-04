@@ -40,7 +40,7 @@ export const CATEGORY_QUERY = defineQuery(`
     _id, "title": ${localized('title')}, "summary": ${localized('summary')}, "slug": ${categorySlug},
     "slugs": {"ro": slug.ro.current, "en": select("en" in publishedLanguages => slug.en.current)},
     coverImage{${imageFields}},
-    seo{"title": ${localized('metaTitle')}, "description": ${localized('metaDescription')}, noIndex}
+    seo{"title": ${localized('metaTitle')}, "description": ${localized('metaDescription')}, noIndex, shareImage{${imageFields}}}
   }
 `);
 
@@ -270,6 +270,22 @@ export const HOME_QUERY = defineQuery(`
     ${seoFields}
   }
 `);
+
+// Every page search engines may list in $lang (app/sitemap.ts).
+export const SITEMAP_QUERY = defineQuery(`{
+  "home": *[_id == "homePage" && _type == "homePage" && ${published} && seo.noIndex != true][0]{_updatedAt},
+  "services": *[${publicService} && seo.noIndex != true] | order(displayOrder asc, _id asc){
+    _updatedAt, "slug": ${serviceSlug}, "parentSlug": select($lang == "en" => parent->slug.en.current, parent->slug.ro.current)
+  },
+  "categories": *[${publicCategory} && defined(${categorySlug}) && seo.noIndex != true] | order(displayOrder asc, _id asc){
+    _updatedAt, "slug": ${categorySlug}
+  },
+  "projects": *[${publicProject} && seo.noIndex != true && category->enabled != false
+    && $lang in coalesce(category->publishedLanguages, ["ro"])] | order(_updatedAt desc, _id asc){
+    _updatedAt, "slug": slug.current, "categorySlug": select($lang == "en" => category->slug.en.current, category->slug.ro.current)
+  },
+  "posts": *[${publicPost} && seo.noIndex != true] | order(publishedAt desc, _id asc){_updatedAt, "slug": slug.current}
+}`);
 
 // Every published catalogue with a file, unless switched off in the Studio ("Afișat pe site",
 // stored as `reviewed`; until 2026-12-03 it was the page-by-page no-prices check).
