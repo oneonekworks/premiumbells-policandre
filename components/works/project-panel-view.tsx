@@ -2,16 +2,19 @@
 
 import Link from 'next/link';
 import {usePathname, useRouter} from 'next/navigation';
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {useLayoutEffect, useRef, useState, type ReactNode, type SyntheticEvent} from 'react';
 import {Lightbox, usePhotoParam, type LightboxImage} from '@/components/portfolio/lightbox';
 import {SanityImage} from '@/components/sanity-image';
 import {ChevronLeftIcon, ChevronRightIcon, CloseV6Icon} from '@/components/site/icons';
 import type {Dictionary} from '@/lib/i18n/dictionaries';
 import {FilmLayer, type FilmVideo} from '@/components/site/film-layer';
-import {PanelTurning} from './panel-opening';
+import {PanelTurning, continueOpening} from './panel-opening';
 import {useProjectList, type ProjectList} from './project-list';
 
 type T = Dictionary['works6']['panel'];
+
+/** The sharper lead photo fades in over the card's photo it replaces (globals.css `.from-opening`). */
+const markLoaded = (event: SyntheticEvent<HTMLImageElement>) => { event.currentTarget.dataset.loaded = ''; };
 
 /** What opened the intercepted panel; kept across Anterior / Următor (each is a new panel). */
 let opener: HTMLElement | null = null;
@@ -65,7 +68,8 @@ export function ProjectPanelView({mode, href, closeHref, fallback, title, bar, c
   const [film, setFilm] = useState(false);
   const visible = mode === 'intercepted' || pathname === href;
 
-  useEffect(() => {
+  // Before paint, so the panel takes over from the opening frame without a gap.
+  useLayoutEffect(() => {
     const element = dialog.current;
     if (!element || !visible) return;
     closing.current = false;
@@ -74,6 +78,7 @@ export function ProjectPanelView({mode, href, closeHref, fallback, title, bar, c
     if (active instanceof HTMLElement && active !== document.body && !active.closest('dialog')) opener = active;
     // The server sends the embedded panel open (visible without scripts); make it modal.
     if (element.open && !element.matches(':modal')) element.close();
+    continueOpening(element);
     if (!element.open) element.showModal();
   }, [visible]);
 
@@ -175,8 +180,8 @@ export function ProjectPanelView({mode, href, closeHref, fallback, title, bar, c
         <div className="hidden min-h-0 flex-col gap-3 bg-band p-4 lg:flex">
           {lead ? (
             <button type="button" aria-haspopup="dialog" aria-label={`${labels.openPhoto}: ${lead.alt}`} onClick={() => photo.show(0)}
-              className="group relative block min-h-0 flex-1 cursor-zoom-in overflow-hidden rounded-[18px] bg-white">
-              <SanityImage image={lead} cover sizes="508px" priority className="transition-transform duration-(--duration-image) ease-light group-hover:scale-[1.02] motion-reduce:still" />
+              className="group relative block min-h-0 flex-1 cursor-zoom-in overflow-hidden pp-lead rounded-[18px] bg-white">
+              <SanityImage image={lead} cover sizes="508px" priority onLoad={markLoaded} className="transition-transform duration-(--duration-image) ease-light group-hover:scale-[1.02] motion-reduce:still" />
               <span className="glass-light absolute bottom-3 right-3 inline-flex h-10 items-center gap-2 rounded-pill px-3.5 text-caption font-medium text-ink"><ZoomGlyph />{labels.zoom}</span>
             </button>
           ) : <div className="flex-1 rounded-[18px] bg-white" />}
@@ -205,8 +210,8 @@ export function ProjectPanelView({mode, href, closeHref, fallback, title, bar, c
           {lead ? (
             <div className="px-3 lg:hidden">
               <button type="button" aria-haspopup="dialog" aria-label={`${labels.openPhoto}: ${lead.alt}`} onClick={() => photo.show(0)}
-                className="relative block h-[274px] w-full overflow-hidden rounded-[18px] bg-white">
-                <SanityImage image={lead} cover sizes="100vw" />
+                className="relative block h-[274px] w-full overflow-hidden pp-lead rounded-[18px] bg-white">
+                <SanityImage image={lead} cover sizes="100vw" onLoad={markLoaded} />
                 <span className="glass-light absolute bottom-3 right-3 inline-flex h-10 items-center gap-2 rounded-pill px-3.5 text-caption font-medium text-ink"><ZoomGlyph />{labels.zoom}</span>
               </button>
             </div>

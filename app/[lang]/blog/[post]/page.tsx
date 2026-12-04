@@ -145,7 +145,7 @@ function Related({post, lang, dictionary, shell}: {post: BlogPost; lang: Lang; d
                 <b className="lg:!text-2xl">{card.title}</b>
                 {card.line ? <small>{card.line}</small> : null}
               </span>
-              {card.work ? <PanelOpening /> : null}
+              {card.work ? <PanelOpening photo={card.image} /> : null}
             </Link>
           </li>
         ))}

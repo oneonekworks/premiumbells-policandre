@@ -151,7 +151,7 @@ export function WorkCards({works, lang, categorySlug, metal, countries, columns 
             <b className="!text-2xl">{work.title}</b>
             <small>{workLine(work, countries)}</small>
           </span>
-          <PanelOpening />
+          <PanelOpening photo={work.coverImage} />
         </Link>
       ))}
     </div>

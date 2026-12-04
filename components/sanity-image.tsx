@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import type {SyntheticEvent} from 'react';
 import {imageBuilder, imageSource, type SanityImageValue} from '@/sanity/image';
 
 /**
@@ -10,13 +11,14 @@ import {imageBuilder, imageSource, type SanityImageValue} from '@/sanity/image';
  * is scaled to fit. Every width is a CDN transform, so originals are never
  * downloaded.
  */
-export function SanityImage({image, sizes, ratio, cover = false, priority = false, className = ''}: {
+export function SanityImage({image, sizes, ratio, cover = false, priority = false, className = '', onLoad}: {
   image: SanityImageValue | null | undefined;
   sizes: string;
   ratio?: number;
   cover?: boolean;
   priority?: boolean;
   className?: string;
+  onLoad?: (event: SyntheticEvent<HTMLImageElement>) => void;
 }) {
   if (!image?.asset?._ref) return null;
   const source = imageSource(image);
@@ -31,6 +33,7 @@ export function SanityImage({image, sizes, ratio, cover = false, priority = fals
       fill
       sizes={sizes}
       priority={priority}
+      onLoad={onLoad}
       // The blur preview fills the box, so only use it when the image is cropped
       // to that box; letterboxed (contain) images would show a stretched blur.
       placeholder={ratio && image.lqip ? 'blur' : 'empty'}

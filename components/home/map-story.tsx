@@ -134,10 +134,10 @@ function PinCard({pin, lang, className, style, size, photoLabel}: {
   const frame = `block rounded-[14px] bg-white p-1.5 text-ink shadow-e2 ${className}`;
   if (!work?.slug || !work.categorySlug) return <div className={frame} style={style}>{body}</div>;
   return (
-    <Link href={localizedHref(lang, projectPath(work.categorySlug, work.slug))} aria-haspopup="dialog" style={style}
+    <Link href={localizedHref(lang, projectPath(work.categorySlug, work.slug))} scroll={false} aria-haspopup="dialog" style={style}
       className={`${frame} transition-[translate,box-shadow] duration-300 ease-light hover:z-[3] hover:-translate-y-1 hover:shadow-e3 focus-visible:z-[3] focus-visible:-translate-y-1 focus-visible:shadow-e3 motion-reduce:still`}>
       {body}
-      <PanelOpening />
+      <PanelOpening photo={work.coverImage} />
     </Link>
   );
 }

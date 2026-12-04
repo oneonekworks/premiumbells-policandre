@@ -155,15 +155,31 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
-### 2026-12-04 (click feedback on works)
+### 2026-12-04 (Project panel opens on the click, v6.3d)
 
-- A clicked work's photo blurs softly until the Project panel arrives, complete
-  (user's idea). Every link that opens a work contains `PanelOpening`
-  (`components/works/panel-opening.tsx`); a new one needs it too. Anterior /
-  Următor fade the shown work while the next one loads.
-- Tried first and dropped the same day: the panel's frame opening at once with the
-  card's photo. The photo changed under the user's eyes when a work's gallery does
-  not start with its cover.
+- User's request: no sign of a click for the second the server needs. Every link
+  that opens a work contains `PanelOpening` (`components/works/panel-opening.tsx`):
+  the panel's frame opens at once with the clicked card's photo and name, and the
+  real panel takes its place when it arrives. ×, Escape or a click outside cancels.
+  Anterior / Următor fade the shown work while the next one loads. A new link to a
+  work needs `<PanelOpening />` inside it.
+- Tried in between and dropped the same day: blurring the clicked photo until the
+  panel arrived (looked cheap on soft or low-resolution covers).
+- Why the first version of the frame flickered: the card shows the work's cover,
+  but the panel only led with the cover when the cover was not also in the
+  gallery; otherwise it led with the gallery's first photo, so the photo changed
+  when the work arrived. Fix (`project-panel.tsx`): the cover always comes first
+  and appears only once; the gallery follows without it.
+- Polish: the frame's photo placeholders are a soft tint on the band (were white
+  boxes), the pulse is slower (1.8 s) and off with reduced motion; the panel's
+  sharper lead photo fades in (200 ms) over the card's photo (`.from-opening`,
+  `SanityImage` gained an optional `onLoad`).
+- Cards with a cropped photo (services, home, map, blog) pass it to the frame as
+  `<PanelOpening photo={…} />`, which loads it whole, so the picture does not zoom
+  when the details arrive. The home map's cards no longer scroll the page to the top.
+- Checked on the production build, desktop and phone, on a slowed connection: same
+  photo before and after, cancelling, Anterior / Următor, reduced motion. Browser
+  tests: 72 passed, 4 skipped, the 2 known footer failures.
 
 ### 2026-12-04 (sitemap, robots, sharing metadata)
 

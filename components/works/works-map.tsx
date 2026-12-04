@@ -90,7 +90,7 @@ export function WorksMap({works, rows, place, count, onPick, onOpen, countries, 
               <b className="block truncate font-display text-[1.0625rem] font-semibold leading-[1.1]">{work.title}</b>
               <small className="mt-0.5 block text-[0.75rem] leading-[1.3] text-ink-soft">{[work.categoryTitle, shortPlace(work, countries)].filter(Boolean).join(' · ')}</small>
             </span>
-            <PanelOpening />
+            <PanelOpening photo={work.image} />
           </Link>
         ) : null}
       </div>

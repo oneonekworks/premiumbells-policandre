@@ -61,9 +61,11 @@ export function ProjectPanel({project, slug, mode, list, lang, dictionary}: {
   const described = subject(project.title, project.location?.locality);
 
   const gallery = project.gallery ?? [];
-  const cover = project.coverImage?.asset && !gallery.some((image) => image.asset?._ref === project.coverImage?.asset?._ref)
-    ? [{...project.coverImage, _key: 'cover'}] : [];
-  const all = [...cover, ...gallery];
+  // The cover always comes first (and only once): it is the photo on the card
+  // the visitor clicked, so the panel opens on it and nothing swaps (v6.3d).
+  const coverRef = project.coverImage?.asset?._ref;
+  const cover = project.coverImage?.asset ? [{...project.coverImage, _key: 'cover'}] : [];
+  const all = [...cover, ...gallery.filter((image) => !coverRef || image.asset?._ref !== coverRef)];
   const photos: PanelPhoto[] = all.map((image, index) => ({
     ...image,
     alt: photoAlt(image, described, {index, total: all.length, template: dictionary.portfolio.photoOf}),
