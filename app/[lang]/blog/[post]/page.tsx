@@ -6,6 +6,7 @@ import {BylineCard, MetaLine, postPath} from '@/components/blog/byline-card';
 import {SanityImage} from '@/components/sanity-image';
 import {workLine} from '@/components/services/blocks';
 import {Breadcrumb} from '@/components/services/story-hero';
+import {PanelOpening} from '@/components/works/panel-opening';
 import {photoAlt, subject} from '@/lib/alt';
 import {getDictionary, type Dictionary} from '@/lib/i18n/dictionaries';
 import {isLang, localizedHref, type Lang} from '@/lib/i18n/routing';
@@ -144,6 +145,7 @@ function Related({post, lang, dictionary, shell}: {post: BlogPost; lang: Lang; d
                 <b className="lg:!text-2xl">{card.title}</b>
                 {card.line ? <small>{card.line}</small> : null}
               </span>
+              {card.work ? <PanelOpening /> : null}
             </Link>
           </li>
         ))}

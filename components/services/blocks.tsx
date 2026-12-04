@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type {ReactNode} from 'react';
 import {SanityImage} from '@/components/sanity-image';
+import {PanelOpening} from '@/components/works/panel-opening';
 import {photoAlt, subject} from '@/lib/alt';
 import type {Dictionary} from '@/lib/i18n/dictionaries';
 import {specText} from '@/lib/projects';
@@ -150,6 +151,7 @@ export function WorkCards({works, lang, categorySlug, metal, countries, columns 
             <b className="!text-2xl">{work.title}</b>
             <small>{workLine(work, countries)}</small>
           </span>
+          <PanelOpening />
         </Link>
       ))}
     </div>

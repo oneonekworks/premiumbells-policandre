@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type {CSSProperties} from 'react';
 import {EuropeMap, type MapDot, type MapLeader} from '@/components/map/europe-map';
 import {SanityImage} from '@/components/sanity-image';
+import {PanelOpening} from '@/components/works/panel-opening';
 import {mapCountries, placeLonLat, project, type MapCountry} from '@/lib/europe-map';
 import type {Dictionary} from '@/lib/i18n/dictionaries';
 import {plural} from '@/lib/i18n/format';
@@ -136,6 +137,7 @@ function PinCard({pin, lang, className, style, size, photoLabel}: {
     <Link href={localizedHref(lang, projectPath(work.categorySlug, work.slug))} aria-haspopup="dialog" style={style}
       className={`${frame} transition-[translate,box-shadow] duration-300 ease-light hover:z-[3] hover:-translate-y-1 hover:shadow-e3 focus-visible:z-[3] focus-visible:-translate-y-1 focus-visible:shadow-e3 motion-reduce:still`}>
       {body}
+      <PanelOpening />
     </Link>
   );
 }

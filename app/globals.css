@@ -186,7 +186,7 @@
     scroll-padding-top: var(--spacing-header);
   }
 
-  html:has(dialog[open]) {
+  html:has(dialog[open], .panel-opening) {
     overflow: hidden;
   }
 
@@ -742,8 +742,15 @@
   @media (prefers-reduced-motion: reduce) { .works-strip { transition: none; } }
 
   /* Project panel: floating from the right (phones: a sheet from below). */
-  .project-panel { animation: works-fade 280ms var(--ease-light); }
-  .project-panel .pp-sheet { animation: panel-in 320ms var(--ease-light); }
+  /* --pp-delay: the panel continues the entrance its opening frame began (panel-opening.tsx). */
+  .project-panel { animation: works-fade 280ms var(--ease-light) var(--pp-delay, 0ms); }
+  .project-panel .pp-sheet { animation: panel-in 320ms var(--ease-light) var(--pp-delay, 0ms); }
+  .pp-lead { background: var(--pp-photo, none) var(--pp-position, center) / cover; }
+  .panel-opening::backdrop { background: transparent; }
+  .panel-opening .pp-wait { animation: pp-wait 1.4s ease-in-out infinite; }
+  /* Anterior / Următor: the shown work fades back while the next one loads. */
+  .project-panel .pp-sheet > * { transition: opacity var(--duration-line) var(--ease-light) 80ms; }
+  .project-panel:has([data-turning]) .pp-sheet > * { opacity: 0.45; }
   @media (width < 64rem) { .project-panel .pp-sheet { animation-name: sheet-in; } }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .project-panel { background: rgb(11 37 35 / 0.6); } }
   @media (prefers-reduced-transparency: reduce) { .project-panel { background: rgb(11 37 35 / 0.6); backdrop-filter: none; } }
@@ -772,6 +779,7 @@
 }
 
 @keyframes works-sub-in { from { opacity: 0; max-width: 0; } to { opacity: 1; max-width: 280px; } }
+@keyframes pp-wait { 50% { opacity: 0.5; } }
 @keyframes works-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes panel-in { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }

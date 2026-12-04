@@ -3,6 +3,7 @@ import {SanityImage} from '@/components/sanity-image';
 import {photoAlt, subject} from '@/lib/alt';
 import {craftMetal, tileMeta, type WorkLike} from '@/lib/works';
 import type {SanityImageValue} from '@/sanity/image';
+import {PanelOpening} from './panel-opening';
 
 /** A work as the Works page sends it to the browser. */
 export type BrowserWork = WorkLike & {href: string; image: (SanityImageValue & {width?: number | null; height?: number | null}) | null};
@@ -33,6 +34,7 @@ export function WorkTile({work, countries, priority = false}: {
         <b className="block font-display text-[1.625rem] font-semibold leading-[1.12]">{work.title}</b>
         <span className="mt-1 block truncate text-caption leading-[1.4] text-[#d3e2de]">{meta}</span>
       </span>
+      <PanelOpening />
     </Link>
   );
 }

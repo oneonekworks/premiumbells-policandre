@@ -155,6 +155,17 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-04 (Project panel opens on the click)
+
+- User's request: no sign of a click for the second the server needs. Every link
+  that opens a work now contains `PanelOpening` (`components/works/panel-opening.tsx`):
+  the panel's frame opens at once with the clicked card's photo and name, and the
+  real panel takes its place when it arrives. ×, Escape or a click outside cancels.
+  Anterior / Următor fade the shown work while the next one loads. A new link to a
+  work needs `<PanelOpening />` inside it.
+- Frame on screen 8–37 ms after the click (production build, 1.5 s server delay);
+  browser tests unchanged (72 passed, 4 skipped, the 2 known failures).
+
 ### 2026-12-04 (sitemap, robots, sharing metadata)
 
 - `app/sitemap.ts` (92 published pages; leaves out `noIndex` documents) and

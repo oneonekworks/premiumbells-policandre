@@ -8,6 +8,7 @@ import {mapCountries, placeLonLat, project, type MapSize} from '@/lib/europe-map
 import type {Dictionary} from '@/lib/i18n/dictionaries';
 import {craftMetal, placeOf, samePlace, shortPlace, type Place, type PlaceRow} from '@/lib/works';
 import type {BrowserWork} from './work-tile';
+import {PanelOpening} from './panel-opening';
 
 type T = Dictionary['works6'];
 
@@ -89,6 +90,7 @@ export function WorksMap({works, rows, place, count, onPick, onOpen, countries, 
               <b className="block truncate font-display text-[1.0625rem] font-semibold leading-[1.1]">{work.title}</b>
               <small className="mt-0.5 block text-[0.75rem] leading-[1.3] text-ink-soft">{[work.categoryTitle, shortPlace(work, countries)].filter(Boolean).join(' · ')}</small>
             </span>
+            <PanelOpening />
           </Link>
         ) : null}
       </div>
