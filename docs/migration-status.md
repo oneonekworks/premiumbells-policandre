@@ -155,16 +155,15 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
-### 2026-12-04 (Project panel opens on the click)
+### 2026-12-04 (click feedback on works)
 
-- User's request: no sign of a click for the second the server needs. Every link
-  that opens a work now contains `PanelOpening` (`components/works/panel-opening.tsx`):
-  the panel's frame opens at once with the clicked card's photo and name, and the
-  real panel takes its place when it arrives. ×, Escape or a click outside cancels.
-  Anterior / Următor fade the shown work while the next one loads. A new link to a
-  work needs `<PanelOpening />` inside it.
-- Frame on screen 8–37 ms after the click (production build, 1.5 s server delay);
-  browser tests unchanged (72 passed, 4 skipped, the 2 known failures).
+- A clicked work's photo blurs softly until the Project panel arrives, complete
+  (user's idea). Every link that opens a work contains `PanelOpening`
+  (`components/works/panel-opening.tsx`); a new one needs it too. Anterior /
+  Următor fade the shown work while the next one loads.
+- Tried first and dropped the same day: the panel's frame opening at once with the
+  card's photo. The photo changed under the user's eyes when a work's gallery does
+  not start with its cover.
 
 ### 2026-12-04 (sitemap, robots, sharing metadata)
 
