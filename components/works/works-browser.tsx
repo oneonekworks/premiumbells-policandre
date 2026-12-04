@@ -193,8 +193,8 @@ export function WorksBrowser({works, categories, base, initial, lang, t, countri
         <button key={value} type="button" aria-pressed={on} onClick={() => pickCraft(value)}
           data-craft-on={on ? '' : undefined}
           className={phone
-            ? `inline-flex flex-none items-center rounded-pill border font-medium transition-colors duration-(--duration-line) ${docks ? 'h-10 px-3.5 text-[0.875rem]' : 'h-11 px-4.5 text-[0.9375rem]'} ${on ? `${chipOn[value]} text-white` : 'border-hairline bg-white text-ink hover:bg-teal-tint'}`
-            : `inline-flex h-10 flex-none items-center whitespace-nowrap rounded-pill px-4 text-[0.9375rem] font-medium transition-colors duration-(--duration-line) ${on ? `${chipOn[value]} text-white` : 'text-ink hover:bg-teal-tint'}`}>
+            ? `inline-flex flex-none items-center rounded-pill border font-semibold transition-colors duration-(--duration-line) ${docks ? 'h-10 px-3.5 text-[0.875rem]' : 'h-12 px-5 text-base shadow-e1'} ${on ? `${chipOn[value]} text-white` : 'border-hairline bg-white text-ink hover:bg-teal-tint'}`
+            : `inline-flex h-12 flex-none items-center whitespace-nowrap rounded-pill px-4.5 text-[1.0625rem] font-semibold transition-colors duration-(--duration-line) ${on ? `${chipOn[value]} text-white` : 'text-ink hover:bg-teal-tint'}`}>
           <i aria-hidden="true" className={`mr-2 inline-block h-[3px] w-4 flex-none rounded-[2px] ${craftBar[value]}`} />
           {label}
         </button>
@@ -208,7 +208,7 @@ export function WorksBrowser({works, categories, base, initial, lang, t, countri
             const on = state.tip === tip;
             return (
               <button key={tip} type="button" aria-pressed={on} aria-label={on ? t.bellOff[tip] : t.bellOnly[tip]} onClick={() => pickTip(tip)}
-                className={`works-sub inline-flex flex-none items-center gap-1.5 rounded-pill px-3.5 text-[0.875rem] font-medium ${docks ? 'h-10' : 'h-11'} ${on ? 'border-[1.5px] border-graphite bg-white text-graphite' : 'border border-[rgb(51_54_59/0.3)] text-ink'}`}>
+                className={`works-sub inline-flex flex-none items-center gap-1.5 rounded-pill px-3.5 text-[0.875rem] font-medium ${docks ? 'h-10' : 'h-12'} ${on ? 'border-[1.5px] border-graphite bg-white text-graphite' : 'border border-[rgb(51_54_59/0.3)] text-ink'}`}>
                 {t.bell[tip]}{on && docks ? ` · ${matches.length}` : ''}{on ? <CrossIcon /> : null}
               </button>
             );
@@ -220,7 +220,7 @@ export function WorksBrowser({works, categories, base, initial, lang, t, countri
             const on = state.tip === tip;
             return (
               <button key={tip} type="button" aria-pressed={on} aria-label={on ? t.bellOff[tip] : t.bellOnly[tip]} onClick={() => pickTip(tip)}
-                className={`inline-flex h-8 flex-none items-center gap-1.5 whitespace-nowrap rounded-pill px-3 text-[0.875rem] font-medium transition-colors duration-(--duration-line) ${on ? 'bg-white text-graphite shadow-[inset_0_0_0_1.5px_var(--color-graphite)]' : 'text-ink hover:bg-teal-tint'}`}>
+                className={`inline-flex h-9 flex-none items-center gap-1.5 whitespace-nowrap rounded-pill px-3 text-[0.875rem] font-medium transition-colors duration-(--duration-line) ${on ? 'bg-white text-graphite shadow-[inset_0_0_0_1.5px_var(--color-graphite)]' : 'text-ink hover:bg-teal-tint'}`}>
                 {t.bell[tip]}{on ? <CrossIcon /> : null}
               </button>
             );
@@ -289,7 +289,7 @@ export function WorksBrowser({works, categories, base, initial, lang, t, countri
   const searchDesktop = (
     <>
       <button type="button" aria-label={t.search} aria-expanded={searchOpen} onClick={() => { setSearchOpen(true); requestAnimationFrame(() => field.current?.focus()); }}
-        className="grid size-11 flex-none place-items-center rounded-full border border-hairline bg-white text-ink transition-colors hover:bg-teal-tint">
+        className="grid size-11 flex-none place-items-center rounded-full bg-band text-ink transition-colors hover:bg-teal-tint">
         <SearchIcon />
       </button>
       {searchOpen ? (
@@ -312,30 +312,31 @@ export function WorksBrowser({works, categories, base, initial, lang, t, countri
   return (
     <>
       {children}
-      <section ref={band} aria-label={t.title} className={`m-band fxs relative isolate -mt-18 pb-22 pt-22 lg:-mt-21 lg:pb-34 lg:pt-28 ${craft ? moodClass[craft] : ''}`}>
+      <section ref={band} aria-label={t.title} className={`m-band fxs relative isolate -mt-18 pb-22 pt-22 lg:-mt-21 lg:pb-34 lg:pt-28 xl:pt-24 ${craft ? moodClass[craft] : ''}`}>
         <div className="fxg" aria-hidden="true"><i className="g-pol" /><i className="g-clo" /><i className="g-ico" /><i className="g-rec" /></div>
         {/* Desktop shelf (CHANGES-v6.3 §5): band + the craft's mood behind the header and the
             bar, fading out over 24 px; the wall passes under it. Sticky inside the band, so it
             leaves with the band and never covers the footer; shown once the wall has moved. */}
         <div aria-hidden="true"
-          className={`wshelf pointer-events-none sticky top-0 z-[18] -mb-22 -mt-28 hidden h-50 isolate xl:block ${scrolled ? '' : 'invisible'}`}>
+          className={`wshelf pointer-events-none sticky top-0 z-[18] -mb-26 -mt-24 hidden h-50 isolate xl:block ${scrolled ? '' : 'invisible'}`}>
           <div className="fxg" aria-hidden="true"><i className="g-pol" /><i className="g-clo" /><i className="g-ico" /><i className="g-rec" /></div>
         </div>
         <div ref={sentinel} id="lucrari-filtre" aria-hidden="true" className="h-0" />
 
-        {/* Desktop (board V6Works): the category pill, then search + Galerie | Hartă at the right.
+        {/* Desktop: one white bar, the strongest object above the wall (the menu steps back, `works:`):
+            the categories, then search + Galerie | Hartă at the right.
             It looks the same at the top of the page and while the wall scrolls under it. */}
         <div role="region" aria-label={t.filters}
-          className="sticky top-28 z-[19] mx-auto hidden max-w-300 items-center justify-between gap-3 xl:flex">
-          <div role="group" aria-label={t.categoryGroup} className="glass-light flex min-w-0 items-center gap-0.5 rounded-pill p-1 shadow-e1">
+          className="sticky top-24 z-[19] mx-auto hidden w-[calc(100%-2rem)] max-w-300 items-center justify-between gap-3 rounded-pill bg-white p-2 shadow-e2 xl:flex">
+          <div role="group" aria-label={t.categoryGroup} className="flex min-w-0 items-center gap-1">
             {craftButtons(false)}
           </div>
           <div className="relative flex flex-none items-center gap-2">
             {searchDesktop}
             {/* With the bell types in, the labels give way below 1536 (they do not fit 1200 with everything else). */}
             {craft === 'clopote'
-              ? <>{viewToggle(true, 'glass-light p-1 shadow-e1 2xl:hidden')}{viewToggle(false, 'glass-light p-1 shadow-e1 max-2xl:hidden')}</>
-              : viewToggle(false, 'glass-light p-1 shadow-e1')}
+              ? <>{viewToggle(true, 'bg-band p-1 2xl:hidden')}{viewToggle(false, 'bg-band p-1 max-2xl:hidden')}</>
+              : viewToggle(false, 'bg-band p-1')}
           </div>
         </div>
 

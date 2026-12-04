@@ -96,12 +96,12 @@ test('"Arată încă 24" adds tiles and keeps the page in the address; the bars 
   await expect.poll(() => tiles(page).count()).toBeGreaterThan(23);
   await expect(page).toHaveURL(/pagina=2/);
 
-  // v6.3 §5: desktop keeps the bar at 112 on the shelf; phones show the fixed strip at the top.
+  // v6.3 §5: desktop keeps the bar at 96 on the shelf; phones show the fixed strip at the top.
   await page.evaluate(() => scrollTo(0, 1600));
   const bar = page.locator('[role=region][aria-label="Filtre lucrări"]').filter({visible: true});
   await expect(bar).toHaveCount(1);
   const wide = page.viewportSize()!.width >= 1200;
-  await expect.poll(async () => (await bar.boundingBox())!.y).toBe(wide ? 112 : 0);
+  await expect.poll(async () => (await bar.boundingBox())!.y).toBe(wide ? 96 : 0);
   // The header keeps its at-rest look (no scrolled lift) on this page.
   await expect(page.locator('header [data-docked]')).toHaveCount(0);
 });

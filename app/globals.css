@@ -3,7 +3,10 @@
 /*
  * Design tokens · v6 "Clarity" (v6.2, locked 2026-11-17).
  * Source: docs/design/clarity-v6/tokens.css (the board files win where they
- * differ). Adapted: fonts come from next/font (see @theme inline below) and
+ * differ). Adapted: fonts come from next/font (see /* Lucrările noastre: the menu steps back for the filter bar (works-browser.tsx). */
+@custom-variant works (body:has(#lucrari-filtre) &);
+
+@theme inline below) and
  * the warm v2–v6.1 lightbox recipes are left out. The Patina aliases and
  * recipes were deleted in V7 (docs/design-plan.md).
  * Contrast ratios (WCAG 2.x) are noted on every colour used for text.

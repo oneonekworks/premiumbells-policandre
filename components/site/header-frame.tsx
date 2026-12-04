@@ -9,7 +9,8 @@ import {useEffect, useRef, useState, type ReactNode} from 'react';
  * down quickly hides it, any scroll up brings it back (M07); never while a
  * menu is open, never for keyboard focus, never with reduced motion.
  * On Lucrările noastre (v6.3 fixed shelf, `data-works-shelf` on <html>) the
- * header keeps its at-rest look while scrolling, and on desktop it stays.
+ * header keeps its at-rest look while scrolling, and on desktop it stays. It is
+ * also quieter there (`works:`): no pill on desktop, so the filter bar leads.
  */
 export function HeaderFrame({children}: {children: ReactNode}) {
   const frame = useRef<HTMLDivElement>(null);
@@ -60,7 +61,7 @@ export function HeaderFrame({children}: {children: ReactNode}) {
       {/* The glass is a layer behind the content, not the pill itself: an element
           with backdrop-filter stops its children (the mega menu) from blurring the page. */}
       <span aria-hidden="true" className={`absolute inset-0 -z-10 rounded-pill transition-[background-color,box-shadow] duration-(--duration-fade) ease-light ${
-        docked ? 'glass-docked' : 'glass-light shadow-e2'
+        docked ? 'glass-docked' : 'glass-light shadow-e2 works:shadow-e1 works:xl:border-transparent works:xl:bg-transparent works:xl:shadow-none works:xl:backdrop-filter-none'
       }`} />
       {children}
     </div>

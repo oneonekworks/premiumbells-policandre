@@ -155,6 +155,16 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-04 (Works filter bar leads, quiet menu)
+
+- User's request: on Lucrările noastre the menu looked more important than the
+  filters. From 1200 px the categories, search and Galerie / Hartă are one white
+  bar (64 px, `shadow-e2`, 17 px semibold names) at 96 px from the top; phones and
+  tablets get larger category chips. The wall starts where it did.
+- The menu has a quiet variant there only (`works:` in `globals.css`, on when the
+  page has `#lucrari-filtre`): no pill on desktop, a lighter shadow below 1200 px,
+  an outlined phone button. Every other page keeps the normal menu.
+
 ### 2026-12-04 (Project panel opens on the click, v6.3d)
 
 - User's request: no sign of a click for the second the server needs. Every link
