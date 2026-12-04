@@ -162,8 +162,8 @@ These items do not block completing the rest of Phase 0.
 - New craft `accesorii` on the site and in the Studio schema (not deployed). Its
   filter button shows once its category is published.
 - First work: the stair-carpet fixings at the Patriarchal Residence, Bucharest
-  (folder 75; 12 of its 14 photos). `scripts/v8-accesorii.mts` is dry-run only so
-  far: **nothing is written to Sanity yet**. Export before the write:
+  (folder 75; 12 of its 14 photos). `scripts/v8-accesorii.mts` created the category
+  and the work as **drafts, not published yet**. Export before the write:
   `.migration/backups/production-2026-12-04-before-accesorii.tar.gz` (no image records).
 
 ### 2026-12-04 (Works filter bar leads, quiet menu)
