@@ -155,6 +155,18 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (home hero: photos lead again)
+
+- User's feedback: after the scale-down the photo strip (1280×~480) looked small
+  next to the 88 px headline. Desktop now: strip 1408 wide again, height
+  `clamp(420px, 100svh − 23.5rem, 640px)` (619 at 1728×995 with ~20 px under it,
+  640 on taller screens, 424 at 1440×800); the italic second line 0.64em → 0.5em
+  (56 → 44); gaps a little tighter. The 88 headline is unchanged. The three figures
+  sit just below the first screen again. Phones unchanged; suite unchanged.
+- Considered and not done: fading the photo top under the headline (gold words on
+  gold photos lose contrast, the strip is interactive and rotates). An ambient glow
+  behind the headline, tinted by the open slice, stays an option.
+
 ### 2026-12-06 (Privacy page, cookie note, Google Analytics 4 behind consent)
 
 - New page `/confidentialitate` (`app/[lang]/confidentialitate/page.tsx`), Romanian

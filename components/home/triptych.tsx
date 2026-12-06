@@ -98,7 +98,7 @@ export function Triptych({slices, joiner, highlight, labels}: {
 
   return (
     <>
-      <h1 id="home-title" className="mt-4 font-display text-[2.875rem] leading-[1.02] tracking-[-0.015em] text-ink md:mt-5 md:text-hero md:leading-none lg:whitespace-nowrap">
+      <h1 id="home-title" className="mt-4 font-display text-[2.875rem] leading-[1.02] tracking-[-0.015em] text-ink md:mt-5 md:text-hero md:leading-none lg:mt-4 lg:whitespace-nowrap">
         {slices.map((slice, index) => (
           <span key={slice.key}>
             {index === 1 ? joiner[0] : index === 2 ? joiner[1] : null}
@@ -109,13 +109,13 @@ export function Triptych({slices, joiner, highlight, labels}: {
           </span>
         ))}
         {highlight && (
-          <span className="mt-3 block text-[1.75rem] italic leading-[1.15] text-teal-700 md:mt-3.5 md:text-[0.64em] md:leading-[1.1]">{highlight}</span>
+          <span className="mt-3 block text-[1.75rem] italic leading-[1.15] text-teal-700 md:mt-3.5 md:text-[0.64em] md:leading-[1.1] lg:mt-2.5 lg:text-[0.5em]">{highlight}</span>
         )}
       </h1>
 
-      <div className="mt-8 px-3 md:mt-12 md:px-4 lg:mt-10">
+      <div className="mt-8 px-3 md:mt-12 md:px-4 lg:mt-8">
         <div ref={panel}
-          className="relative mx-auto max-w-[88rem] overflow-hidden lg:max-w-[80rem] rounded-[1.5rem] bg-teal-950 text-left shadow-e3 lg:h-[clamp(380px,calc(100svh-32rem),520px)] lg:rounded-hero">
+          className="relative mx-auto max-w-[88rem] overflow-hidden rounded-[1.5rem] bg-teal-950 text-left shadow-e3 lg:h-[clamp(420px,calc(100svh-23.5rem),640px)] lg:rounded-hero">
           <div className="tri-row" style={{'--n': slices.length} as CSSProperties}>
             {slices.map((slice, index) => {
               const isOpen = open === index;
