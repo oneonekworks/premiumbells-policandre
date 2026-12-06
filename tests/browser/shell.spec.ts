@@ -9,10 +9,12 @@ test('Romanian and English shells render with language-specific URLs', async ({p
   await expect(page.locator('main h1')).toBeVisible();
   await expect(page.locator('footer')).toContainText('CUI');
 
+  // Romanian-only launch (NEXT_PUBLIC_SITE_ENGLISH off): no language switch; /en still renders.
   const scope = isMobile ? page.getByRole('dialog', {name: 'Meniu'}) : page.locator('header');
   if (isMobile) await page.getByRole('button', {name: 'Deschide meniul'}).click();
-  await scope.getByRole('link', {name: /^Limba: română/}).click();
-  await expect(page).toHaveURL(/\/en$/);
+  await expect(scope.getByRole('link', {name: /^Limba:/})).toHaveCount(0);
+  await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(0);
+  await page.goto('/en');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
   if (!isMobile) {

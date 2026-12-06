@@ -171,7 +171,7 @@ test('the English blog is a 404 while it has no posts, and menus do not link to 
   await expect(page.locator('header a[href="/en/blog"]')).toHaveCount(0);
   await expect(page.locator('footer a[href="/en/blog"]')).toHaveCount(0);
   await page.goto('/blog');
-  await expect(page.locator('header [hreflang="en"]').first()).toHaveAttribute('href', '/en');
+  await expect(page.locator('header [hreflang="en"]')).toHaveCount(0); // no language switch at the Romanian-only launch
 });
 
 test('legacy blog addresses redirect permanently', async ({request}) => {

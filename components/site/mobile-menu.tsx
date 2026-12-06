@@ -21,7 +21,7 @@ export function MobileMenu({logo, items, groups, labels, phoneHref, offerHref, l
   labels: {open: string; close: string; title: string; nav: string; call: string; offer: string};
   phoneHref: string;
   offerHref: string;
-  languageToggle: ReactNode;
+  languageToggle?: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
@@ -107,7 +107,7 @@ export function MobileMenu({logo, items, groups, labels, phoneHref, offerHref, l
                 </Link>
               );
             })}
-            <div className="mt-2">{languageToggle}</div>
+            {languageToggle && <div className="mt-2">{languageToggle}</div>}
           </nav>
           <div className="grid shrink-0 grid-cols-2 gap-2 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <a href={phoneHref} className="btn btn-secondary px-6">{labels.call}</a>

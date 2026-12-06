@@ -6,6 +6,7 @@ import type {Shell, ShellLink} from '@/lib/shell';
 import {BottomBar} from './bottom-bar';
 import {ArrowV6Icon, FacebookIcon, InstagramIcon, MailIcon, PhoneV6Icon, PinIcon, YouTubeIcon} from './icons';
 import {LanguageToggle} from './language-switcher';
+import {site} from '@/lib/site';
 import {Logo} from './logo';
 
 const socialIcons = {facebook: FacebookIcon, instagram: InstagramIcon, youtube: YouTubeIcon};
@@ -126,7 +127,7 @@ export function SiteFooter({lang, dictionary, shell}: {lang: Lang; dictionary: D
                 <a href={shell.credit.href} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center font-semibold text-on-dark hover:underline hover:underline-offset-4">{shell.credit.name}</a>
               </p>
               <span className="flex items-center gap-2">
-                <LanguageToggle current={lang} names={dictionary.language} missing={shell.missingPaths} variant="footer" />
+                {site.english && <LanguageToggle current={lang} names={dictionary.language} missing={shell.missingPaths} variant="footer" />}
                 {company.social.map((item) => {
                   const Icon = socialIcons[item.network];
                   return (

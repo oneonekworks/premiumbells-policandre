@@ -6,6 +6,7 @@ import {offerAnchor} from './footer';
 import {HeaderFrame} from './header-frame';
 import {PhoneV6Icon} from './icons';
 import {LanguageToggle} from './language-switcher';
+import {site} from '@/lib/site';
 import {Logo} from './logo';
 import {MobileMenu} from './mobile-menu';
 import {NavLinks, type WorksCard} from './nav-links';
@@ -25,7 +26,7 @@ export function SiteHeader({lang, dictionary, shell}: {lang: Lang; dictionary: D
     image: shell.works.image,
   };
   const home = localizedHref(lang, '/');
-  const languageToggle = (
+  const languageToggle = site.english && (
     <LanguageToggle current={lang} names={dictionary.language} missing={shell.missingPaths} />
   );
 
@@ -55,7 +56,7 @@ export function SiteHeader({lang, dictionary, shell}: {lang: Lang; dictionary: D
             labels={{...dictionary.menu, nav: dictionary.nav.label, call: dictionary.offer.call, offer: dictionary.offer.title}}
             phoneHref={phone.href}
             offerHref={`#${offerAnchor}`}
-            languageToggle={<LanguageToggle current={lang} names={dictionary.language} missing={shell.missingPaths} variant="menu" />}
+            languageToggle={site.english && <LanguageToggle current={lang} names={dictionary.language} missing={shell.missingPaths} variant="menu" />}
           />
         </div>
       </HeaderFrame>

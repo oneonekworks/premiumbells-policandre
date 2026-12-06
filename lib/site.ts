@@ -5,4 +5,10 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.policandre.ro',
   /** Off until launch: search engines are told to skip every page. Set only on the live site's production host. */
   indexable: process.env.NEXT_PUBLIC_SITE_INDEXABLE === '1',
+  /**
+   * Off for the Romanian-only launch (user's decision, 2026-12-06): no RO / EN switch,
+   * and English pages are left out of the sitemap and hreflang. Set to 1 when the
+   * English content is ready.
+   */
+  english: process.env.NEXT_PUBLIC_SITE_ENGLISH === '1',
 } as const;

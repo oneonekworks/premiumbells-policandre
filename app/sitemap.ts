@@ -24,5 +24,6 @@ async function entries(lang: Lang): Promise<MetadataRoute.Sitemap> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  return (await Promise.all(languages.map(entries))).flat();
+  const live = site.english ? languages : languages.filter((lang) => lang === 'ro');
+  return (await Promise.all(live.map(entries))).flat();
 }

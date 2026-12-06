@@ -155,6 +155,14 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Romanian-only launch)
+
+- User's decision: English stays hidden until its content is ready.
+  `NEXT_PUBLIC_SITE_ENGLISH` (off unless set to 1) hides the RO / EN switch in the
+  header, the phone menu and the footer, and leaves English out of the sitemap and
+  the hreflang alternates. `/en` pages still render if typed in, but nothing links
+  to them. To turn English on: set the variable to 1 and rebuild.
+
 ### 2026-12-06 (bell types checked against the photos)
 
 - User's request: the Cu jug / Fără balans filters mixed both kinds. Every bell

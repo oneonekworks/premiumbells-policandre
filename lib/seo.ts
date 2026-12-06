@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {defaultLang, localizedHref, type Lang} from './i18n/routing';
+import {site} from './site';
 
 /**
  * Canonical and hreflang alternates for one page. `paths` holds the internal
@@ -11,7 +12,7 @@ export function languageAlternates(
 ): Metadata['alternates'] {
   const languages: Record<string, string> = Object.fromEntries(
     (Object.entries(paths) as [Lang, string | null | undefined][])
-      .filter((entry): entry is [Lang, string] => Boolean(entry[1]))
+      .filter((entry): entry is [Lang, string] => Boolean(entry[1]) && (site.english || entry[0] === defaultLang))
       .map(([code, path]) => [code, localizedHref(code, path)]),
   );
   if (paths[defaultLang]) languages['x-default'] = localizedHref(defaultLang, paths[defaultLang]);
