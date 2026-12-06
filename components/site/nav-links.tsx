@@ -13,6 +13,8 @@ export type NavItem = {
   href: string;
   menu?: 'services';
   hint?: string | null;
+  /** Short name for the desktop mega menu (the phone menu keeps the full one). */
+  shortLabel?: string | null;
   image?: SanityImageValue | null;
 };
 
@@ -50,15 +52,15 @@ export function MenuRow({item, active, onNavigate, compact = false}: {
       aria-current={active ? 'page' : undefined}
       onClick={onNavigate}
       className={`grid items-center gap-3.5 rounded-caption transition-colors duration-(--duration-line) ease-light ${
-        compact ? 'min-h-17 grid-cols-[72px_minmax(0,1fr)] py-1.5' : 'min-h-[78px] grid-cols-[88px_minmax(0,1fr)] p-1.5 hover:bg-teal-tint focus-visible:bg-teal-tint'
+        compact ? 'min-h-17 grid-cols-[72px_minmax(0,1fr)] py-1.5' : 'min-h-[78px] grid-cols-[88px_minmax(0,1fr)] gap-4 p-1.5 hover:bg-teal-tint focus-visible:bg-teal-tint'
       } ${active ? 'bg-teal-tint' : ''}`}
     >
       <span className={`relative overflow-hidden rounded-[10px] bg-band ${compact ? 'h-[54px] w-[72px]' : 'h-[66px] w-[88px] shadow-e1'}`}>
         <SanityImage image={item.image && {...item.image, alt: ''}} ratio={4 / 3} sizes={compact ? '72px' : '88px'} />
       </span>
       <span className="min-w-0">
-        <span className={`block font-display text-[1.3125rem] font-semibold leading-[1.1] ${active ? 'text-teal-900' : 'text-ink'}`}>{item.label}</span>
-        {item.hint ? <span className="mt-0.5 block truncate text-caption text-ink-soft">{item.hint}</span> : null}
+        <span className={`block font-display text-[1.3125rem] font-semibold leading-[1.1] ${active ? 'text-teal-900' : 'text-ink'}`}>{compact ? item.label : item.shortLabel ?? item.label}</span>
+        {item.hint ? <span className={`block text-caption text-ink-soft ${compact ? 'mt-0.5 truncate' : 'mt-1 line-clamp-2 leading-[1.4]'}`}>{item.hint}</span> : null}
       </span>
     </Link>
   );
@@ -152,12 +154,12 @@ function ServicesMenu({item, groups, works}: {item: NavItem; groups: ServiceGrou
         onBlur={(event) => {
           if (!root.current?.contains(event.relatedTarget as Node)) close();
         }}
-        className="glass-light absolute inset-x-0 top-full z-50 mt-2 grid grid-cols-[repeat(3,minmax(0,1fr))_248px] gap-5 rounded-[24px] p-6 shadow-e3 transition-[opacity,translate,display] transition-discrete duration-(--duration-fade) ease-light starting:-translate-y-2 starting:opacity-0"
+        className="glass-light absolute inset-x-0 top-full z-50 mt-2 grid grid-cols-[repeat(3,minmax(0,1fr))_200px] gap-x-6 gap-y-5 rounded-[24px] p-6 2xl:-inset-x-16 2xl:grid-cols-[repeat(3,minmax(0,1fr))_248px] 2xl:gap-x-7 2xl:p-7 shadow-e3 transition-[opacity,translate,display] transition-discrete duration-(--duration-fade) ease-light starting:-translate-y-2 starting:opacity-0"
       >
         {groups.map((group) => (
           <div key={group.title}>
             <GroupHeading group={group} onNavigate={close} />
-            <ul>
+            <ul className="flex flex-col gap-2">
               {group.items.map((child) => (
                 <li key={child.href}>
                   <MenuRow item={child} active={isActive(pathname, child.href)} onNavigate={close} />

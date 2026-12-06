@@ -24,6 +24,8 @@ export type ShellLink = {
   menu?: 'services';
   /** Submenu rows: one short line and a thumbnail. */
   hint?: string | null;
+  /** The service's short name (home cards); the desktop mega menu shows it so names fit one line. */
+  shortLabel?: string | null;
   image?: SanityImageValue | null;
 };
 export type SocialNetwork = 'facebook' | 'instagram' | 'youtube';
@@ -109,7 +111,7 @@ async function serviceGroups(lang: Lang, dictionary: Dictionary): Promise<Servic
       metal: metals[index % metals.length],
       items: services.map((service) => ({
         label: service.title!, href: localizedHref(lang, servicePath(service.parentSlug, service.slug!)),
-        hint: service.cardLabel, image: service.coverImage,
+        shortLabel: service.shortName, hint: service.cardLabel, image: service.coverImage,
       })),
     }];
   });

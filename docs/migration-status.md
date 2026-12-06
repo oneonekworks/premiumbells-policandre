@@ -155,6 +155,16 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (roomier Servicii mega menu)
+
+- User's feedback: the desktop mega menu felt crowded. Cause: ~165 px of text per
+  row, so full service titles wrapped to 2–3 lines and the hints were cut ("…").
+- Desktop menu rows now use the service's short name (`shortName`, as the home
+  cards; the phone menu keeps the full title), hints wrap to 2 lines instead of
+  truncating, rows 8 apart, columns 24–28 apart. From 1440 wide the panel is 1328
+  (64 wider than the header pill on each side); below that the "Toate lucrările"
+  card is 200 instead of 248. Height at 1728: ~530 → 445. Browser suite unchanged.
+
 ### 2026-12-06 (fix: Works filter lines 56 px wide)
 
 - Bug from 02cb9ee: the new spacing token `--spacing-block` made Tailwind generate
