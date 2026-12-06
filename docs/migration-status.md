@@ -155,6 +155,16 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Uși: sharper hero insets)
+
+- User's photos: the two small cards over the Uși hero photo now show the
+  tympanum (Mântuitorul pe Mahramă between two angels, cropped in Sanity to the
+  arch) and Sfântul Antonie de la Pecerska in relief on a door leaf, in place
+  of the older shots (the second showed people at the door). Titles and lines
+  unchanged. Written to Sanity with `scripts/v9-usi-insets.mts` (files in
+  `.migration/uploads/usi-insets/`; a third photo, Sfântul Teodosie, is kept
+  there as an alternative for the second card).
+
 ### 2026-12-06 (Home map: Italy instead of Belgium)
 
 - User's note: the map story named Belgium, where there is no work yet, and
