@@ -33,19 +33,20 @@ type Pin = {
 };
 
 // Hand-placed card positions from the board (percent of the 1200 × 700 box):
-// four around Romania, one per country abroad. Cards are 11.5% wide, about
+// four around Romania, one per country abroad (Italy's above Chiari, where
+// Belgium's sat). Cards are 11.5% wide, about
 // 158 units tall at 1200.
 const slots: Record<'ro' | Exclude<MapCountry, 'RO'>, [number, number][]> = {
   ro: [[72.31, 8.81], [84.9, 8.81], [63.85, 33.29], [63.85, 56.48]],
-  MD: [[86.4, 73.56]], GR: [[74.75, 74.53]], ES: [[40.92, 75.17]], BE: [[57.46, 7.51]],
+  MD: [[86.4, 73.56]], GR: [[74.75, 74.53]], ES: [[40.92, 75.17]], IT: [[54, 10]],
 };
 const pinWidth = 138;
 const pinHeight = 158;
 // Placeholder pins (no work in that country yet) keep the board's bar colours.
-const placeholderMetal: Record<MapCountry, Metal> = {RO: 'gold', MD: 'gilt', ES: 'bronze', BE: 'gold', GR: 'gilt'};
+const placeholderMetal: Record<MapCountry, Metal> = {RO: 'gold', MD: 'gilt', ES: 'bronze', IT: 'gold', GR: 'gilt'};
 const countryLabels: {country: MapCountry; at: [number, number]; anchor?: 'start'}[] = [
   {country: 'RO', at: [1010, 347.6]}, {country: 'MD', at: [1096, 262], anchor: 'start'},
-  {country: 'ES', at: [414.3, 515.5]}, {country: 'BE', at: [633.3, 290]}, {country: 'GR', at: [975.5, 534.7]},
+  {country: 'ES', at: [414.3, 515.5]}, {country: 'IT', at: [690, 432]}, {country: 'GR', at: [975.5, 534.7]},
 ];
 
 const hasPhoto = (work: Project) => Boolean(work.slug && work.categorySlug && work.coverImage?.asset);

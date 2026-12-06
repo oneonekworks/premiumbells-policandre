@@ -3,7 +3,9 @@
 // countries with works. Dots, labels, leaders and pins are drawn by the site
 // (components/map/europe-map.tsx), so only this static drawing lives here.
 // The boards' paths come from docs/design/clarity-v6/tools/map-europe.js
-// (Natural Earth 1:50m, conic conformal); re-run after a board changes:
+// (Natural Earth 1:50m, conic conformal). Since 2026-12-06 the drawings
+// highlight Italy (ISO 380) instead of the boards' Belgium (056): re-running
+// this brings Belgium back. Re-run after a board changes:
 //   node scripts/extract-europe-map.mjs
 import {readFileSync, writeFileSync} from 'node:fs';
 

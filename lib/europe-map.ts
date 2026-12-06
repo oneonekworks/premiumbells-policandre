@@ -78,6 +78,11 @@ export function placeLonLat({country, county, locality}: MapPlace): [number, num
   return null;
 }
 
-/** The countries of the homepage map story (one hand-placed card each), in list order; an empty GR card reads Mount Athos. IT is placed on the Works map only. */
-export const mapCountries = ['RO', 'MD', 'ES', 'BE', 'GR'] as const;
+/**
+ * The countries of the homepage map story (one hand-placed card each), in list
+ * order; an empty GR card reads Mount Athos. Their outlines are the highlighted
+ * ones in public/maps (Italy replaced Belgium, which has no work yet, on
+ * 2026-12-06; scripts/extract-europe-map.mjs would bring Belgium back).
+ */
+export const mapCountries = ['RO', 'MD', 'ES', 'IT', 'GR'] as const;
 export type MapCountry = (typeof mapCountries)[number];

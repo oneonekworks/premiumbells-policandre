@@ -155,6 +155,25 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Home map: Italy instead of Belgium)
+
+- User's note: the map story named Belgium, where there is no work yet, and
+  showed a placeholder card there. Italy (Chiari, Brescia) has one.
+- `mapCountries` is now RO, MD, ES, IT, GR: the list over the Atlantic and the
+  phone chips show Italia (1, links to `?tara=it`), and the card above Chiari
+  is the real work (it opens its panel). The card sits where Belgium's did
+  (slot 54% / 10%), with a short leader down to the dot.
+- The three drawings in `public/maps` outline Italy (Natural Earth 1:50m, ISO
+  380, same projection) instead of Belgium. `scripts/extract-europe-map.mjs`
+  notes that re-running it would bring Belgium back.
+- On the home map the ITALIA label sits in the Ligurian Sea (690, 432), since
+  the Argeș and Târgoviște cards cover the middle of Italy. The Works map keeps
+  its label on land and no longer labels Belgium.
+- The lead under the title ("…Spania, Belgia și la Muntele Athos.") is Sanity
+  content: `scripts/v9-home-map-italy.mts` changes Belgia to Italia (dry run
+  checked; `--write` waits for the user's go-ahead).
+- Checked on a production build at 1440 and 375; browser suite as before.
+
 ### 2026-12-06 (Hero figures: a tidy counter instead of the rolling strip)
 
 - User's note: the digit roll looked distorted, with digits passing far above
