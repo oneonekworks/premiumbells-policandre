@@ -108,7 +108,7 @@ export async function PolicandrePage({lang, service, dictionary}: PageProps) {
               filters={copy.models.filters.map(([id, label]) => ({id, label}))}
               labels={{filter: copy.models.filter, showAll: copy.models.showAll, zoom: copy.models.zoom, code: dictionary.services.catalogue.code}}
               lightbox={dictionary.portfolio.lightbox} />
-            <Nudges items={nudges} className="mt-10 lg:mt-block" />
+            <Nudges items={nudges} className="mt-10 lg:mt-stack" />
           </div>
         </Section>
       ) : null}

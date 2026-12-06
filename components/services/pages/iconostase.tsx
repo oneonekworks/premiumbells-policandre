@@ -105,7 +105,7 @@ export async function IconostasePage({lang, service, dictionary, material = null
             <SectionHead kicker={copy.steps.kicker} title={copy.steps.title} />
             <Steps steps={copy.steps.items} metal="gilt" />
             {nudge ? (
-              <Nudges className="mt-10 lg:mt-block"
+              <Nudges className="mt-10 lg:mt-stack"
                 items={[{href: nudge.href, image: nudge.coverImage, question: copy.nudge.question, name: copy.nudge.name, why: copy.nudge.why}]} />
             ) : null}
           </div>

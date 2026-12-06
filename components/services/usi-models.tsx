@@ -127,7 +127,7 @@ export function UsiModels({doors, initial, copy, phone}: {
         <p className="mt-3.5 px-5 text-caption text-ink-soft lg:mt-5 lg:text-center lg:text-meta">{copy.note}</p>
       </div>
 
-      <div aria-live="polite" className="mt-9 lg:mt-block lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-14">
+      <div aria-live="polite" className="mt-9 lg:mt-stack lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-14">
         <div>
           <div className="mb-1 flex items-center justify-between px-5 md:px-0 lg:mb-3">
             <p className="text-caption font-semibold text-ink-soft lg:text-meta">{copy.photos} · {door.photos.length}</p>

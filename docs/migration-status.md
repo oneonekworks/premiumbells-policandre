@@ -155,6 +155,14 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (fix: Works filter lines 56 px wide)
+
+- Bug from 02cb9ee: the new spacing token `--spacing-block` made Tailwind generate
+  `.inline-block { inline-size: 3.5rem }`, so every `inline-block` element (the bars
+  before the Works filter names among them) became 56 px wide. Renamed the token to
+  `--spacing-stack` (`lg:mt-stack`, `lg:gap-stack`); bars are 16 px again.
+  Lesson: a `--spacing-*` name must not match a utility word (block, inline, full…).
+
 ### 2026-12-06 (less space under the service page tops)
 
 - Service heroes on desktop: bottom padding 96 → 56 (`lg:pb-14`), so the next
@@ -182,8 +190,8 @@ These items do not block completing the rest of Phase 0.
 - Audit at 1728×995 of every page type: section padding was already even (88);
   the gaps inside sections were not (title → content 56–72, block → block 72–96).
 - New spacing tokens, desktop only: `--spacing-head` 40 (section title and its lead
-  → content) and `--spacing-block` 56 (between blocks inside a section), used as
-  `lg:mt-head` / `lg:mt-block` / `lg:gap-block` in service blocks, the model
+  → content) and `--spacing-stack` 56 (between blocks inside a section), used as
+  `lg:mt-head` / `lg:mt-stack` / `lg:gap-stack` in service blocks, the model
   catalogue, bell guide, Clopotar flow, Automatizări, Iconostase, Uși, Recondiționare
   stages (88 → 56 apart), the article's "Citiți și" and the 404.
 - Article: the cover photo height follows the window

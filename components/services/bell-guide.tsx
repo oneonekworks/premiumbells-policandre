@@ -235,7 +235,7 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
 
         {sets.length ? (
           <>
-            <h3 className="display mt-10 text-[1.875rem] lg:mt-block lg:text-[2.25rem]">{labels.setsTitle}</h3>
+            <h3 className="display mt-10 text-[1.875rem] lg:mt-stack lg:text-[2.25rem]">{labels.setsTitle}</h3>
             <ul className="mt-4 overflow-hidden rounded-[18px] border border-white/90 bg-white/70 shadow-e1 lg:mt-5 lg:rounded-[24px]">
               {sets.map((item, index) => {
                 const on = index === setIndex;
