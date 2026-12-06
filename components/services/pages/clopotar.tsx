@@ -95,7 +95,7 @@ export function ClopotarPage({lang, service, dictionary}: PageProps) {
         <Section ground="band">
           <div className={wrap}>
             <SectionHead kicker={copy.flow.kicker} title={copy.flow.title} />
-            <div className="mt-7 grid items-stretch lg:mt-14 lg:grid-cols-[minmax(0,1fr)_44px_minmax(0,1fr)_44px_minmax(0,1fr)]">
+            <div className="mt-7 grid items-stretch lg:mt-head lg:grid-cols-[minmax(0,1fr)_44px_minmax(0,1fr)_44px_minmax(0,1fr)]">
               {copy.flow.steps.map((step, index) => (
                 <div key={step.anchor} className="contents">
                   {index ? <Arrow /> : null}

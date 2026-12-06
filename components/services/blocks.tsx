@@ -61,7 +61,7 @@ export type Step = {title: string; text?: string | null};
 /** Numbered steps (Cum lucrăm): 4 columns with a metal bar; phones, rows with the number left. */
 export function Steps({steps, metal, className = ''}: {steps: Step[]; metal: HeroMetal; className?: string}) {
   return (
-    <ol className={`mt-8 grid gap-0 lg:mt-16 lg:gap-10 ${steps.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} ${className}`}>
+    <ol className={`mt-8 grid gap-0 lg:mt-head lg:gap-10 ${steps.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} ${className}`}>
       {steps.map((step, index) => (
         <li key={step.title} className="relative grid grid-cols-[56px_minmax(0,1fr)] gap-4 border-t border-hairline py-5.5 lg:block lg:border-0 lg:py-0 lg:pt-7">
           <i aria-hidden="true" className={`absolute left-0 top-[-2px] h-[3px] w-7 rounded-[2px] lg:top-0 ${metalBar[metal]}`} />
@@ -134,7 +134,7 @@ export function WorkCards({works, lang, categorySlug, metal, countries, columns 
   }));
   return (
     <ProjectListScope label={list?.label ?? ''} items={items} plain>
-    <div className={`-mx-5 mt-7 flex snap-x snap-mandatory scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none] md:mx-0 md:px-0 lg:mt-16 lg:grid lg:gap-x-6 lg:gap-y-10 lg:overflow-visible lg:p-0 ${columns === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+    <div className={`-mx-5 mt-7 flex snap-x snap-mandatory scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none] md:mx-0 md:px-0 lg:mt-head lg:grid lg:gap-x-6 lg:gap-y-10 lg:overflow-visible lg:p-0 ${columns === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
       {works.map((work) => (
         <Link key={work._id} href={href(work)} scroll={false}
           aria-haspopup={hint ? 'dialog' : undefined}

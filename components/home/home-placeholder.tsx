@@ -33,7 +33,7 @@ export function HomePlaceholder({lang, dictionary, phoneHref}: {lang: Lang; dict
       <section aria-labelledby="home-crafts" className="m-band py-22 lg:py-34">
         <div className={page}>
           <h2 id="home-crafts" className="section-title">{home.servicesHeading}</h2>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6">
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-head lg:grid-cols-4 lg:gap-6">
             {home.services.map((service, index) => (
               <li key={service.title} className="rounded-tray border border-white/90 bg-white/55 px-6 pb-7 pt-6">
                 <i aria-hidden="true" className={`family-bar mb-4 block ${bars[index % bars.length]}`} />

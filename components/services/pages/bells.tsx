@@ -170,7 +170,7 @@ export async function BellsPage({lang, service, dictionary}: PageProps) {
           ) : null}
           {otherService ? (
             <Link href={hrefs[other]}
-              className="group mt-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-card bg-band p-3 pb-5 text-ink transition-[background-color,box-shadow] duration-(--duration-fade) hover:bg-white hover:shadow-e2 focus-visible:bg-white focus-visible:shadow-e2 max-md:-mx-2 lg:mt-18 lg:grid-cols-[auto_minmax(0,1fr)_220px] lg:gap-7 lg:rounded-[24px] lg:p-4 lg:pl-8">
+              className="group mt-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-card bg-band p-3 pb-5 text-ink transition-[background-color,box-shadow] duration-(--duration-fade) hover:bg-white hover:shadow-e2 focus-visible:bg-white focus-visible:shadow-e2 max-md:-mx-2 lg:mt-block lg:grid-cols-[auto_minmax(0,1fr)_220px] lg:gap-7 lg:rounded-[24px] lg:p-4 lg:pl-8">
               <span className="relative col-span-full block h-40 overflow-hidden rounded-[14px] lg:order-last lg:col-span-1 lg:h-35 lg:w-55 lg:rounded-image">
                 <SanityImage image={otherService.coverImage && {...otherService.coverImage, alt: ''}} cover sizes="(max-width: 1024px) 100vw, 220px" />
               </span>

@@ -76,7 +76,7 @@ export async function IconostasePage({lang, service, dictionary, material = null
                   <span className="lg:hidden">{copy.materials.leadShort}</span><span className="max-lg:hidden">{copy.materials.lead}</span>
                 </p>
               </div>
-              <ul className="-mx-3 mt-7 grid grid-cols-2 gap-x-2 gap-y-6 px-3 md:mx-0 md:px-0 lg:mt-16 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10">
+              <ul className="-mx-3 mt-7 grid grid-cols-2 gap-x-2 gap-y-6 px-3 md:mx-0 md:px-0 lg:mt-head lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10">
                 {shown.map((item, index) => (
                   <li key={item.slug} className={index === 0 ? 'col-span-2 lg:col-span-1' : ''}>
                     <MaterialLink set={index} href={item.href} className="bo bo-left group h-full max-md:!px-1.5">
@@ -105,7 +105,7 @@ export async function IconostasePage({lang, service, dictionary, material = null
             <SectionHead kicker={copy.steps.kicker} title={copy.steps.title} />
             <Steps steps={copy.steps.items} metal="gilt" />
             {nudge ? (
-              <Nudges className="mt-10 lg:mt-24"
+              <Nudges className="mt-10 lg:mt-block"
                 items={[{href: nudge.href, image: nudge.coverImage, question: copy.nudge.question, name: copy.nudge.name, why: copy.nudge.why}]} />
             ) : null}
           </div>

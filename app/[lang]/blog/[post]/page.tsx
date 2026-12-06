@@ -176,7 +176,7 @@ export default async function BlogPostPage({params}: Props) {
           </div>
           {post.cover?.asset && (
             <div className="mx-auto mt-7 max-w-[76.75rem] px-3 md:px-6 lg:mt-14">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-band shadow-e3 md:aspect-video lg:rounded-panel">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-band shadow-e3 md:aspect-video lg:aspect-auto lg:h-[clamp(360px,calc(100svh-27rem),600px)] lg:rounded-panel">
                 <SanityImage image={{...post.cover, alt: photoAlt(post.cover, title)}} cover priority sizes="(min-width: 1228px) 1180px, 100vw" />
               </div>
             </div>
@@ -196,7 +196,7 @@ export default async function BlogPostPage({params}: Props) {
               <>
                 <p className="kicker mb-3 md:mb-4">{t.kicker}</p>
                 <h2 id="cititi-si" className="section-title">{t.readAlso}</h2>
-                <ul className="mt-8 flex flex-col gap-6 md:grid md:grid-cols-2 md:gap-8 lg:mt-16">
+                <ul className="mt-8 flex flex-col gap-6 md:grid md:grid-cols-2 md:gap-8 lg:mt-head">
                   {others.map((other) => (
                     <li key={other._id} className="flex">
                       <BylineCard post={other} lang={lang} dictionary={dictionary} ground="band" className="w-full"

@@ -123,6 +123,8 @@
   --spacing-gutter: 1.5rem;          /* 24 page side padding · 20 phones */
   --spacing-section: 6rem;           /* 96 homepage sections on desktop (160 before) · 88–96 phones */
   --spacing-section-page: 5.5rem;    /* 88 service, blog and works sections on desktop (136 before) · 88 phones */
+  --spacing-head: 2.5rem;           /* 40 · desktop gap from a section title (and lead) to its content */
+  --spacing-block: 3.5rem;          /* 56 · desktop gap between blocks inside a section */
   --spacing-panel-inset: 1rem;       /* 16 · dark panels from the viewport edge · 8 phones */
   --spacing-header-offset: 1rem;     /* 16 · floating pill distance from top (12 phones) */
 

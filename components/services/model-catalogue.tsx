@@ -79,7 +79,7 @@ export function ModelCatalogue({head, models, filters, labels, lightbox}: {
       <div role="group" aria-label={labels.filter} className="-mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-2 pt-1 [scrollbar-width:none] lg:hidden">
         {filterButtons(true)}
       </div>
-      <ul className="-mx-3 mt-6 grid grid-cols-2 gap-x-2 gap-y-6 px-3 md:mx-0 md:grid-cols-3 md:px-0 lg:mt-16 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10" data-catalogue>
+      <ul className="-mx-3 mt-6 grid grid-cols-2 gap-x-2 gap-y-6 px-3 md:mx-0 md:grid-cols-3 md:px-0 lg:mt-head lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10" data-catalogue>
         {shown.map((model, index) => {
           let photo = -1;
           if (model.image) photo = photos.findIndex((image) => image._key === model.image!._key);

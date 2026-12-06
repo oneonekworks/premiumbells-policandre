@@ -34,7 +34,7 @@ export default async function NotFound() {
         <section aria-labelledby="alegeti" className="m-band px-5 pb-22 pt-18 md:px-0 lg:py-section-page">
           <div className="mx-auto max-w-(--container-page) md:px-6">
             <h2 id="alegeti" className="section-title text-center">{t.choose}</h2>
-            <ul className="mt-10 grid gap-7 md:grid-cols-3 md:gap-8 lg:mt-16">
+            <ul className="mt-10 grid gap-7 md:grid-cols-3 md:gap-8 lg:mt-head">
               {crafts.map((craft) => (
                 <li key={craft.title} className="flex">
                   <Link href={craft.href} className="bo w-full">

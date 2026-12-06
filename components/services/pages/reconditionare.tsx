@@ -80,7 +80,7 @@ export function ReconditionarePage({lang, service, dictionary}: PageProps) {
             <div className={wrap}>
               <SectionHead kicker={stagesSection?.church ? [stagesSection.church, stagesSection.place].filter(Boolean).join(' · ') : copy.stages.kicker}
                 title={copy.stages.title} />
-              <ol className="mt-10 flex flex-col gap-14 lg:mt-18 lg:gap-22">
+              <ol className="mt-10 flex flex-col gap-14 lg:mt-head lg:gap-block">
                 {stages.map((stage, index) => (
                   <li key={stage.key} className="grid gap-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-start lg:gap-16">
                     <div>

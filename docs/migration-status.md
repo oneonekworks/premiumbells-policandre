@@ -155,6 +155,20 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (desktop spacing inside sections, page-by-page audit)
+
+- Audit at 1728×995 of every page type: section padding was already even (88);
+  the gaps inside sections were not (title → content 56–72, block → block 72–96).
+- New spacing tokens, desktop only: `--spacing-head` 40 (section title and its lead
+  → content) and `--spacing-block` 56 (between blocks inside a section), used as
+  `lg:mt-head` / `lg:mt-block` / `lg:gap-block` in service blocks, the model
+  catalogue, bell guide, Clopotar flow, Automatizări, Iconostase, Uși, Recondiționare
+  stages (88 → 56 apart), the article's "Citiți și" and the 404.
+- Article: the cover photo height follows the window
+  (`clamp(360px, 100svh − 27rem, 600px)`), so title and photo fit one screen.
+- Tried 5 model columns on Policandre (page 7983 → 7053); the user chose to keep 4.
+- Phones unchanged; browser suite unchanged (72 passed, 4 skipped, 2 known failures).
+
 ### 2026-12-06 (desktop scale-down, second step: one section per screen)
 
 - User's feedback: the first step was too mild on their screen (about 995 px of

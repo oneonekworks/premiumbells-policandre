@@ -74,7 +74,7 @@ export async function AutomatizariPage({lang, service, dictionary}: PageProps) {
       <Section ground="band">
         <div className={wrap}>
           <SectionHead kicker={copy.kit.kicker} title={kitSection?.heading ?? copy.kit.title} />
-          <ul className="mt-7 grid grid-cols-2 gap-2.5 lg:mt-14 lg:grid-cols-5 lg:gap-5">
+          <ul className="mt-7 grid grid-cols-2 gap-2.5 lg:mt-head lg:grid-cols-5 lg:gap-5">
             {kit.map((item) => (
               <li key={item.key} className="rounded-image border border-white/90 bg-white/70 px-2 pb-3 pt-2 text-center shadow-e1 last:max-lg:col-span-full lg:rounded-card lg:px-2.5 lg:pb-4.5 lg:pt-2.5">
                 <span className="relative block aspect-[4/3] overflow-hidden rounded-[10px] bg-white p-2 lg:aspect-square lg:rounded-[14px] lg:p-3.5">

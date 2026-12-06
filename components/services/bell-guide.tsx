@@ -169,7 +169,7 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
 
   const groupOf = (weight: number) => GROUPS.findIndex(([from, to]) => weight >= from && weight < to);
   return (
-    <div className="mt-7 flex flex-col lg:mt-14 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
+    <div className="mt-7 flex flex-col lg:mt-head lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
           <linearGradient id="bronzeG" x1="0" y1="0" x2="1" y2="0">
@@ -235,7 +235,7 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
 
         {sets.length ? (
           <>
-            <h3 className="display mt-10 text-[1.875rem] lg:mt-14 lg:text-[2.25rem]">{labels.setsTitle}</h3>
+            <h3 className="display mt-10 text-[1.875rem] lg:mt-block lg:text-[2.25rem]">{labels.setsTitle}</h3>
             <ul className="mt-4 overflow-hidden rounded-[18px] border border-white/90 bg-white/70 shadow-e1 lg:mt-5 lg:rounded-[24px]">
               {sets.map((item, index) => {
                 const on = index === setIndex;
