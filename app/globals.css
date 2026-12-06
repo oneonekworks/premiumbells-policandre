@@ -846,17 +846,15 @@ html:not([data-intro-seen]) [data-intro] .intro-late { animation: intro-fade var
   @starting-style { .offer-dialog[open] { transform: none; } }
 }
 
-/* ---------- Hero figures as a mechanical counter (roll-number.tsx) ----------
+/* ---------- Hero figures that tick up (roll-number.tsx) ----------
    The real digit keeps its width and baseline but is not painted; ::before
-   draws the strip 0…digit at 1.6em steps, shifted to the final digit. The
-   window (contain: paint, which unlike overflow keeps the baseline) is the digit's box grown by padding for the old-style
-   descenders (7, 5) and side bearings, with matching negative margins so the
-   layout is unchanged; a neighbour on the strip never shows. motion-script.tsx rolls
-   the strip from 0 (Web Animation on ::before). */
-.roll-digit { position: relative; display: inline-block; contain: paint; -webkit-text-fill-color: transparent;
-  padding: 0.2em 0.3em 0.35em; margin: -0.2em -0.3em -0.35em; }
-.roll-digit::before { content: attr(data-seq); position: absolute; inset-inline: 0; top: -0.15em; text-align: center;
-  white-space: pre; line-height: 1.6em; -webkit-text-fill-color: currentColor; transform: translateY(calc(var(--to) * -1.6em)); }
+   draws the digit from data-d at the same place (widened and centred so a
+   wider digit passing through stays centred). motion-script.tsx animates its
+   content (0, 1, 2 … the digit) with a short rise and fade per tick; browsers
+   that cannot animate content show the final digit with the same rise. */
+.roll-digit { position: relative; display: inline-block; -webkit-text-fill-color: transparent; }
+.roll-digit::before { content: attr(data-d); position: absolute; inset-block: 0; inset-inline: -0.3em; text-align: center;
+  -webkit-text-fill-color: currentColor; }
 @media (forced-colors: active) { .roll-digit { -webkit-text-fill-color: currentColor; } .roll-digit::before { content: none; } }
 
 /* Triptych pause pill: the active bar fills over one rotation step. */

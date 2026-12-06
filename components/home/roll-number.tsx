@@ -1,27 +1,18 @@
-import type {CSSProperties} from 'react';
-
 /**
- * A hero figure as a mechanical counter: each digit is a strip of the digits
- * from 0 up to its own (the last digit of a two-digit number goes round once
- * more), drawn by CSS from data-seq, so the text stays the one number for
- * readers and search. CSS shows every strip at its final digit; the motion
- * script (`[data-roll]` in components/site/motion-script.tsx) rolls them up
- * from 0 when the figures enter the window. `.roll-digit` in globals.css.
+ * A hero figure that ticks up like a counter. Each digit is drawn by CSS from
+ * data-d (`.roll-digit::before`, the real digit keeps the width but is not
+ * painted), so the text stays the one number for readers and search, and
+ * without scripts the number simply stands. The motion script
+ * (`[data-roll]` in components/site/motion-script.tsx) counts the figure up
+ * from 0 (00, 01 … 72), fast then slowing; each digit that changes rises
+ * 0.22em as it fades in, all within the number's own line.
  */
 export function RollNumber({text}: {text: string}) {
-  const digits = [...text].filter((char) => /\d/.test(char)).length;
-  let position = digits;
   return (
     <>
-      {[...text].map((char, index) => {
-        if (!/\d/.test(char)) return char;
-        position -= 1;
-        const target = Number(char);
-        // The units of a number of two or more digits spin a full turn first.
-        const steps = target + (position === 0 && digits > 1 ? 10 : 0);
-        const seq = Array.from({length: steps + 1}, (_, step) => String(step % 10)).join('\n');
-        return <span key={index} className="roll-digit" data-seq={seq} style={{'--to': steps} as CSSProperties}>{char}</span>;
-      })}
+      {[...text].map((char, index) => (/\d/.test(char)
+        ? <span key={index} className="roll-digit" data-d={char}>{char}</span>
+        : char))}
     </>
   );
 }

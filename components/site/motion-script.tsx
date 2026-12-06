@@ -15,10 +15,10 @@
 // ends on the element's own styles (hover lifts keep working), and printing
 // finishes everything. Reduced motion: fades only, no settle. Dialogs (the
 // project panel, lightboxes, menus) keep their own motion and are skipped.
-// - the hero figures ([data-roll], roll-number.tsx) roll their digit strips up
-//   from 0 like a mechanical counter once half of the row is in the window,
-//   one figure after another (1.4s each, 150ms apart); each figure also rises
-//   in. During the home intro they wait for it (1.25s). Reduced motion: none.
+// - the hero figures ([data-roll], roll-number.tsx) count up from 0 once half
+//   of the row is in the window (fast, then slowing; each digit that changes
+//   rises 0.22em as it fades in; 1.7s, figures 150ms apart); each figure also
+//   rises in. During the home intro they wait for it (1.25s). Reduced motion: none.
 // It also marks <html data-intro-seen> when the home intro already played in
 // this tab session (home-intro in globals.css).
 //
@@ -73,12 +73,27 @@ entries.forEach(function(e){if(!e.isIntersecting)return;rio.unobserve(e.target);
 var wait=e.target.closest('[data-intro]')&&!h.hasAttribute('data-intro-seen')&&performance.now()<1500?1250-performance.now():0;
 (e.target.__pbRoll||[]).forEach(function(x){play(x[0],Math.max(0,wait)+x[1])})})
 },{threshold:0.5});
+function ticks(value,place){
+// The figure counts 0 → value at eased times (fast, then slowing; the last count at 82%). This digit
+// changes where its place changes; each new digit rises 0.22em and fades in. Keyframes on ::before content.
+var at=function(n){return 0.82*(1-Math.pow(1-n/value,0.7))},dig=function(n){return Math.floor(n/place)%10};
+var f=[{offset:0,content:'"0"',transform:'none',opacity:1}],changes=[];
+for(var n=1;n<=value;n++)if(dig(n)!==dig(n-1))changes.push(n);
+changes.forEach(function(n,k){var t=at(n),next=k<changes.length-1?at(changes[k+1]):1,last=k===changes.length-1;
+var land=Math.min(t+(last?0.18:Math.min(0.75*(next-t),0.1)),1);
+f.push({offset:Math.max(t-0.0005,f[f.length-1].offset),content:'"'+dig(n-1)+'"',transform:'none',opacity:1});
+f.push({offset:t,content:'"'+dig(n)+'"',transform:'translateY(0.22em)',opacity:0.2,easing:ease});
+f.push({offset:land,content:'"'+dig(n)+'"',transform:'none',opacity:1})});
+if(f[f.length-1].offset<1)f.push({offset:1,content:f[f.length-1].content,transform:'none',opacity:1});
+return f}
 function roll(dl){if(seen.has(dl)||reduce)return;seen.add(dl);var list=[];
 Array.prototype.forEach.call(dl.children,function(row,i){
 var a=row.animate([{opacity:0,transform:'translateY('+rise+'px)'},{opacity:1,transform:'none'}],{duration:dur,easing:ease,fill:'backwards'});a.pause();pending.add(a);list.push([a,i*150]);
-Array.prototype.forEach.call(row.querySelectorAll('.roll-digit'),function(dg){
-var to=+dg.style.getPropertyValue('--to')||0;
-var b=dg.animate([{transform:'translateY(0)'},{transform:'translateY('+(-1.6*to)+'em)'}],{duration:1400,easing:ease,fill:'backwards',pseudoElement:'::before'});
+var ds=row.querySelectorAll('.roll-digit'),value=0;
+Array.prototype.forEach.call(ds,function(dg){value=value*10+(+dg.getAttribute('data-d')||0)});
+Array.prototype.forEach.call(ds,function(dg,j){
+var place=Math.pow(10,ds.length-1-j);if(!value||value<place)return;
+var b=dg.animate(ticks(value,place),{duration:1700,fill:'backwards',pseudoElement:'::before'});
 b.pause();pending.add(b);list.push([b,i*150])})});
 dl.__pbRoll=list;rio.observe(dl)}
 new MutationObserver(function(list){list.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;

@@ -155,6 +155,21 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Hero figures: a tidy counter instead of the rolling strip)
+
+- User's note: the digit roll looked distorted, with digits passing far above
+  and below the number. Cause: Cormorant's old-style digits are small (1, 2)
+  but some rise (6, 8) or drop (3, 4, 5, 7, 9), so a rolling strip needs a
+  window about three times a digit's height; tightening it and adding soft
+  edges still showed two cut halves mid-roll.
+- Now each figure counts up on its own line (00, 01 … 72), fast then slowing,
+  the last count at about 1.4s; each digit that changes rises 0.22em as it
+  fades in. One Web Animation per digit on `::before`, animating `content`
+  (keyframes built in `components/site/motion-script.tsx`, `ticks()`);
+  `roll-number.tsx` renders `data-d` only. Browsers that cannot animate
+  `content` show the final digit with the same soft rise. Text, layout,
+  no-script and reduced-motion behaviour are unchanged.
+
 ### 2026-12-06 (Offer dialog: the photo as candlelight)
 
 - User's note: the chandelier behind the "Cereți o ofertă" title looked
