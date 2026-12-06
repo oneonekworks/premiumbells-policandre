@@ -155,6 +155,14 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (less space under the service page tops)
+
+- Service heroes on desktop: bottom padding 96 → 56 (`lg:pb-14`), so the next
+  section's title shows on the first screen at 1728×995. The two "tight" heroes
+  (Clopotar electronic, La comandă) keep 80: their photo and inset cards hang lower.
+  Nothing clips (24–56 px left under the lowest inset card). Uși doors already sit
+  40 under the title (`--spacing-head`); no further change there. Phones unchanged.
+
 ### 2026-12-06 (original title sizes back, tighter spacing kept)
 
 - User's decision: the smaller titles lost the magazine feel; the real cause of the
