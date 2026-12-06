@@ -155,6 +155,15 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (bell types checked against the photos)
+
+- User's request: the Cu jug / Fără balans filters mixed both kinds. Every bell
+  work's photos were reviewed; `scripts/v8-bell-types.mts` set 13 works (10 untagged,
+  3 with both kinds now ticked both). Now 22 cu jug, 21 fără balans; 4 stay untagged
+  (photos do not show the hanging): Ziua Crucii, Roșu Chiajna, Catedrala Giurgiu,
+  Schitul Putna. Export before the write:
+  `.migration/backups/production-2026-12-06-before-bell-types.tar.gz`.
+
 ### 2026-12-04 (Uși, and the Accesorii category)
 
 - The Works filter "Iconostase și uși" reads "Uși" until there is an iconostasis
