@@ -15,9 +15,9 @@ import {FilmPill} from './film-pill';
 // phones: both over the cover's bottom edge) and a film pill | kind · date ·
 // time, the title (the one link, stretched over the block), the excerpt,
 // Pe scurt ×3 and the byline. Hover: the cover lifts 6, the photo grows
-// 1.03, the insets drift apart 10, the title underlines. Without the story
-// fields it is the plain featured layout: cover | text (and the excerpt on
-// phones too).
+// 1.03, the insets drift apart 10 (the title is not underlined, as on the
+// post cards). Without the story fields it is the plain featured layout:
+// cover | text (and the excerpt on phones too).
 
 function storyVideo(video: BlogStory['video']): FilmVideo | null {
   if (!video) return null;
@@ -69,7 +69,7 @@ export function FeaturedPost({post, lang, dictionary}: {post: BlogListPost; lang
         <p className="text-caption text-ink-soft lg:text-meta"><MetaLine post={post} lang={lang} dictionary={dictionary} /></p>
         <h2 className="mt-2.5 font-display text-[2rem] font-semibold leading-[1.12] lg:mt-3.5 lg:text-[2.625rem] lg:leading-[1.1]">
           <Link href={localizedHref(lang, postPath(post.slug))}
-            className="underline decoration-transparent decoration-1 underline-offset-8 transition-[text-decoration-color] duration-(--duration-line) ease-light after:absolute after:inset-0 after:z-[2] after:rounded-[1.5rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-focus group-hover:decoration-teal-700 lg:after:rounded-panel lg:focus-visible:after:outline-offset-8">
+            className="after:absolute after:inset-0 after:z-[2] after:rounded-[1.5rem] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-focus lg:after:rounded-panel lg:focus-visible:after:outline-offset-8">
             {title}
           </Link>
         </h2>

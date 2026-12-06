@@ -155,6 +155,29 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Bell table hover preview, Blog title, warmer offer dialog, a bell height typo)
+
+- User's requests after trying the motion preview:
+  - Fără balans: the set miniatures were squashed and Set 3 showed a spike.
+    Cause: content, not code. The 160 kg row of the size table had a height of
+    660 cm (the copy deck has 66), and the miniatures share one scale.
+    `scripts/v8-bell-row-height.mts` lists rows taller than twice their
+    diameter and sets that one to 66 cm (dry run by default; `--write` only
+    with the owner's OK).
+  - Bell size guide (`components/services/bell-guide.tsx`): with a mouse,
+    pointing at a table row or a set previews it in the left panel; a click
+    keeps it, and leaving the table or the set list goes back to the kept one.
+    Touch is unchanged (tap to choose). Previews are not announced to screen
+    readers; a click is.
+  - Blog: the featured post's title no longer underlines on hover (the post
+    cards lost it earlier today).
+  - "Cereți o ofertă" (`components/site/offer-dialog.tsx`, `.offer-dialog`
+    in globals.css): an ivory sheet with the hero's gold and teal glows and
+    the Policandre cover faded to 14% behind the title only (the fields stay
+    on white). It fades and rises 16px in (phones: slides up 48px as a sheet)
+    while the page dims and blurs slightly; it closes quicker. Reduced motion:
+    fade only.
+
 ### 2026-12-06 (Motion: quiet entrances, the home intro, the map story)
 
 - User's request: the site moved only on hover and sections just appeared.

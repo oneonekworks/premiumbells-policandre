@@ -2,6 +2,8 @@
 
 import {useEffect, useRef, useState, type FormEvent} from 'react';
 import type {Dictionary} from '@/lib/i18n/dictionaries';
+import {SanityImage} from '@/components/sanity-image';
+import type {SanityImageValue} from '@/sanity/image';
 import {PhoneV6Icon} from './icons';
 
 /** The Netlify form name; public/__forms.html declares the same name and fields. */
@@ -22,14 +24,19 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
  * links and, without JavaScript, still land on the footer's offer column.
  * The subject comes from the link (`data-offer-subject`), else from the page
  * (`data-offer-context`, e.g. the service title). Phones get a bottom sheet.
+ * The sheet is warm, not a white form: an ivory ground with a gold glow and a
+ * faded workshop photo behind the title only (the fields stay on white). It
+ * rises and fades in, slides up on phones (`.offer-dialog` in globals.css).
  * Submissions go to Netlify Forms; email notifications are set in the Netlify UI.
  */
-export function OfferDialog({copy, phone, note, privacyHref}: {
+export function OfferDialog({copy, phone, note, privacyHref, photo}: {
   copy: Dictionary['offerForm'];
   phone: {href: string; display: string};
   note: string;
   /** The privacy policy, linked from the consent line. */
   privacyHref: string;
+  /** Faded behind the title (the Policandre cover); none: the warm ground alone. */
+  photo?: SanityImageValue | null;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [subject, setSubject] = useState<string | null>(null);
@@ -86,7 +93,12 @@ export function OfferDialog({copy, phone, note, privacyHref}: {
 
   return (
     <dialog ref={dialog} aria-labelledby="oferta-titlu" onClick={(event) => { if (event.target === dialog.current) dialog.current?.close(); }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(34rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-panel bg-surface p-0 text-ink shadow-e3 backdrop:bg-teal-950/45 backdrop:backdrop-blur-[2px] max-md:mb-0 max-md:max-h-[92dvh] max-md:w-full max-md:max-w-none max-md:rounded-b-none">
+      className="offer-dialog m-auto max-h-[calc(100dvh-2rem)] w-[min(34rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-panel p-0 text-ink shadow-e3 max-md:mb-0 max-md:max-h-[92dvh] max-md:w-full max-md:max-w-none max-md:rounded-b-none">
+      {photo?.asset ? (
+        <span aria-hidden="true" className="offer-photo pointer-events-none absolute inset-x-0 top-0 h-56 md:h-60">
+          <SanityImage image={{...photo, alt: ''}} cover sizes="544px" />
+        </span>
+      ) : null}
       <div className="relative px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 md:px-8 md:pb-8 md:pt-8">
         <button type="button" onClick={() => dialog.current?.close()} aria-label={copy.close}
           className="absolute right-3 top-3 grid size-11 place-items-center rounded-pill text-ink-soft hover:bg-teal-tint hover:text-ink md:right-4 md:top-4">

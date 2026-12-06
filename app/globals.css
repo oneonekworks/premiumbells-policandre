@@ -811,6 +811,38 @@ html:not([data-intro-seen]) [data-intro] .intro-figure { animation: intro-rise v
 @keyframes intro-unveil { from { opacity: 0; transform: translateY(var(--unveil, 56px)) scale(1.06); } }
 @keyframes intro-shine { from { background-position: 100% 0, 0 0; } to { background-position: 0% 0, 0 0; } }
 
+/* ---------- "Cereți o ofertă" (offer-dialog.tsx) ----------
+   An ivory sheet with a soft gold glow (top right) and a teal one (bottom
+   left), the hero's mood; a workshop photo faded to 14% behind the title,
+   dissolving before the fields. Opens with a fade and a 16px rise (phones:
+   slides up 48px as a sheet), the page dims behind it; closes quicker.
+   @starting-style + allow-discrete; browsers without them just show it. */
+.offer-dialog {
+  background: radial-gradient(ellipse 520px 380px at 104% -6%, rgb(var(--glow-gold) / 0.26), transparent 70%),
+    radial-gradient(ellipse 460px 340px at -8% 108%, rgb(var(--glow-teal) / 0.09), transparent 70%), #fffdf8;
+  opacity: 0; transform: translateY(16px) scale(0.985);
+  transition: opacity var(--duration-close) var(--ease-light), transform var(--duration-close) var(--ease-light),
+    overlay var(--duration-close) allow-discrete, display var(--duration-close) allow-discrete;
+}
+.offer-dialog[open] { opacity: 1; transform: none; transition-duration: var(--duration-page); }
+@starting-style { .offer-dialog[open] { opacity: 0; transform: translateY(16px) scale(0.985); } }
+.offer-dialog::backdrop {
+  background: rgb(11 37 35 / 0); backdrop-filter: blur(0);
+  transition: background var(--duration-close) var(--ease-light), backdrop-filter var(--duration-close) var(--ease-light),
+    overlay var(--duration-close) allow-discrete, display var(--duration-close) allow-discrete;
+}
+.offer-dialog[open]::backdrop { background: rgb(11 37 35 / 0.45); backdrop-filter: blur(3px); transition-duration: var(--duration-open); }
+@starting-style { .offer-dialog[open]::backdrop { background: rgb(11 37 35 / 0); backdrop-filter: blur(0); } }
+.offer-photo { opacity: 0.14; mask-image: linear-gradient(to bottom, #000 30%, transparent); }
+@media (max-width: 47.99rem) {
+  .offer-dialog { transform: translateY(48px); }
+  @starting-style { .offer-dialog[open] { transform: translateY(48px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .offer-dialog, .offer-dialog[open] { transform: none; }
+  @starting-style { .offer-dialog[open] { transform: none; } }
+}
+
 /* Triptych pause pill: the active bar fills over one rotation step. */
 @keyframes triptych-progress {
   from { transform: scaleX(0); }

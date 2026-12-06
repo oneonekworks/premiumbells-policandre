@@ -57,6 +57,7 @@ export default async function RootLayout({children, modal, params}: LayoutProps<
         <SiteFooter lang={lang} dictionary={dictionary} shell={shell} />
         {/* Every "Cereți o ofertă" (a link to #oferta) opens this short request. */}
         <OfferDialog copy={dictionary.offerForm} phone={shell.company.phone} privacyHref={localizedHref(lang, privacyPath)}
+          photo={shell.serviceGroups[0]?.items[0]?.image}
           note={shell.responseTime ? dictionary.footer.offerNote.replace('[X] zile lucrătoare', shell.responseTime).replace('[X] working days', shell.responseTime) : dictionary.footer.offerNote} />
         {/* The Project panel, opened over any page (app/[lang]/@modal). */}
         {modal}

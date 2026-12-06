@@ -1,6 +1,6 @@
 'use client';
 
-import {useRef, useState, type CSSProperties} from 'react';
+import {useRef, useState, type CSSProperties, type PointerEvent} from 'react';
 import {PlayIcon} from '@/components/site/icons';
 import {kg} from '@/lib/bells';
 
@@ -12,7 +12,8 @@ import {kg} from '@/lib/bells';
  * reduced only to fit). Cu jug: oak yoke + steel hanger; fără balans: steel
  * beam + the rope on the clapper. Desktop: sticky panel left; phones: a sticky
  * panel at the bottom, small stage, no measures. Audio only where a set has a
- * recording.
+ * recording. With a mouse, pointing at a row or a set previews it in the panel;
+ * a click keeps it (leaving the table goes back to the kept one).
  */
 
 export type BellRow = {key: string; weight: number; diameter: number; height: number; note: string};
@@ -127,17 +128,24 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
 }) {
   const [sel, setSel] = useState(Math.min(initial, rows.length - 1));
   const [setIndex, setSetIndex] = useState(-1);
+  // A mouse preview: a row (index) or a set (-index - 1); null shows the kept selection.
+  const [peek, setPeek] = useState<number | null>(null);
+  const preview = (value: number) => (event: PointerEvent) => { if (event.pointerType === 'mouse') setPeek(value); };
+  const unpeek = () => setPeek(null);
   const [playing, setPlaying] = useState<number | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const gradient = kind === 'jug' ? 'bronzeG' : 'graphiteG';
 
   const rowFor = (weight: number) => rows.reduce((best, row) => (Math.abs(row.weight - weight) < Math.abs(best.weight - weight) ? row : best), rows[0]);
-  const multi = setIndex >= 0;
-  const activeRows = multi ? sets[setIndex].weights.map(rowFor) : [rows[sel]];
-  const activeKeys = new Set(activeRows.map((row) => row.key));
+  // What the panel shows: the previewed row or set, else the kept one. The table marks only the kept one.
+  const shownSet = peek === null ? setIndex : peek < 0 ? -peek - 1 : -1;
+  const shownRow = peek !== null && peek >= 0 ? peek : sel;
+  const multi = shownSet >= 0;
+  const activeRows = multi ? sets[shownSet].weights.map(rowFor) : [rows[shownRow]];
+  const keptKeys = new Set((setIndex >= 0 ? sets[setIndex].weights.map(rowFor) : [rows[sel]]).map((row) => row.key));
   const top = activeRows.reduce((max, row) => Math.max(max, row.height), 0);
-  const r0 = rows[sel];
-  const set = multi ? sets[setIndex] : null;
+  const r0 = rows[shownRow];
+  const set = multi ? sets[shownSet] : null;
 
   // Miniature bells share one scale across every set.
   const mini = (stage: typeof STAGES.desktop) => {
@@ -161,11 +169,11 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
     setPlaying(index);
   };
 
-  const kicker = multi ? `Set ${setIndex + 1} de clopote ${labels.short}` : `Clopot ${labels.short}`;
+  const kicker = multi ? `Set ${shownSet + 1} de clopote ${labels.short}` : `Clopot ${labels.short}`;
   const title = multi ? `${set!.weights.length} ${labels.bells}` : kg(r0.weight);
   const humanLine = multi ? `Cel mai mare: ${human(top).charAt(0).toLowerCase()}${human(top).slice(1)}` : human(top);
   const sub = multi ? `${set!.weights.map(num).join(', ')} kg` : `Diametru ${num(r0.diameter)} cm · Înălțime ${num(r0.height)} cm · Notă ${r0.note}`;
-  const offer = multi ? `${labels.offer} Set ${setIndex + 1}` : `${labels.offer} ${kg(r0.weight)}`;
+  const offer = multi ? `${labels.offer} Set ${shownSet + 1}` : `${labels.offer} ${kg(r0.weight)}`;
 
   const groupOf = (weight: number) => GROUPS.findIndex(([from, to]) => weight >= from && weight < to);
   return (
@@ -183,7 +191,8 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
         </defs>
       </svg>
 
-      <aside aria-live="polite"
+      {/* Previews are not announced; a click is. */}
+      <aside aria-live={peek === null ? 'polite' : 'off'}
         className="order-last z-[5] max-lg:sticky max-lg:bottom-21 max-lg:mt-4 max-lg:grid max-lg:grid-cols-[128px_minmax(0,1fr)] max-lg:items-center max-lg:gap-3 max-lg:rounded-card max-lg:bg-white/92 max-lg:px-3 max-lg:py-2.5 max-lg:shadow-e2 max-lg:backdrop-blur-[16px] lg:sticky lg:top-26 lg:order-none lg:rounded-[24px] lg:border lg:border-white/90 lg:bg-white/70 lg:p-6 lg:shadow-e1">
         <div aria-hidden="true">
           <div className="max-lg:hidden"><Stage kind={kind} bells={activeRows} multi={multi} stage={STAGES.desktop} gradient={gradient} /></div>
@@ -200,14 +209,14 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
       </aside>
 
       <div>
-        <div role="table" aria-label={labels.table} className="overflow-hidden rounded-[18px] border border-white/90 bg-white/70 shadow-e1 lg:rounded-[24px]">
+        <div role="table" aria-label={labels.table} onPointerLeave={unpeek} className="overflow-hidden rounded-[18px] border border-white/90 bg-white/70 shadow-e1 lg:rounded-[24px]">
           <div role="row" className="grid min-h-11 grid-cols-[1.25fr_1fr_1fr_.85fr] items-center border-b border-hairline px-3 text-[0.8125rem] font-semibold text-ink-soft lg:min-h-12 lg:px-6 lg:text-meta">
             {labels.columns.map((column) => <div key={column} role="columnheader">{column}</div>)}
           </div>
           {rows.map((row, index) => {
             const groupIndex = groupOf(row.weight);
             const heading = index === 0 || groupOf(rows[index - 1].weight) !== groupIndex ? groupIndex : -1;
-            const on = activeKeys.has(row.key);
+            const on = keptKeys.has(row.key);
             return (
               <div key={row.key} className="contents">
                 {heading >= 0 ? (
@@ -218,10 +227,10 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
                     </div>
                   </div>
                 ) : null}
-                <div role="row" className={`relative grid min-h-11 grid-cols-[1.25fr_1fr_1fr_.85fr] items-center border-b border-hairline px-3 text-caption transition-colors duration-(--duration-line) last:border-b-0 lg:min-h-12 lg:px-6 lg:text-base ${
+                <div role="row" onPointerEnter={preview(index)} className={`relative grid min-h-11 grid-cols-[1.25fr_1fr_1fr_.85fr] items-center border-b border-hairline px-3 text-caption transition-colors duration-(--duration-line) last:border-b-0 lg:min-h-12 lg:px-6 lg:text-base ${
                   on ? 'bg-teal-900 text-white' : 'text-ink-soft hover:bg-teal-tint'}`}>
                   <div role="rowheader">
-                    <button type="button" aria-pressed={on} onClick={() => { setSel(index); setSetIndex(-1); }}
+                    <button type="button" aria-pressed={on} onClick={() => { setSel(index); setSetIndex(-1); setPeek(null); }}
                       className={`text-left font-semibold after:absolute after:inset-0 ${on ? 'text-white' : 'text-ink'}`}>{kg(row.weight)}</button>
                   </div>
                   <div role="cell">{num(row.diameter)} cm</div>
@@ -236,7 +245,7 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
         {sets.length ? (
           <>
             <h3 className="display mt-10 text-[1.875rem] lg:mt-stack lg:text-[2.25rem]">{labels.setsTitle}</h3>
-            <ul className="mt-4 overflow-hidden rounded-[18px] border border-white/90 bg-white/70 shadow-e1 lg:mt-5 lg:rounded-[24px]">
+            <ul onPointerLeave={unpeek} className="mt-4 overflow-hidden rounded-[18px] border border-white/90 bg-white/70 shadow-e1 lg:mt-5 lg:rounded-[24px]">
               {sets.map((item, index) => {
                 const on = index === setIndex;
                 const label = `${item.weights.length} ${labels.bells} · ${item.weights.map(num).join(', ')} kg${item.ringer ? ` + ${labels.ringer}` : ''}`;
@@ -257,9 +266,9 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
                   </span>
                 );
                 return (
-                  <li key={item.key} className={`flex items-center gap-2.5 border-b border-hairline px-3 py-2.5 transition-colors duration-(--duration-line) last:border-b-0 lg:gap-4 lg:px-5 lg:py-3 ${
+                  <li key={item.key} onPointerEnter={preview(-index - 1)} className={`flex items-center gap-2.5 border-b border-hairline px-3 py-2.5 transition-colors duration-(--duration-line) last:border-b-0 lg:gap-4 lg:px-5 lg:py-3 ${
                     on ? 'bg-teal-900 text-white' : 'hover:bg-teal-tint'}`}>
-                    <button type="button" aria-pressed={on} onClick={() => setSetIndex(on ? -1 : index)}
+                    <button type="button" aria-pressed={on} onClick={() => { setSetIndex(on ? -1 : index); setPeek(null); }}
                       className="flex min-w-0 flex-1 flex-col-reverse items-start gap-2 py-0.5 text-left lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:py-1">
                       <span className="block min-w-0">
                         <b className="block font-display text-2xl font-semibold leading-[1.1] lg:text-[1.75rem]">{item.title}</b>
