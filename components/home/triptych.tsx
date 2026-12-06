@@ -115,7 +115,7 @@ export function Triptych({slices, joiner, highlight, labels}: {
 
       <div className="mt-8 px-3 md:mt-12 md:px-4 lg:mt-10">
         <div ref={panel}
-          className="relative mx-auto max-w-[88rem] overflow-hidden lg:max-w-[80rem] rounded-[1.5rem] bg-teal-950 text-left shadow-e3 lg:h-[clamp(440px,calc(100svh-25rem),560px)] lg:rounded-hero">
+          className="relative mx-auto max-w-[88rem] overflow-hidden lg:max-w-[72rem] rounded-[1.5rem] bg-teal-950 text-left shadow-e3 lg:h-[clamp(380px,calc(100svh-29rem),520px)] lg:rounded-hero">
           <div className="tri-row" style={{'--n': slices.length} as CSSProperties}>
             {slices.map((slice, index) => {
               const isOpen = open === index;

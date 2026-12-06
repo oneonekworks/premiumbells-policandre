@@ -72,18 +72,18 @@
   --glow-teal: 15 107 99;             /* patina (teal-700) */
 
   /* ---------- Type scale ---------- */
-  --text-hero: clamp(3.25rem, 6.2vw, 4.5rem);        /* 72 desktop (88 before 2026-12-06) · 52 mobile · homepage headline */
+  --text-hero: clamp(3.25rem, 6.2vw, 4rem);          /* 64 desktop (88 before 2026-12-06) · 52 mobile · homepage headline */
   --text-hero--line-height: 1;
   --text-hero--letter-spacing: -0.015em;
   --text-hero--font-weight: 500;
 
   --text-page: clamp(4.5rem, 9vw, 6.5rem);           /* 104 desktop (132 before) · 72–76 mobile · La comandă H1 */
-  --text-title: clamp(4.5rem, 6vw, 5.25rem);         /* 84 desktop (104 before) · page H1: services, Jurnal, 404 */
+  --text-title: clamp(4.5rem, 6vw, 4.75rem);         /* 76 desktop (104 before) · page H1: services, Jurnal, 404 */
   --text-page--line-height: 0.95;
   --text-page--letter-spacing: -0.015em;
   --text-page--font-weight: 500;
 
-  --text-section: clamp(2.5rem, 4.6vw, 3.25rem);     /* 52 desktop (64 before; 64 kept in .keep-scale) · 40 mobile */
+  --text-section: clamp(2.5rem, 4.6vw, 3rem);        /* 48 desktop (64 before; 64 kept in .keep-scale) · 40 mobile */
   --text-section--line-height: 1;
   --text-section--letter-spacing: -0.015em;
   --text-section--font-weight: 500;
@@ -121,8 +121,8 @@
   --spacing-gap-grid: 1.5rem;        /* 24 · card grids */
   --spacing-gap-wall: 1rem;          /* 16 · wall (12 in the project dark panel, 8 on phones) */
   --spacing-gutter: 1.5rem;          /* 24 page side padding · 20 phones */
-  --spacing-section: 7.5rem;         /* 120 homepage sections on desktop (160 before) · 88–96 phones */
-  --spacing-section-page: 6.5rem;    /* 104 service, blog and works sections on desktop (136 before) · 88 phones */
+  --spacing-section: 6rem;           /* 96 homepage sections on desktop (160 before) · 88–96 phones */
+  --spacing-section-page: 5.5rem;    /* 88 service, blog and works sections on desktop (136 before) · 88 phones */
   --spacing-panel-inset: 1rem;       /* 16 · dark panels from the viewport edge · 8 phones */
   --spacing-header-offset: 1rem;     /* 16 · floating pill distance from top (12 phones) */
 

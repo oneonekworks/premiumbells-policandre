@@ -138,14 +138,14 @@ export function HomeServices({section, catalogues, lang, dictionary}: Base & {se
   if (section.enabled === false || !section.heading || !cards.length) return null;
 
   return (
-    <section id={homeAnchors.services} aria-labelledby="home-services" className="m-svc scroll-mt-header py-22 lg:pb-section lg:pt-22">
+    <section id={homeAnchors.services} aria-labelledby="home-services" className="m-svc scroll-mt-header py-22 lg:pb-section lg:pt-16">
       <div className={page}>
         <div className="text-center">
           <p className="kicker mb-3 md:mb-4">{dictionary.home6.servicesKicker}</p>
           <h2 id="home-services" className="section-title">{section.heading}</h2>
-          {section.lead && <p className="mx-auto mt-4 max-w-160 text-[1.0625rem] leading-[1.6] text-ink-soft md:mt-5 md:text-lead">{section.lead}</p>}
+          {section.lead && <p className="mx-auto mt-4 max-w-160 text-[1.0625rem] leading-[1.6] text-ink-soft md:mt-5 md:text-lead lg:mt-4 lg:max-w-[66rem]">{section.lead}</p>}
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-16 md:grid-cols-3 md:gap-x-7 md:gap-y-10 lg:mx-auto lg:mt-12 lg:max-w-[66rem] lg:gap-x-6 lg:gap-y-8">
+        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-16 md:grid-cols-3 md:gap-x-7 md:gap-y-10 lg:mx-auto lg:mt-10 lg:max-w-[60rem] lg:gap-x-5 lg:gap-y-6">
           {cards.map(({service, metal}, index) => {
             const first = index === 0;
             const drawing = drawingServices.has(service.slug ?? '');
@@ -158,7 +158,7 @@ export function HomeServices({section, catalogues, lang, dictionary}: Base & {se
                     <SanityImage image={photo && {...photo, alt: photo.alt ?? ''}}
                       cover priority={first} sizes="(min-width: 768px) 33vw, 50vw" />
                   </span>
-                  <span className="tx max-md:px-1.5 max-md:pb-[15px] max-md:pt-[13px]">
+                  <span className="tx max-md:px-1.5 max-md:pb-[15px] max-md:pt-[13px] lg:pb-4.5 lg:pt-3.5">
                     <i aria-hidden="true" className={`bar bar-${metal}`} />
                     <b className={first ? 'max-md:text-[1.75rem]' : undefined}>{serviceName(service)}</b>
                     {service.cardLabel && <small className="max-md:mt-1.5 max-md:leading-[1.35]">{service.cardLabel}</small>}

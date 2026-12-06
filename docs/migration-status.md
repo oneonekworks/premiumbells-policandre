@@ -155,6 +155,20 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (desktop scale-down, second step: one section per screen)
+
+- User's feedback: the first step was too mild on their screen (about 995 px of
+  page height at 1728 wide). Goal agreed: short sections fit one screen and you
+  scroll between them; long ones (Serviciile noastre, the Clopote size table) may scroll.
+- Tokens, desktop caps: hero 72 → 64, `--text-title` 84 → 76, section 52 → 48,
+  `--spacing-section` 120 → 96, `--spacing-section-page` 104 → 88.
+- Home hero: photo strip 1280 → 1152 wide, height `clamp(380px, 100svh − 29rem,
+  520px)`, so headline, photos and the three figures fit at 995 tall (976) and
+  scale down on shorter screens. Services: grid 1056 → 960, lead on one line, tighter
+  card text. Map story: outer padding 56, now 968 tall at 1728 (map and cards still
+  kept at their size). Fits one 995 screen: hero, map, Despre noi, Director,
+  Ascultați, Din jurnal. Phones unchanged (same page heights); browser suite unchanged.
+
 ### 2026-12-06 (desktop scale-down, section by section)
 
 - User's request: on a 16" MacBook at 100% the site felt zoomed in; at 80% most
