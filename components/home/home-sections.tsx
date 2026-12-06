@@ -96,7 +96,7 @@ export function HomeHero({home, lang, dictionary}: Base & {home: HomeContent}) {
   });
 
   return (
-    <section id={homeAnchors.top} aria-labelledby="home-title" className="m-hero -mt-18 pb-22 pt-28 text-center lg:-mt-21 lg:pb-20 lg:pt-34">
+    <section id={homeAnchors.top} aria-labelledby="home-title" className="m-hero -mt-18 pb-22 pt-28 text-center lg:-mt-21 lg:pb-16 lg:pt-34">
       <div className={page}>
         {hero.tagline && <p className="kicker">{hero.tagline}</p>}
         {slices.length !== 3 && (
@@ -110,11 +110,11 @@ export function HomeHero({home, lang, dictionary}: Base & {home: HomeContent}) {
       {figures.length ? (
         <div className={page}>
           <dl aria-label={dictionary.home6.figuresLabel}
-            className="mx-auto mt-10 grid max-w-[62.5rem] text-left md:mt-14 md:grid-cols-3">
+            className="mx-auto mt-10 grid max-w-[62.5rem] text-left md:mt-14 md:grid-cols-3 lg:mt-10">
             {figures.map((figure) => (
               <div key={figure.key}
                 className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-4 border-hairline py-4 not-first:border-t md:grid-cols-[auto_minmax(0,1fr)] md:gap-4.5 md:px-8 md:py-1 md:not-first:border-l md:not-first:border-t-0">
-                <dt className="font-display text-[3.25rem] font-semibold leading-[0.9] tracking-[-0.02em] text-ink md:text-[4rem]">
+                <dt className="font-display text-[3.25rem] font-semibold leading-[0.9] tracking-[-0.02em] text-ink md:text-[4rem] lg:text-figure">
                   {new Intl.NumberFormat(numberLocale(lang)).format(figure.value)}
                 </dt>
                 <dd className="text-meta leading-[1.45] text-ink-soft md:max-w-[11.875rem]">{figure.label}</dd>
@@ -138,14 +138,14 @@ export function HomeServices({section, catalogues, lang, dictionary}: Base & {se
   if (section.enabled === false || !section.heading || !cards.length) return null;
 
   return (
-    <section id={homeAnchors.services} aria-labelledby="home-services" className="m-svc scroll-mt-header py-22 lg:pb-40 lg:pt-28">
+    <section id={homeAnchors.services} aria-labelledby="home-services" className="m-svc scroll-mt-header py-22 lg:pb-section lg:pt-22">
       <div className={page}>
         <div className="text-center">
           <p className="kicker mb-3 md:mb-4">{dictionary.home6.servicesKicker}</p>
           <h2 id="home-services" className="section-title">{section.heading}</h2>
           {section.lead && <p className="mx-auto mt-4 max-w-160 text-[1.0625rem] leading-[1.6] text-ink-soft md:mt-5 md:text-lead">{section.lead}</p>}
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-16 md:grid-cols-3 md:gap-x-7 md:gap-y-10">
+        <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-16 md:grid-cols-3 md:gap-x-7 md:gap-y-10 lg:mx-auto lg:mt-12 lg:max-w-[66rem] lg:gap-x-6 lg:gap-y-8">
           {cards.map(({service, metal}, index) => {
             const first = index === 0;
             const drawing = drawingServices.has(service.slug ?? '');
@@ -182,7 +182,7 @@ export function HomeCatalogues({section, downloads, lang, dictionary}: Base & {s
   if (section.enabled !== true || !section.heading || !items.length) return null;
   const t = dictionary.home5;
   return (
-    <div className="mt-22 text-center md:mt-36">
+    <div className="mt-22 text-center md:mt-36 lg:mt-28">
       <h3 className="font-display text-[2.25rem] font-medium leading-none tracking-[-0.015em] md:text-[3rem]">{section.heading}</h3>
       <p className="mt-3 text-[1.0625rem] leading-[1.6] text-ink-soft md:mt-4 md:text-lead">{dictionary.home6.cataloguesLead}</p>
       <ul className="mx-auto mt-8 grid grid-cols-2 gap-4 text-left md:mt-12 md:w-fit md:grid-cols-[repeat(2,15rem)] md:gap-12">
@@ -231,7 +231,7 @@ export function HomeAbout({section, dictionary}: Base & {section: Section<'about
   const lead = plainText(section.lead);
 
   return (
-    <section id={homeAnchors.about} aria-labelledby="home-about" className="m-about scroll-mt-header py-18 md:py-32">
+    <section id={homeAnchors.about} aria-labelledby="home-about" className="m-about scroll-mt-header py-18 md:py-32 lg:py-24">
       <div className={`${wide} grid items-center gap-9 md:gap-12 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] xl:gap-18`}>
         <VideoFacade look="feature"
           poster={{...section.poster, alt: section.poster.alt ?? ''}}
@@ -247,7 +247,7 @@ export function HomeAbout({section, dictionary}: Base & {section: Section<'about
               {section.points.map((point) => (
                 <li key={point._key}
                   className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-3.5 border-b border-hairline py-3.5 md:block md:border-0 md:p-0">
-                  <b className="block font-display text-[1.875rem] font-medium leading-none md:text-[2.75rem]">{point.key}</b>
+                  <b className="block font-display text-[1.875rem] font-medium leading-none md:text-[2.75rem] lg:text-[2.25rem]">{point.key}</b>
                   <span className="block text-meta leading-[1.45] text-ink-soft md:mt-2.5">{point.text}</span>
                 </li>
               ))}
@@ -319,7 +319,7 @@ export function HomeAudio({section, lang, dictionary, contact}: Base & {section:
   const linkTarget = linkHref(section.link, lang, contact);
 
   return (
-    <section id={homeAnchors.audio} aria-labelledby="home-audio" className="m-listen scroll-mt-header py-14 md:py-24">
+    <section id={homeAnchors.audio} aria-labelledby="home-audio" className="m-listen scroll-mt-header py-14 md:py-24 lg:py-18">
       <div className={`${page} flex justify-center`}>
         <div className="w-full md:w-auto md:flex-1 md:max-w-[55rem]">
           <BellPlayer
@@ -350,8 +350,8 @@ export function HomeJournal({section, posts, lang, dictionary}: Base & {section:
   );
 
   return (
-    <section id={homeAnchors.journal} aria-labelledby="home-journal" className="m-blog scroll-mt-header py-22 lg:py-40">
-      <div className={wide}>
+    <section id={homeAnchors.journal} aria-labelledby="home-journal" className="m-blog scroll-mt-header py-22 lg:py-section">
+      <div className={`${wide} lg:max-w-[78rem]`}>
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
             <h2 id="home-journal" className="section-title">{section.heading}</h2>
@@ -361,7 +361,7 @@ export function HomeJournal({section, posts, lang, dictionary}: Base & {section:
         </div>
       </div>
       <ul aria-label={dictionary.home6.journalLabel}
-        className={`mt-8 flex snap-x snap-mandatory scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none] md:mx-auto md:mt-14 md:grid md:max-w-[85rem] md:grid-cols-3 md:gap-8 md:overflow-visible md:px-4 md:pb-0 [&::-webkit-scrollbar]:hidden`}>
+        className={`mt-8 flex snap-x snap-mandatory scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-3 pt-1 [scrollbar-width:none] md:mx-auto md:mt-14 md:grid md:max-w-[85rem] md:grid-cols-3 lg:max-w-[78rem] md:gap-8 md:overflow-visible md:px-4 md:pb-0 [&::-webkit-scrollbar]:hidden`}>
         {posts.map((post) => (
           <li key={post._id} className="flex w-75 flex-none snap-start md:w-auto">
             <BylineCard post={post} lang={lang} dictionary={dictionary} className="w-full" />

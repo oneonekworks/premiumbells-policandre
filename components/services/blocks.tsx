@@ -24,7 +24,7 @@ export function Section({ground, id, className = '', children}: {
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`${ground === 'band' ? 'm-band' : 'm-white on-white'} py-22 lg:py-34 ${className}`}>
+    <section id={id} className={`${ground === 'band' ? 'm-band' : 'm-white on-white'} py-22 lg:py-section-page ${className}`}>
       {children}
     </section>
   );

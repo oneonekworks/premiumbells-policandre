@@ -319,7 +319,7 @@ export function WorksBrowser({works, categories, base, initial, lang, t, countri
   return (
     <>
       {children}
-      <section ref={band} aria-label={t.title} className={`m-band fxs relative isolate -mt-18 pb-22 pt-22 lg:-mt-21 lg:pb-34 lg:pt-28 xl:pt-24 ${craft ? moodClass[craft] : ''}`}>
+      <section ref={band} aria-label={t.title} className={`m-band fxs relative isolate -mt-18 pb-22 pt-22 lg:-mt-21 lg:pb-section-page lg:pt-28 xl:pt-24 ${craft ? moodClass[craft] : ''}`}>
         <div className="fxg" aria-hidden="true"><i className="g-pol" /><i className="g-clo" /><i className="g-ico" /><i className="g-rec" /></div>
         {/* Desktop shelf (CHANGES-v6.3 §5): band + the craft's mood behind the header and the
             bar, fading out over 24 px; the wall passes under it. Sticky inside the band, so it

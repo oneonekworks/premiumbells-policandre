@@ -155,6 +155,30 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (desktop scale-down, section by section)
+
+- User's request: on a 16" MacBook at 100% the site felt zoomed in; at 80% most
+  sections looked right, but Cataloage and the home map looked better at 100%.
+  Audited every page type at 1728×1117 (and 1512, 1440, 1920, phone 375) at 100%
+  and 80%; the user approved the per-section plan from before/after pictures.
+- Tokens (`app/globals.css`, desktop caps only, phones untouched): hero 88 → 72,
+  page 132 → 104, new `--text-title` 84 (service, Jurnal and 404 H1, were 104–116),
+  section 64 → 52, statement 46 → 38, figure 64 → 52; `--spacing-section` 160 → 120
+  and `--spacing-section-page` 136 → 104, now used as `lg:py-section(-page)`.
+- Home: hero photo strip 1408 → 1280 wide, height follows the window
+  (`clamp(440px, 100svh − 25rem, 560px)`, was up to 640) so headline, photos and
+  figures fit one screen at 1117 tall; slice titles 76 → 60. Services grid capped at
+  1056 with smaller gaps; Despre noi, Ascultați and Din jurnal get less padding;
+  journal cards at page width (1248).
+- Kept close-up on purpose: Cataloage (unchanged sizes) and the map story
+  (`keep-scale` utility keeps its 64 title; only its outer spacing tightened).
+  Works wall unchanged (edge to edge, same size at 80%), header unchanged.
+- Service pages: H1 104 → 84 (La comandă 132 → 104, Recondiționare 88 → 72,
+  Automatizări 92 → 74), less space under the hero and between sections.
+  Blog list H1 116 → 84, article H1 72 → 60, 404 H1 104 → 84.
+- Page heights at 1728: home 8267 → 7553, Clopote 6305 → 5981, Jurnal 2306 → 2147.
+  Browser suite unchanged (72 passed, 4 skipped, 2 known Google Maps failures).
+
 ### 2026-12-06 (Romanian-only launch)
 
 - User's decision: English stays hidden until its content is ready.

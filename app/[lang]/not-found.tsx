@@ -22,7 +22,7 @@ export default async function NotFound() {
     <div className="v6-page mood-subtle">
       <section className="m-hero px-5 pb-18 pt-14 text-center lg:pb-28 lg:pt-23">
         <p className="kicker mb-3 md:mb-4">{t.kicker}</p>
-        <h1 className="text-balance font-display text-[3.75rem] font-medium leading-none tracking-[-0.015em] lg:text-[clamp(4rem,7vw,6.5rem)] lg:leading-[0.98]">{t.title}</h1>
+        <h1 className="text-balance font-display text-[3.75rem] font-medium leading-none tracking-[-0.015em] lg:text-(length:--text-title) lg:leading-[0.98]">{t.title}</h1>
         <p className="mt-4 text-[1.0625rem] leading-[1.6] text-ink-soft lg:mt-5 lg:text-lead">{t.text}</p>
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center sm:gap-3 lg:mt-7">
           <Link href={localizedHref(lang, '/')} className="btn btn-primary">{t.home}</Link>
@@ -31,7 +31,7 @@ export default async function NotFound() {
       </section>
 
       {crafts.length > 0 && (
-        <section aria-labelledby="alegeti" className="m-band px-5 pb-22 pt-18 md:px-0 lg:py-34">
+        <section aria-labelledby="alegeti" className="m-band px-5 pb-22 pt-18 md:px-0 lg:py-section-page">
           <div className="mx-auto max-w-(--container-page) md:px-6">
             <h2 id="alegeti" className="section-title text-center">{t.choose}</h2>
             <ul className="mt-10 grid gap-7 md:grid-cols-3 md:gap-8 lg:mt-16">

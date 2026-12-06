@@ -67,19 +67,19 @@ export function BlogIndex({crumb, title, entries, kinds, labels}: {
 
   return (
     <>
-      <section className="m-hero pb-16 pt-7 lg:pb-28 lg:pt-11">
+      <section className="m-hero pb-16 pt-7 lg:pb-20 lg:pt-11">
         <div className="mx-auto max-w-(--container-page) px-5 md:px-6">
           {crumb}
           <div className="mt-4 grid gap-4 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
-            <h1 className="font-display text-[4.5rem] font-medium leading-[0.98] tracking-[-0.015em] lg:text-[clamp(4.5rem,8vw,7.25rem)]">{title}</h1>
+            <h1 className="font-display text-[4.5rem] font-medium leading-[0.98] tracking-[-0.015em] lg:text-(length:--text-title)">{title}</h1>
             {filter}
           </div>
-          <div key={kind ?? 'all'} className={`${fade} -mx-5 mt-5 md:mx-0 lg:mt-22`}>{first?.featured}</div>
+          <div key={kind ?? 'all'} className={`${fade} -mx-5 mt-5 md:mx-0 lg:mt-14`}>{first?.featured}</div>
         </div>
       </section>
 
       {visible.length > 0 && (
-        <section className="m-band px-5 pb-22 pt-16 md:px-0 lg:pb-34 lg:pt-28">
+        <section className="m-band px-5 pb-22 pt-16 md:px-0 lg:pb-section-page lg:pt-20">
           <div className="mx-auto max-w-[86rem] md:px-6">
             <ul key={kind ?? 'all'} ref={list} className={`${fade} flex flex-col gap-6 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-10 lg:grid-cols-3`}>
               {visible.map((entry) => <li key={entry.id} className="flex">{entry.card}</li>)}

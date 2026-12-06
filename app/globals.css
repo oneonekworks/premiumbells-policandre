@@ -72,27 +72,28 @@
   --glow-teal: 15 107 99;             /* patina (teal-700) */
 
   /* ---------- Type scale ---------- */
-  --text-hero: clamp(3.25rem, 6.2vw, 5.5rem);        /* 88 desktop · 52 mobile · homepage headline */
+  --text-hero: clamp(3.25rem, 6.2vw, 4.5rem);        /* 72 desktop (88 before 2026-12-06) · 52 mobile · homepage headline */
   --text-hero--line-height: 1;
   --text-hero--letter-spacing: -0.015em;
   --text-hero--font-weight: 500;
 
-  --text-page: clamp(4.5rem, 9vw, 8.25rem);          /* 132 desktop · 72–76 mobile · service H1; project H1 caps at 116 */
+  --text-page: clamp(4.5rem, 9vw, 6.5rem);           /* 104 desktop (132 before) · 72–76 mobile · La comandă H1 */
+  --text-title: clamp(4.5rem, 6vw, 5.25rem);         /* 84 desktop (104 before) · page H1: services, Jurnal, 404 */
   --text-page--line-height: 0.95;
   --text-page--letter-spacing: -0.015em;
   --text-page--font-weight: 500;
 
-  --text-section: clamp(2.5rem, 4.6vw, 4rem);        /* 64 desktop · 40 mobile */
+  --text-section: clamp(2.5rem, 4.6vw, 3.25rem);     /* 52 desktop (64 before; 64 kept in .keep-scale) · 40 mobile */
   --text-section--line-height: 1;
   --text-section--letter-spacing: -0.015em;
   --text-section--font-weight: 500;
 
-  --text-statement: clamp(2rem, 3.2vw, 2.875rem);    /* 46 desktop · 32 mobile */
+  --text-statement: clamp(2rem, 3.2vw, 2.375rem);    /* 38 desktop (46 before) · 32 mobile */
   --text-statement--line-height: 1.15;
   --text-statement--letter-spacing: -0.015em;
   --text-statement--font-weight: 500;
 
-  --text-figure: clamp(3rem, 4.5vw, 4rem);           /* stats 64 desktop · 48 mobile */
+  --text-figure: clamp(3rem, 4.5vw, 3.25rem);        /* stats 52 desktop (64 before) · 48 mobile */
   --text-figure--line-height: 0.9;
   --text-figure--font-weight: 600;
 
@@ -120,8 +121,8 @@
   --spacing-gap-grid: 1.5rem;        /* 24 · card grids */
   --spacing-gap-wall: 1rem;          /* 16 · wall (12 in the project dark panel, 8 on phones) */
   --spacing-gutter: 1.5rem;          /* 24 page side padding · 20 phones */
-  --spacing-section: 10rem;          /* 160 homepage sections · 96 phones */
-  --spacing-section-page: 8.5rem;    /* 136 service and project pages · 88 phones */
+  --spacing-section: 7.5rem;         /* 120 homepage sections on desktop (160 before) · 88–96 phones */
+  --spacing-section-page: 6.5rem;    /* 104 service, blog and works sections on desktop (136 before) · 88 phones */
   --spacing-panel-inset: 1rem;       /* 16 · dark panels from the viewport edge · 8 phones */
   --spacing-header-offset: 1rem;     /* 16 · floating pill distance from top (12 phones) */
 
@@ -218,6 +219,12 @@
   line-height: var(--text-section--line-height);
   letter-spacing: var(--text-section--letter-spacing);
   text-wrap: balance;
+}
+
+/* Close-up sections (the home map story): on desktop they keep the title size of
+   before the 2026-12-06 scale-down (64), on purpose, while the rest of the site went to 52. */
+@utility keep-scale {
+  --text-section: clamp(2.5rem, 4.6vw, 4rem);
 }
 
 /* ---------- Type helpers (v6) ---------- */

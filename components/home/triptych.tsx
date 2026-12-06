@@ -113,9 +113,9 @@ export function Triptych({slices, joiner, highlight, labels}: {
         )}
       </h1>
 
-      <div className="mt-8 px-3 md:mt-12 md:px-4">
+      <div className="mt-8 px-3 md:mt-12 md:px-4 lg:mt-10">
         <div ref={panel}
-          className="relative mx-auto max-w-[88rem] overflow-hidden rounded-[1.5rem] bg-teal-950 text-left shadow-e3 lg:h-[clamp(520px,44vw,640px)] lg:rounded-hero">
+          className="relative mx-auto max-w-[88rem] overflow-hidden lg:max-w-[80rem] rounded-[1.5rem] bg-teal-950 text-left shadow-e3 lg:h-[clamp(440px,calc(100svh-25rem),560px)] lg:rounded-hero">
           <div className="tri-row" style={{'--n': slices.length} as CSSProperties}>
             {slices.map((slice, index) => {
               const isOpen = open === index;
@@ -153,7 +153,7 @@ export function Triptych({slices, joiner, highlight, labels}: {
                       className={`absolute inset-x-5 bottom-11 transition-opacity ease-light lg:bottom-16 lg:left-24 lg:right-[110px] lg:skew-x-[10deg] ${text} ${
                         isOpen ? 'opacity-100 delay-120 duration-(--duration-fade)' : 'pointer-events-none opacity-0 duration-(--duration-out)'
                       }`}>
-                      <span className="block font-display text-[3.25rem] font-semibold leading-none tracking-[-0.015em] lg:text-[4.75rem]">{slice.title}</span>
+                      <span className="block font-display text-[3.25rem] font-semibold leading-none tracking-[-0.015em] lg:text-[3.75rem]">{slice.title}</span>
                       {slice.line && <span className="mt-2 block text-base leading-[1.6] lg:mt-3 lg:text-[1.1875rem]">{slice.line}</span>}
                       <span className="glass-light mt-3.5 inline-flex h-11 items-center rounded-pill px-4 text-[0.9375rem] font-semibold text-ink lg:mt-5 lg:px-4.5">
                         {slice.cta} →
