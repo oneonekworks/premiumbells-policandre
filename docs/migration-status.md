@@ -155,6 +155,15 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Uși: a door click brings its details into view)
+
+- User asked about switching the model on hover; decided against it (the model
+  block is below the screen, the pointer crosses other doors, the block changes
+  height). Instead, on desktop a click scrolls smoothly to the model block when less
+  than 160 px of it shows (the door names stay visible above it); no scroll when it
+  is already in view, none on phones, instant with reduced motion. Hovering a door
+  now also underlines its height. `?model=` is still replaced on each choice.
+
 ### 2026-12-06 (Servicii menu opens on hover)
 
 - User's request. With a mouse only (touch and keyboard unchanged): opens after the

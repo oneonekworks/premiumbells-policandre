@@ -51,6 +51,7 @@ export function UsiModels({doors, initial, copy, phone}: {
 }) {
   const [chosen, setChosen] = useState(initial);
   const row = useRef<HTMLDivElement>(null);
+  const details = useRef<HTMLDivElement>(null);
   const door = doors[chosen];
 
   // Centre a door inside the row (phones scroll the row; desktop shows all five).
@@ -79,6 +80,16 @@ export function UsiModels({doors, initial, copy, phone}: {
     const url = new URL(location.href);
     url.searchParams.set('model', String(doors[index].mm));
     history.replaceState(history.state, '', url);
+    // Desktop: the model block sits under the doors, often below the screen, so a
+    // click seemed to do nothing. When less than 160 px of it shows, bring its top
+    // under the header (scroll-mt-header). Phones keep their own scroll.
+    requestAnimationFrame(() => {
+      const block = details.current;
+      if (!block || !matchMedia('(min-width: 64rem)').matches) return;
+      if (block.getBoundingClientRect().top < innerHeight - 160) return;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      block.scrollIntoView({block: 'start', behavior: reduce ? 'auto' : 'smooth'});
+    });
   };
 
   const shown = door.photos.slice(0, 3);
@@ -116,7 +127,7 @@ export function UsiModels({doors, initial, copy, phone}: {
                   <SanityImage image={item.front && {...item.front, alt: ''}} cover sizes="(max-width: 1024px) 130px, 220px" className="!object-[50%_100%]" />
                 </span>
                 <span className={`mt-3.5 block whitespace-nowrap font-display text-[1.375rem] font-semibold leading-none lg:mt-4 lg:text-[1.625rem] ${
-                  on ? 'text-teal-900 underline decoration-teal-700 decoration-2 underline-offset-6' : 'text-ink'}`}>{metres(item.mm)}</span>
+                  on ? 'text-teal-900 underline decoration-teal-700 decoration-2 underline-offset-6' : 'text-ink decoration-ink/30 decoration-2 underline-offset-6 group-hover:underline'}`}>{metres(item.mm)}</span>
                 <span className={`mt-1.5 block h-8 max-w-24 text-center text-xs leading-[1.3] lg:h-[18px] lg:max-w-none lg:whitespace-nowrap lg:text-meta ${
                   on ? 'font-semibold text-ink' : 'text-ink-soft'}`}>{item.name}</span>
               </button>
@@ -127,7 +138,7 @@ export function UsiModels({doors, initial, copy, phone}: {
         <p className="mt-3.5 px-5 text-caption text-ink-soft lg:mt-5 lg:text-center lg:text-meta">{copy.note}</p>
       </div>
 
-      <div aria-live="polite" className="mt-9 lg:mt-stack lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-14">
+      <div ref={details} aria-live="polite" className="scroll-mt-header mt-9 lg:mt-stack lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-14">
         <div>
           <div className="mb-1 flex items-center justify-between px-5 md:px-0 lg:mb-3">
             <p className="text-caption font-semibold text-ink-soft lg:text-meta">{copy.photos} · {door.photos.length}</p>
