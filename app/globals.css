@@ -513,10 +513,10 @@
   /* Material word: Cormorant 500–600, ≥ 40px, one phrase per screen, paired with a teal italic line */
   .mw { position: relative; display: inline-block; text-decoration: none; padding-bottom: 0.06em;
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .mw-gold   { color: var(--metal-gold-solid);   background-image: var(--metal-gold);   --mwl: var(--metal-gold-line); }
-  .mw-bronze { color: var(--metal-bronze-solid); background-image: var(--metal-bronze); --mwl: var(--metal-bronze-line); }
-  .mw-gilt   { color: var(--metal-gilt-solid);   background-image: var(--metal-gilt);   --mwl: var(--metal-gilt-line); }
-  .mw-graphite { color: var(--metal-graphite-solid); background-image: var(--metal-graphite); --mwl: var(--metal-graphite-line); }
+  .mw-gold   { color: var(--metal-gold-solid);   background-image: var(--metal-gold); --mwbg: var(--metal-gold);   --mwl: var(--metal-gold-line); }
+  .mw-bronze { color: var(--metal-bronze-solid); background-image: var(--metal-bronze); --mwbg: var(--metal-bronze); --mwl: var(--metal-bronze-line); }
+  .mw-gilt   { color: var(--metal-gilt-solid);   background-image: var(--metal-gilt); --mwbg: var(--metal-gilt);   --mwl: var(--metal-gilt-line); }
+  .mw-graphite { color: var(--metal-graphite-solid); background-image: var(--metal-graphite); --mwbg: var(--metal-graphite); --mwl: var(--metal-graphite-line); }
   a.mw::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.02em; height: 3px; border-radius: 2px;
     background: var(--mwl); opacity: 0; transition: opacity var(--duration-line) var(--ease-light); } /* never text-decoration: the gradient would fill it */
   a.mw:hover::after, a.mw[aria-current]::after, a.mw[data-on]::after { opacity: 1; }
@@ -781,6 +781,35 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Home intro: the hero's first load, once per tab session ----------
+   Kicker, then the material words one by one (100ms apart) with one gold gleam
+   passing across them, the teal line, the photo slices rising into their
+   slanted frames left to right, the labels, then the figures counting up
+   (count-up.tsx). Pure CSS: it plays without scripts and always ends on the
+   element's own styles. components/site/motion-script.tsx sets
+   <html data-intro-seen> on later loads in the same tab session, and
+   triptych.tsx sets it once the intro is over (client navigation back home). */
+html:not([data-intro-seen]) [data-intro] { --rise: 14px; --unveil: 56px; }
+html:not([data-intro-seen]) [data-intro] .kicker { animation: intro-rise var(--duration-text) var(--ease-light) both; }
+html:not([data-intro-seen]) [data-intro] h1 .mw {
+  background-image: linear-gradient(100deg, transparent 42%, rgb(255 244 214 / 0.85) 50%, transparent 58%), var(--mwbg);
+  background-size: 300% 100%, 100% 100%; background-repeat: no-repeat;
+  animation: intro-rise var(--duration-text) var(--ease-light) calc(120ms + var(--i) * var(--stagger-text)) both,
+    intro-shine var(--duration-shimmer) var(--ease-light) calc(900ms + var(--i) * 140ms) both; }
+html:not([data-intro-seen]) [data-intro] h1 [data-j] { animation: intro-fade var(--duration-text) var(--ease-light) calc(120ms + var(--i) * var(--stagger-text)) both; }
+html:not([data-intro-seen]) [data-intro] .intro-line { animation: intro-rise var(--duration-text) var(--ease-light) 480ms both; }
+html:not([data-intro-seen]) [data-intro] .intro-photo { animation: intro-unveil 1000ms var(--ease-light) calc(560ms + var(--i) * 110ms) both; }
+html:not([data-intro-seen]) [data-intro] .intro-late { animation: intro-fade var(--duration-open) var(--ease-light) 1250ms both; }
+html:not([data-intro-seen]) [data-intro] .intro-figure { animation: intro-rise var(--duration-text) var(--ease-light) calc(1250ms + var(--i) * 80ms) both; }
+@media (max-width: 47.99rem) { html:not([data-intro-seen]) [data-intro] { --rise: 10px; --unveil: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-intro] :is(.kicker, h1 .mw, h1 [data-j], .intro-line, .intro-photo, .intro-late, .intro-figure) { animation: none !important; }
+}
+@keyframes intro-rise { from { opacity: 0; transform: translateY(var(--rise, 14px)); } }
+@keyframes intro-fade { from { opacity: 0; } }
+@keyframes intro-unveil { from { opacity: 0; transform: translateY(var(--unveil, 56px)) scale(1.06); } }
+@keyframes intro-shine { from { background-position: 100% 0, 0 0; } to { background-position: 0% 0, 0 0; } }
 
 /* Triptych pause pill: the active bar fills over one rotation step. */
 @keyframes triptych-progress {

@@ -109,8 +109,10 @@ function leaderFor(pin: Pin, slot: [number, number]): MapLeader | null {
   return {key: pin.key, from, to: [x, y]};
 }
 
-function PinCard({pin, lang, className, style, size, photoLabel}: {
+function PinCard({pin, lang, className, style, size, photoLabel, delay}: {
   pin: Pin; lang: Lang; className: string; style?: CSSProperties; size: 'map' | 'rail'; photoLabel: string;
+  /** On the wide map: appears this long after the map enters the window (motion-script.tsx). */
+  delay?: number;
 }) {
   const work = pin.project;
   const body = (
@@ -132,9 +134,10 @@ function PinCard({pin, lang, className, style, size, photoLabel}: {
     </>
   );
   const frame = `block rounded-[14px] bg-white p-1.5 text-ink shadow-e2 ${className}`;
-  if (!work?.slug || !work.categorySlug) return <div className={frame} style={style}>{body}</div>;
+  const reveal = delay === undefined ? {} : {'data-reveal': '', 'data-reveal-delay': delay};
+  if (!work?.slug || !work.categorySlug) return <div className={frame} style={style} {...reveal}>{body}</div>;
   return (
-    <Link href={localizedHref(lang, projectPath(work.categorySlug, work.slug))} scroll={false} aria-haspopup="dialog" style={style}
+    <Link href={localizedHref(lang, projectPath(work.categorySlug, work.slug))} scroll={false} aria-haspopup="dialog" style={style} {...reveal}
       className={`${frame} transition-[translate,box-shadow] duration-300 ease-light hover:z-[3] hover:-translate-y-1 hover:shadow-e3 focus-visible:z-[3] focus-visible:-translate-y-1 focus-visible:shadow-e3 motion-reduce:still`}>
       {body}
       <PanelOpening photo={work.coverImage} />
@@ -162,10 +165,15 @@ export function HomeMapStory({section, works, places, lang, dictionary}: {
     }),
     ...pins.flatMap((pin) => (pin.lonLat ? [{key: pin.key, lonLat: pin.lonLat, large: true}] : [])),
   ];
+  // The wide map fills in country by country: Romania's pins 70ms apart, then
+  // each country abroad in map order; each leader follows its pin.
+  const delayOf = new Map(pins.map((pin) => [pin.key, pin.country === 'RO'
+    ? pins.filter((other) => other.country === 'RO').indexOf(pin) * 70
+    : 160 + mapCountries.indexOf(pin.country) * 200]));
   const leaders = pins.flatMap((pin) => {
     const slot = slotOf.get(pin.key);
     const leader = slot ? leaderFor(pin, slot) : null;
-    return leader ? [leader] : [];
+    return leader ? [{...leader, delay: (delayOf.get(pin.key) ?? 0) + 240}] : [];
   });
 
   const counts = new Map<string, number>();
@@ -191,21 +199,21 @@ export function HomeMapStory({section, works, places, lang, dictionary}: {
             <p className="kicker mb-3 md:mb-4">{t.worksKicker}</p>
             <h2 id="home-works" className="section-title">{section.heading}</h2>
           </div>
-          {section.lead && <p className="max-w-110 text-[0.9375rem] leading-normal text-ink-soft md:text-[1.0625rem] md:leading-[1.55]">{section.lead}</p>}
+          {section.lead && <p data-reveal className="max-w-110 text-[0.9375rem] leading-normal text-ink-soft md:text-[1.0625rem] md:leading-[1.55]">{section.lead}</p>}
         </div>
 
         {/* Desktop: the wide map with pins and the island. */}
-        <EuropeMap size="wide" dots={dots} leaders={leaders} label={mapLabel}
+        <EuropeMap size="wide" dots={dots} leaders={leaders} label={mapLabel} revealGroup
           labels={countryLabels.map(({country, at, anchor}) => ({text: dictionary.countries[country].split(' · ')[0], at, anchor}))}
           className="mt-14 hidden overflow-hidden rounded-panel bg-[linear-gradient(180deg,#f1f5f4,#e9efed)] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.9)] xl:block">
           {pins.map((pin) => {
             const slot = slotOf.get(pin.key)!;
             return (
-              <PinCard key={pin.key} pin={pin} lang={lang} size="map" photoLabel={t.photo}
+              <PinCard key={pin.key} pin={pin} lang={lang} size="map" photoLabel={t.photo} delay={delayOf.get(pin.key)}
                 className="absolute z-[2] w-[11.5%]" style={{left: `${slot[0]}%`, top: `${slot[1]}%`}} />
             );
           })}
-          <nav aria-label={t.mapPlaces} className="glass-light absolute left-6 top-6 z-[2] w-66 rounded-card px-5 pb-5 pt-2.5 shadow-e2">
+          <nav aria-label={t.mapPlaces} data-reveal data-reveal-delay={0} className="glass-light absolute left-6 top-6 z-[2] w-66 rounded-card px-5 pb-5 pt-2.5 shadow-e2">
             {rows.map((row) => (
               <Link key={row.country} href={row.href} prefetch={false}
                 className="flex items-baseline justify-between gap-4 border-b border-hairline px-0.5 py-[9px] text-ink transition-[padding,color] duration-(--duration-fade) ease-light last-of-type:border-b-0 hover:pl-2 hover:text-teal-700">
@@ -230,7 +238,7 @@ export function HomeMapStory({section, works, places, lang, dictionary}: {
         <ul aria-label={t.mapRail}
           className="flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-3 pt-4 [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
           {pins.map((pin) => (
-            <li key={pin.key} className="w-42 flex-none snap-start">
+            <li key={pin.key} data-reveal className="w-42 flex-none snap-start">
               <PinCard pin={pin} lang={lang} size="rail" photoLabel={t.photo} className="relative" />
             </li>
           ))}

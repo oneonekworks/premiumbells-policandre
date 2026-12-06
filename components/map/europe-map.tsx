@@ -12,10 +12,11 @@ import {mapSizes, project, type MapSize} from '@/lib/europe-map';
  */
 
 export type MapDot = {key: string; lonLat: [number, number]; large?: boolean};
-export type MapLeader = {key: string; from: [number, number]; to: [number, number]};
+/** delay: the leader fades in this long after the map enters the window (motion-script.tsx). */
+export type MapLeader = {key: string; from: [number, number]; to: [number, number]; delay?: number};
 export type MapLabel = {text: string; at: [number, number]; anchor?: 'start' | 'middle'};
 
-export function EuropeMap({size, dots, leaders = [], labels = [], label, src: drawing, className = '', children}: {
+export function EuropeMap({size, dots, leaders = [], labels = [], label, src: drawing, className = '', revealGroup = false, children}: {
   size: MapSize;
   /** Another drawing of the same size (the Works map card uses one without the sea). */
   src?: string;
@@ -25,6 +26,8 @@ export function EuropeMap({size, dots, leaders = [], labels = [], label, src: dr
   /** Accessible name of the drawing. */
   label: string;
   className?: string;
+  /** Pins and leaders with a reveal delay play together once the map enters the window (motion-script.tsx). */
+  revealGroup?: boolean;
   children?: ReactNode;
 }) {
   const {width, height, src: defaultSrc} = mapSizes[size];
@@ -40,7 +43,7 @@ export function EuropeMap({size, dots, leaders = [], labels = [], label, src: dr
   const ordered = [...placed.values()].sort((a, b) => Number(a.large) - Number(b.large));
 
   return (
-    <div className={`relative ${className}`} style={{aspectRatio: `${width} / ${height}`}}>
+    <div className={`relative ${className}`} style={{aspectRatio: `${width} / ${height}`}} data-reveal-group={revealGroup ? '' : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element -- static SVG drawing, no resizing needed */}
       <img src={src} alt={label} width={width} height={height} loading="lazy" decoding="async"
         className="absolute inset-0 size-full" />
@@ -53,7 +56,7 @@ export function EuropeMap({size, dots, leaders = [], labels = [], label, src: dr
         ))}
         <g fill="none" stroke="var(--color-teal-700)" strokeOpacity={0.6} strokeWidth={1.2} strokeDasharray="3 3">
           {leaders.map((leader) => (
-            <path key={leader.key} d={`M${leader.from[0].toFixed(1)} ${leader.from[1].toFixed(1)} L${leader.to[0].toFixed(1)} ${leader.to[1].toFixed(1)}`} />
+            <path key={leader.key} data-reveal={leader.delay === undefined ? undefined : 'fade'} data-reveal-delay={leader.delay} d={`M${leader.from[0].toFixed(1)} ${leader.from[1].toFixed(1)} L${leader.to[0].toFixed(1)} ${leader.to[1].toFixed(1)}`} />
           ))}
         </g>
         <g fill="var(--color-teal-700)" stroke="#fffefb" strokeWidth={2}>

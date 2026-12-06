@@ -4,6 +4,7 @@ import {notFound} from 'next/navigation';
 import {CookieConsent} from '@/components/site/cookie-consent';
 import {SiteFooter} from '@/components/site/footer';
 import {SiteHeader} from '@/components/site/header';
+import {MotionScript} from '@/components/site/motion-script';
 import {OfferDialog} from '@/components/site/offer-dialog';
 import {getDictionary} from '@/lib/i18n/dictionaries';
 import {isLang, languages, localizedHref} from '@/lib/i18n/routing';
@@ -41,8 +42,10 @@ export default async function RootLayout({children, modal, params}: LayoutProps<
   const shell = await getShell(lang, dictionary);
 
   return (
-    <html lang={lang} className={`${inter.variable} ${cormorant.variable} antialiased`}>
+    // suppressHydrationWarning: the motion script may mark <html data-intro-seen> before hydration.
+    <html lang={lang} className={`${inter.variable} ${cormorant.variable} antialiased`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
+        <MotionScript />
         <a
           href="#continut"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-surface focus:shadow-e2 focus:px-4 focus:py-2"

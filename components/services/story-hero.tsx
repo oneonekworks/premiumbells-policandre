@@ -151,7 +151,7 @@ export function StoryHero({
             <div className="order-3">{factList}</div>
           </div>
           <div className={`relative order-2 mt-8 md:mx-0 lg:mt-0 ${plate ? 'mx-5' : 'mx-3'}`}>
-            <div className={`relative overflow-hidden rounded-[24px] shadow-e3 ${plate ? 'aspect-(--ratio) bg-white p-3 lg:p-4' : `bg-band lg:aspect-(--ratio) ${phoneTall ? 'max-lg:h-80' : 'max-lg:h-[300px]'}`}`}
+            <div data-settle className={`relative overflow-hidden rounded-[24px] shadow-e3 ${plate ? 'aspect-(--ratio) bg-white p-3 lg:p-4' : `bg-band lg:aspect-(--ratio) ${phoneTall ? 'max-lg:h-80' : 'max-lg:h-[300px]'}`}`}
               style={{['--ratio' as string]: String(photoRatio)}}>
               {plate ? (
                 <span className="relative block size-full">

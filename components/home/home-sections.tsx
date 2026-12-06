@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type {ReactNode} from 'react';
+import type {CSSProperties, ReactNode} from 'react';
 import {BylineCard} from '@/components/blog/byline-card';
 import {SanityImage} from '@/components/sanity-image';
 import {numberLocale} from '@/components/services/shared';
@@ -11,6 +11,7 @@ import {aboutAnchor, linkHref, type Contact} from '@/lib/site-links';
 import {youtubeId} from '@/lib/video';
 import type {BlogCard} from '@/sanity/blog';
 import type {CatalogDownload, HomeContent} from '@/sanity/home';
+import {CountUp} from './count-up';
 import {BellPlayer} from './listening-strip';
 import {Triptych, type TriptychSlice} from './triptych';
 import {VideoFacade, type FacadeVideo} from './video-facade';
@@ -96,7 +97,7 @@ export function HomeHero({home, lang, dictionary}: Base & {home: HomeContent}) {
   });
 
   return (
-    <section id={homeAnchors.top} aria-labelledby="home-title" className="m-hero -mt-18 pb-22 pt-28 text-center lg:-mt-21 lg:pb-16 lg:pt-34">
+    <section id={homeAnchors.top} aria-labelledby="home-title" data-intro className="m-hero -mt-18 pb-22 pt-28 text-center lg:-mt-21 lg:pb-16 lg:pt-34">
       <div className={page}>
         {hero.tagline && <p className="kicker">{hero.tagline}</p>}
         {slices.length !== 3 && (
@@ -111,11 +112,11 @@ export function HomeHero({home, lang, dictionary}: Base & {home: HomeContent}) {
         <div className={page}>
           <dl aria-label={dictionary.home6.figuresLabel}
             className="mx-auto mt-10 grid max-w-[62.5rem] text-left md:mt-14 md:grid-cols-3 lg:mt-10">
-            {figures.map((figure) => (
-              <div key={figure.key}
-                className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-4 border-hairline py-4 not-first:border-t md:grid-cols-[auto_minmax(0,1fr)] md:gap-4.5 md:px-8 md:py-1 md:not-first:border-l md:not-first:border-t-0">
+            {figures.map((figure, index) => (
+              <div key={figure.key} style={{'--i': index} as CSSProperties}
+                className="intro-figure grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-4 border-hairline py-4 not-first:border-t md:grid-cols-[auto_minmax(0,1fr)] md:gap-4.5 md:px-8 md:py-1 md:not-first:border-l md:not-first:border-t-0">
                 <dt className="font-display text-[3.25rem] font-semibold leading-[0.9] tracking-[-0.02em] text-ink md:text-[4rem] lg:text-figure">
-                  {new Intl.NumberFormat(numberLocale(lang)).format(figure.value)}
+                  <CountUp value={figure.value} locale={numberLocale(lang)} />
                 </dt>
                 <dd className="text-meta leading-[1.45] text-ink-soft md:max-w-[11.875rem]">{figure.label}</dd>
               </div>

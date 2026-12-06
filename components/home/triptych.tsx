@@ -21,6 +21,10 @@ export type TriptychSlice = {
 
 const ROTATE_MS = 6000;
 const FIRST_STEP_MS = 1200;
+/** The first step when the home intro plays (globals.css): after the slices and labels are in. */
+const FIRST_STEP_INTRO_MS = 3200;
+/** The intro is over: later mounts in this tab (client navigation back home) skip it. */
+const INTRO_MS = 3500;
 
 /**
  * The v6 hero (boards V6HomeDesktop, V6HomeMobileA): the headline in material
@@ -47,6 +51,19 @@ export function Triptych({slices, joiner, highlight, labels}: {
   const [visible, setVisible] = useState(true);
   const panel = useRef<HTMLDivElement>(null);
   const started = useRef(false);
+  const firstStep = useRef(FIRST_STEP_MS);
+
+  // The home intro plays once per tab session (motion-script.tsx reads the flag on reloads).
+  useEffect(() => {
+    const root = document.documentElement;
+    if (root.hasAttribute('data-intro-seen')) return;
+    firstStep.current = FIRST_STEP_INTRO_MS;
+    try {
+      sessionStorage.setItem('pb-intro', '1');
+    } catch {}
+    const timer = setTimeout(() => root.setAttribute('data-intro-seen', ''), INTRO_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const query = matchMedia('(prefers-reduced-motion: reduce)');
@@ -79,10 +96,11 @@ export function Triptych({slices, joiner, highlight, labels}: {
   const running = playing && visible && !still && slices.length > 1;
   useEffect(() => {
     if (!running) return;
-    const delay = started.current ? ROTATE_MS : FIRST_STEP_MS;
+    const delay = started.current ? ROTATE_MS : firstStep.current;
     const timer = setTimeout(() => {
+      const first = !started.current;
       started.current = true;
-      setOpen((current) => (current === null || current === 1 && delay === FIRST_STEP_MS ? 0 : (current + 1) % slices.length));
+      setOpen((current) => (current === null || current === 1 && first ? 0 : (current + 1) % slices.length));
     }, delay);
     return () => clearTimeout(timer);
   }, [running, open, slices.length]);
@@ -101,15 +119,15 @@ export function Triptych({slices, joiner, highlight, labels}: {
       <h1 id="home-title" className="mt-4 font-display text-[2.875rem] leading-[1.02] tracking-[-0.015em] text-ink md:mt-5 md:text-hero md:leading-none lg:mt-4 lg:whitespace-nowrap">
         {slices.map((slice, index) => (
           <span key={slice.key}>
-            {index === 1 ? joiner[0] : index === 2 ? joiner[1] : null}
+            {index ? <span data-j style={{'--i': index} as CSSProperties}>{joiner[index === 1 ? 0 : 1]}</span> : null}
             <Link href={slice.href} onMouseEnter={() => choose(index)} onFocus={() => choose(index)}
-              data-on={open === index ? '' : undefined} className={`mw mw-${slice.metal}`}>
+              data-on={open === index ? '' : undefined} className={`mw mw-${slice.metal}`} style={{'--i': index} as CSSProperties}>
               {slice.word}
             </Link>
           </span>
         ))}
         {highlight && (
-          <span className="mt-3 block text-[1.75rem] italic leading-[1.15] text-teal-700 md:mt-3.5 md:text-[0.64em] md:leading-[1.1] lg:mt-2.5 lg:text-[0.5em]">{highlight}</span>
+          <span className="intro-line mt-3 block text-[1.75rem] italic leading-[1.15] text-teal-700 md:mt-3.5 md:text-[0.64em] md:leading-[1.1] lg:mt-2.5 lg:text-[0.5em]">{highlight}</span>
         )}
       </h1>
 
@@ -134,7 +152,7 @@ export function Triptych({slices, joiner, highlight, labels}: {
                   className="tri-slice group block text-white outline-offset-[-6px] focus-visible:outline-3">
                   <span className="tri-frame">
                     <span className="tri-photo">
-                      <span className={`absolute inset-0 transition-[filter] duration-(--duration-slice) ease-light ${isOpen ? '' : 'brightness-[.92]'}`}>
+                      <span className={`intro-photo absolute inset-0 transition-[filter] duration-(--duration-slice) ease-light ${isOpen ? '' : 'brightness-[.92]'}`}>
                         <SanityImage image={slice.image && {...slice.image, alt: slice.image.alt ?? ''}} cover priority={index === 1}
                           sizes="(min-width: 1024px) 60vw, 100vw" />
                       </span>
@@ -144,13 +162,13 @@ export function Triptych({slices, joiner, highlight, labels}: {
 
                     {/* Closed: the name on a glass label, centred in the visible part. */}
                     <span aria-hidden="true"
-                      className={`tri-label glass-light absolute whitespace-nowrap rounded-pill px-4 py-2.5 text-[0.9375rem] font-semibold text-ink lg:skew-x-[10deg] lg:px-5 lg:py-3 lg:text-base ${label} ${isOpen ? 'opacity-0' : 'opacity-100'}`}>
+                      className={`tri-label intro-late glass-light absolute whitespace-nowrap rounded-pill px-4 py-2.5 text-[0.9375rem] font-semibold text-ink lg:skew-x-[10deg] lg:px-5 lg:py-3 lg:text-base ${label} ${isOpen ? 'opacity-0' : 'opacity-100'}`}>
                       {slice.title}
                     </span>
 
                     {/* Open: name, one line and the call to action. */}
                     <span
-                      className={`absolute inset-x-5 bottom-11 transition-opacity ease-light lg:bottom-16 lg:left-24 lg:right-[110px] lg:skew-x-[10deg] ${text} ${
+                      className={`intro-late absolute inset-x-5 bottom-11 transition-opacity ease-light lg:bottom-16 lg:left-24 lg:right-[110px] lg:skew-x-[10deg] ${text} ${
                         isOpen ? 'opacity-100 delay-120 duration-(--duration-fade)' : 'pointer-events-none opacity-0 duration-(--duration-out)'
                       }`}>
                       <span className="block font-display text-[3.25rem] font-semibold leading-none tracking-[-0.015em] lg:text-[4.75rem]">{slice.title}</span>
@@ -166,7 +184,7 @@ export function Triptych({slices, joiner, highlight, labels}: {
           </div>
 
           {!still && slices.length > 1 && (
-            <div className="glass-light absolute right-3.5 top-3.5 z-[3] flex h-11 items-center gap-2 rounded-pill pl-3 pr-1.5 lg:right-6 lg:top-6 lg:gap-2.5 lg:pl-3.5">
+            <div className="intro-late glass-light absolute right-3.5 top-3.5 z-[3] flex h-11 items-center gap-2 rounded-pill pl-3 pr-1.5 lg:right-6 lg:top-6 lg:gap-2.5 lg:pl-3.5">
               <span aria-hidden="true" className="flex gap-[3px] lg:gap-1">
                 {slices.map((slice, index) => (
                   <span key={slice.key} className="relative h-[3px] w-3.5 overflow-hidden rounded-sm bg-ink/25 lg:w-[18px]">

@@ -155,6 +155,39 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Motion: quiet entrances, the home intro, the map story)
+
+- User's request: the site moved only on hover and sections just appeared.
+  After a demo of five options the user chose 1–4 (the card-to-page view
+  transition is left for a second step; React's `ViewTransition` ships in this
+  Next, so it is feasible).
+- Quiet entrance everywhere (`components/site/motion-script.tsx`, an inline
+  script first in `<body>`): kickers, section titles, the lead under a title,
+  break-out cards and `[data-reveal]` rise 14px (10px on phones) and fade in
+  once as they enter the window, 700ms `--ease-light`; things that enter
+  together follow 60ms apart (at most six). Card photos, work tiles and the
+  service hero photo (`[data-settle]`) settle from 1.04 to 1, scale only.
+  The hidden start is a paused Web Animation, so nothing is hidden without the
+  script, React sees no changed attribute, hover lifts keep working, and
+  printing finishes everything. Dialogs (project panel, lightbox, menus) keep
+  their own motion. Not CSS `animation-timeline: view()`: it follows the scroll
+  position, so content would hide again when scrolled back.
+- Home intro (globals.css "Home intro", once per tab session): kicker, the
+  material words 100ms apart with one gold gleam across them (a light layer
+  over the text gradient), the teal line, the photo slices rising into their
+  slanted frames left to right, labels, then the figures rise and count up
+  (`components/home/count-up.tsx`; the final number keeps the width, and the
+  text stays the final number for readers and search). Pure CSS, so it ends on
+  the elements' own styles even without scripts. The first slice rotation waits
+  until 3.2s while the intro plays.
+- Home map story: the wide map fills in country by country (Romania's pins
+  70ms apart, then Moldova, Greece, Spain, Belgium), each dotted leader fading
+  in after its pin, once a third of the map is in view; on phones the pin rail
+  cards enter as they are swiped in.
+- Reduced motion: fades only, no intro, no settle, no count-up.
+- Note: the hero photos now fade in about 0.6s after load, which moves the
+  measured largest paint of the home page later by about that much.
+
 ### 2026-12-06 (Post cards: no underline on hover)
 
 - User's request: the "Din jurnal" cards on the homepage underlined the title on
