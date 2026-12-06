@@ -6,7 +6,7 @@ import type {Shell, ShellLink} from '@/lib/shell';
 import {BottomBar} from './bottom-bar';
 import {ArrowV6Icon, FacebookIcon, InstagramIcon, MailIcon, PhoneV6Icon, PinIcon, YouTubeIcon} from './icons';
 import {LanguageToggle} from './language-switcher';
-import {site} from '@/lib/site';
+import {privacyPath, site} from '@/lib/site';
 import {Logo} from './logo';
 
 const socialIcons = {facebook: FacebookIcon, instagram: InstagramIcon, youtube: YouTubeIcon};
@@ -118,7 +118,9 @@ export function SiteFooter({lang, dictionary, shell}: {lang: Lang; dictionary: D
           </div>
 
           <div className="order-7 mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-on-dark/12 pt-3 md:mt-0 md:pb-4.5 md:pt-3.5">
-            <p className="hidden text-[0.8125rem] leading-normal text-on-dark-soft md:block">{legal}</p>
+            <p className="hidden text-[0.8125rem] leading-normal text-on-dark-soft md:block">
+              {legal} · <Link href={localizedHref(lang, privacyPath)} className="underline-offset-4 hover:text-on-dark hover:underline">{footer.privacy}</Link>
+            </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 max-md:w-full max-md:justify-between">
               <p className="inline-flex items-center gap-1.5 text-[0.8125rem] text-on-dark-soft">
                 {creditBefore.trim()}
@@ -142,7 +144,10 @@ export function SiteFooter({lang, dictionary, shell}: {lang: Lang; dictionary: D
               </span>
             </div>
           </div>
-          <p className="order-8 mt-2 text-[0.75rem] leading-normal text-on-dark-soft md:hidden">{legal}</p>
+          <p className="order-8 mt-2 text-[0.75rem] leading-normal text-on-dark-soft md:hidden">
+            {legal}
+            <Link href={localizedHref(lang, privacyPath)} className="mt-1 flex min-h-11 w-fit items-center text-[0.8125rem] text-on-dark underline underline-offset-4">{footer.privacy}</Link>
+          </p>
         </div>
       </footer>
       <BottomBar offerHref={`#${offerAnchor}`} offerLabel={offer.title} phoneHref={company.phone.href} callLabel={offer.call} label={dictionary.menu.quickContact} />

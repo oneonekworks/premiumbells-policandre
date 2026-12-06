@@ -11,4 +11,13 @@ export const site = {
    * English content is ready.
    */
   english: process.env.NEXT_PUBLIC_SITE_ENGLISH === '1',
+  /**
+   * Google Analytics 4 measurement ID (G-…). Unset: no consent message and no
+   * analytics. Set: the cookie message appears and GA loads only after Accept,
+   * never on localhost (components/site/cookie-consent.tsx).
+   */
+  analyticsId: process.env.NEXT_PUBLIC_GA_ID?.trim() || null,
 } as const;
+
+/** The privacy policy (app/[lang]/confidentialitate), linked from the footer, the offer form and the cookie message. */
+export const privacyPath = '/confidentialitate';

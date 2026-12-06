@@ -36,6 +36,7 @@ export function BottomBar({offerHref, offerLabel, phoneHref, callLabel, label}: 
     <nav
       aria-label={label}
       inert={!shown}
+      data-bottom-bar
       data-shown={shown || undefined}
       className="glass-light fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto grid h-16 max-w-md translate-y-3 grid-cols-2 gap-1.5 rounded-pill p-1.5 opacity-0 shadow-e2 transition-[opacity,translate] duration-(--duration-fade) ease-light data-shown:translate-y-0 data-shown:opacity-100 lg:hidden [html:has(dialog[open])_&]:hidden"
     >

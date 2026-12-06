@@ -24,10 +24,12 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
  * (`data-offer-context`, e.g. the service title). Phones get a bottom sheet.
  * Submissions go to Netlify Forms; email notifications are set in the Netlify UI.
  */
-export function OfferDialog({copy, phone, note}: {
+export function OfferDialog({copy, phone, note, privacyHref}: {
   copy: Dictionary['offerForm'];
   phone: {href: string; display: string};
   note: string;
+  /** The privacy policy, linked from the consent line. */
+  privacyHref: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [subject, setSubject] = useState<string | null>(null);
@@ -147,7 +149,10 @@ export function OfferDialog({copy, phone, note}: {
               ) : null}
 
               <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-caption leading-[1.45] text-ink-soft sm:max-w-[16rem]">{copy.consent}</p>
+                <p className="text-caption leading-[1.45] text-ink-soft sm:max-w-[16rem]">
+                  {copy.consent}{' '}
+                  <a href={privacyHref} target="_blank" className="font-semibold text-teal-700 underline underline-offset-[3px]">{copy.consentLink}</a>
+                </p>
                 <button type="submit" disabled={status === 'sending'} className="btn btn-primary px-6 disabled:opacity-60">
                   {status === 'sending' ? copy.sending : copy.send}
                 </button>

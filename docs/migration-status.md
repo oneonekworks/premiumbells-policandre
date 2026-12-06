@@ -155,6 +155,36 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Privacy page, cookie note, Google Analytics 4 behind consent)
+
+- New page `/confidentialitate` (`app/[lang]/confidentialitate/page.tsx`), Romanian
+  only (the English URL shows the Romanian text, `lang="ro"`): operator from the
+  site settings (legal name, CUI, Reg. Com., `address`, else the showroom), the
+  offer form (name, phone, optional email and message, via Netlify Forms, used only
+  to answer), phone and email contact, GA4 cookies only after Accept, hosting logs,
+  the visitor's rights and ANSPDCP. **The legal wording is a draft** for the user
+  (ideally a lawyer) to review: legal bases, 12-month retention, the Netlify
+  transfer wording. A "Ciornă" note shows on every non-indexable build and goes
+  away at launch (`NEXT_PUBLIC_SITE_INDEXABLE=1`). A button on the page reopens
+  the cookie note to change the choice.
+- Linked from the footer legal bar ("Confidențialitate", phones under the legal
+  line) and from the offer form's consent line ("Detalii", new tab so the form
+  keeps its text).
+- Cookie note (`components/site/cookie-consent.tsx`): one glass line, "Acceptați
+  cookie-uri de analiză? Detalii · Refuz · Accept", shown on the first scroll,
+  tap or key; bottom-left on desktop, on phones it rises above the bottom bar
+  (`data-bottom-bar` on `bottom-bar.tsx`), hidden while a dialog is open. The
+  choice is kept in localStorage (`pb-consent`). Consent Mode v2 defaults are all
+  denied; Accept grants `analytics_storage` only (ad signals stay denied) and only
+  then loads gtag.js. Decline (or a later change to Refuz) denies again and clears
+  the `_ga` cookies. Never loads on localhost / 127.0.0.1.
+- GA4 measurement ID: `NEXT_PUBLIC_GA_ID` (in `.env.example`). Unset = no note and
+  no analytics. Set it in Netlify's environment for the context that should
+  track, then rebuild. Not yet tested against a real GA4 property.
+- Verified on a production build (test ID, port 3102): desktop and phone, Accept
+  writes the choice and the consent updates with no Google request on localhost.
+  Browser suite: 74 passed, 4 skipped, 2 known failures (`shell.spec.ts:96`).
+
 ### 2026-12-06 ("Cereți o ofertă" opens a short request)
 
 - User's request: the offer buttons only jumped to the footer. Now every link to

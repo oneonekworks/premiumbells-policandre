@@ -1,13 +1,14 @@
 import type {Metadata} from 'next';
 import {Cormorant_Garamond, Inter} from 'next/font/google';
 import {notFound} from 'next/navigation';
+import {CookieConsent} from '@/components/site/cookie-consent';
 import {SiteFooter} from '@/components/site/footer';
 import {SiteHeader} from '@/components/site/header';
 import {OfferDialog} from '@/components/site/offer-dialog';
 import {getDictionary} from '@/lib/i18n/dictionaries';
-import {isLang, languages} from '@/lib/i18n/routing';
+import {isLang, languages, localizedHref} from '@/lib/i18n/routing';
 import {getShell} from '@/lib/shell';
-import {site} from '@/lib/site';
+import {privacyPath, site} from '@/lib/site';
 import '../globals.css';
 
 // Both fonts include latin-ext for Romanian ș/ț. v6 Clarity: Inter 400/500/600,
@@ -52,10 +53,12 @@ export default async function RootLayout({children, modal, params}: LayoutProps<
         <main id="continut" className="flex-1 pt-18 lg:pt-21">{children}</main>
         <SiteFooter lang={lang} dictionary={dictionary} shell={shell} />
         {/* Every "Cereți o ofertă" (a link to #oferta) opens this short request. */}
-        <OfferDialog copy={dictionary.offerForm} phone={shell.company.phone}
+        <OfferDialog copy={dictionary.offerForm} phone={shell.company.phone} privacyHref={localizedHref(lang, privacyPath)}
           note={shell.responseTime ? dictionary.footer.offerNote.replace('[X] zile lucrătoare', shell.responseTime).replace('[X] working days', shell.responseTime) : dictionary.footer.offerNote} />
         {/* The Project panel, opened over any page (app/[lang]/@modal). */}
         {modal}
+        {/* Analytics cookies: asked on the first interaction, only when a GA4 ID is set. */}
+        {site.analyticsId && <CookieConsent measurementId={site.analyticsId} copy={dictionary.cookies} privacyHref={localizedHref(lang, privacyPath)} />}
       </body>
     </html>
   );
