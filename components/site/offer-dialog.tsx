@@ -25,7 +25,8 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
  * The subject comes from the link (`data-offer-subject`), else from the page
  * (`data-offer-context`, e.g. the service title). Phones get a bottom sheet.
  * The sheet is warm, not a white form: an ivory ground with a gold glow and a
- * faded workshop photo behind the title only (the fields stay on white). It
+ * the Policandre photo blurred into candlelight behind the title only (the
+ * fields stay on white). It
  * rises and fades in, slides up on phones (`.offer-dialog` in globals.css).
  * Submissions go to Netlify Forms; email notifications are set in the Netlify UI.
  */
@@ -95,7 +96,7 @@ export function OfferDialog({copy, phone, note, privacyHref, photo}: {
     <dialog ref={dialog} aria-labelledby="oferta-titlu" onClick={(event) => { if (event.target === dialog.current) dialog.current?.close(); }}
       className="offer-dialog m-auto max-h-[calc(100dvh-2rem)] w-[min(34rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-panel p-0 text-ink shadow-e3 max-md:mb-0 max-md:max-h-[92dvh] max-md:w-full max-md:max-w-none max-md:rounded-b-none">
       {photo?.asset ? (
-        <span aria-hidden="true" className="offer-photo pointer-events-none absolute inset-x-0 top-0 h-56 md:h-60">
+        <span aria-hidden="true" className="offer-photo pointer-events-none absolute inset-x-0 top-0 h-56 overflow-hidden md:h-60">
           <SanityImage image={{...photo, alt: ''}} cover sizes="544px" />
         </span>
       ) : null}
@@ -129,11 +130,11 @@ export function OfferDialog({copy, phone, note, privacyHref, photo}: {
               <p hidden><label>Nu completați: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
 
               {subject ? (
-                <p className="flex items-center gap-2 rounded-[14px] bg-band px-4 py-2.5 text-[0.9375rem]">
+                <p className="flex items-center gap-2 rounded-[14px] border border-white bg-white/70 px-4 py-2.5 text-[0.9375rem] shadow-e1">
                   <span className="text-ink-soft">{copy.about}</span>
                   <b className="min-w-0 flex-1 font-semibold">{subject}</b>
                   <button type="button" onClick={() => setSubject(null)} aria-label={copy.removeAbout}
-                    className="grid size-8 flex-none place-items-center rounded-pill text-ink-soft hover:bg-white hover:text-ink">
+                    className="grid size-8 flex-none place-items-center rounded-pill text-ink-soft hover:bg-band hover:text-ink">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                   </button>
                 </p>

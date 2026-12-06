@@ -812,8 +812,8 @@ html:not([data-intro-seen]) [data-intro] .intro-late { animation: intro-fade var
 
 /* ---------- "Cereți o ofertă" (offer-dialog.tsx) ----------
    An ivory sheet with a soft gold glow (top right) and a teal one (bottom
-   left), the hero's mood; a workshop photo faded to 14% behind the title,
-   dissolving before the fields. Opens with a fade and a 16px rise (phones:
+   left), the hero's mood; the Policandre photo as blurred candlelight behind
+   the title, dissolving before the fields. Opens with a fade and a 16px rise (phones:
    slides up 48px as a sheet), the page dims behind it; closes quicker.
    @starting-style + allow-discrete; browsers without them just show it. */
 .offer-dialog {
@@ -832,7 +832,11 @@ html:not([data-intro-seen]) [data-intro] .intro-late { animation: intro-fade var
 }
 .offer-dialog[open]::backdrop { background: rgb(11 37 35 / 0.45); backdrop-filter: blur(3px); transition-duration: var(--duration-open); }
 @starting-style { .offer-dialog[open]::backdrop { background: rgb(11 37 35 / 0); backdrop-filter: blur(0); } }
-.offer-photo { opacity: 0.14; mask-image: linear-gradient(to bottom, #000 30%, transparent); }
+/* The photo as candlelight: blurred so only its warm lights remain (sharp at
+   low opacity, its detail read as a grey ghost), multiplied into the ivory. */
+.offer-photo img { transform: scale(1.2); } /* the frame clips it: no sideways scroll */
+.offer-photo { opacity: 0.5; mix-blend-mode: multiply; filter: blur(12px) saturate(1.7) sepia(0.3) brightness(1.12);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent); }
 @media (max-width: 47.99rem) {
   .offer-dialog { transform: translateY(48px); }
   @starting-style { .offer-dialog[open] { transform: translateY(48px); } }

@@ -155,6 +155,17 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Offer dialog: the photo as candlelight)
+
+- User's note: the chandelier behind the "Cereți o ofertă" title looked
+  unclear, a bit eerie. Sharp at 14% its fine detail read as a grey ghost.
+  Now the same photo is blurred (12px), warmed (saturate, sepia) and
+  multiplied into the ivory at 50%, so only its candle lights remain as a warm
+  glow behind the title; it still dissolves before the fields. The zoom sits
+  inside a clipped frame (no sideways scroll). The "Despre" chip is white on
+  the warm ground instead of the cool band grey. Also tried: a small sharp
+  round photo (read like a contact person) and no photo (clean but cooler).
+
 ### 2026-12-06 (Hero figures roll like a mechanical counter, on scroll)
 
 - User's request: the figures under the home hero (12 · 72 · 5) counted up
