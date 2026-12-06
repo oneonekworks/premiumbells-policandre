@@ -10,7 +10,8 @@ import {readingMinutes, type BlogCard} from '@/sanity/blog';
 // date · time, the serif title (3 lines), the excerpt (2 lines), then the
 // author with a round portrait. Without an author it is the compact card. The
 // tray is band 80% on white sections (homepage) and white 55% on the band
-// (Blog list, "Citiți și"). Also the meta line and the post addresses.
+// (Blog list, "Citiți și"). Hover lifts the photo and fills the tray; the
+// title is not underlined. Also the meta line and the post addresses.
 
 export const postPath = (slug: string) => `/blog/${slug}`;
 
@@ -60,7 +61,7 @@ export function BylineCard({post, lang, dictionary, className = '', sizes = '(mi
       <span className="relative mt-4 block px-1 text-caption text-ink-soft md:mt-5.5 md:px-1.5 md:text-meta">
         <MetaLine post={post} lang={lang} dictionary={dictionary} />
       </span>
-      <Heading className="text-clamp-3 relative mt-2 px-1 font-display text-[1.625rem] font-semibold leading-[1.12] tracking-[-0.01em] decoration-teal-700 decoration-1 underline-offset-[6px] group-hover:underline group-focus-visible:underline md:mt-2.5 md:px-1.5 md:text-[1.875rem]">
+      <Heading className="text-clamp-3 relative mt-2 px-1 font-display text-[1.625rem] font-semibold leading-[1.12] tracking-[-0.01em] md:mt-2.5 md:px-1.5 md:text-[1.875rem]">
         {post.title}
       </Heading>
       {post.excerpt && (

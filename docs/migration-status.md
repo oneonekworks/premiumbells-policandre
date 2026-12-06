@@ -155,6 +155,13 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Post cards: no underline on hover)
+
+- User's request: the "Din jurnal" cards on the homepage underlined the title on
+  hover. Removed in the shared card (`components/blog/byline-card.tsx`), so the
+  Blog list and "Citiți și" match: hover now only lifts the photo and fills the
+  tray white. Checked on a production build.
+
 ### 2026-12-06 (home hero: photos lead again)
 
 - User's feedback: after the scale-down the photo strip (1280×~480) looked small
