@@ -155,6 +155,21 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Hero figures roll like a mechanical counter, on scroll)
+
+- User's request: the figures under the home hero (12 · 72 · 5) counted up
+  during the intro, but on desktop they sit below the fold, so nobody saw it.
+- They now animate when half of the row is in the window (once): each digit
+  rolls up its strip from 0 like a mechanical counter, the last digit of a
+  two-digit number going round once more (72: the 2 spins 12 steps), 1.4s
+  `--ease-light`; the three figures follow 150ms apart and rise in.
+  `components/home/roll-number.tsx` (server) draws each digit's strip with CSS
+  (`.roll-digit::before`, `content: attr(data-seq)`), so the text stays "72"
+  for readers and search and the final layout is the old one; the roll is a
+  Web Animation on `::before` started by `components/site/motion-script.tsx`
+  (`[data-roll]`). Without scripts or with reduced motion: the numbers just
+  stand. Replaces `count-up.tsx` and the intro's figure fade.
+
 ### 2026-12-06 (Bell table hover preview, Blog title, warmer offer dialog, a bell height typo)
 
 - User's requests after trying the motion preview:

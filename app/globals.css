@@ -785,8 +785,8 @@
 /* ---------- Home intro: the hero's first load, once per tab session ----------
    Kicker, then the material words one by one (100ms apart) with one gold gleam
    passing across them, the teal line, the photo slices rising into their
-   slanted frames left to right, the labels, then the figures counting up
-   (count-up.tsx). Pure CSS: it plays without scripts and always ends on the
+   slanted frames left to right, the labels. (The figures below roll when
+   they scroll into view: .roll-digit.) Pure CSS: it plays without scripts and always ends on the
    element's own styles. components/site/motion-script.tsx sets
    <html data-intro-seen> on later loads in the same tab session, and
    triptych.tsx sets it once the intro is over (client navigation back home). */
@@ -801,10 +801,9 @@ html:not([data-intro-seen]) [data-intro] h1 [data-j] { animation: intro-fade var
 html:not([data-intro-seen]) [data-intro] .intro-line { animation: intro-rise var(--duration-text) var(--ease-light) 480ms both; }
 html:not([data-intro-seen]) [data-intro] .intro-photo { animation: intro-unveil 1000ms var(--ease-light) calc(560ms + var(--i) * 110ms) both; }
 html:not([data-intro-seen]) [data-intro] .intro-late { animation: intro-fade var(--duration-open) var(--ease-light) 1250ms both; }
-html:not([data-intro-seen]) [data-intro] .intro-figure { animation: intro-rise var(--duration-text) var(--ease-light) calc(1250ms + var(--i) * 80ms) both; }
 @media (max-width: 47.99rem) { html:not([data-intro-seen]) [data-intro] { --rise: 10px; --unveil: 32px; } }
 @media (prefers-reduced-motion: reduce) {
-  [data-intro] :is(.kicker, h1 .mw, h1 [data-j], .intro-line, .intro-photo, .intro-late, .intro-figure) { animation: none !important; }
+  [data-intro] :is(.kicker, h1 .mw, h1 [data-j], .intro-line, .intro-photo, .intro-late) { animation: none !important; }
 }
 @keyframes intro-rise { from { opacity: 0; transform: translateY(var(--rise, 14px)); } }
 @keyframes intro-fade { from { opacity: 0; } }
@@ -842,6 +841,19 @@ html:not([data-intro-seen]) [data-intro] .intro-figure { animation: intro-rise v
   .offer-dialog, .offer-dialog[open] { transform: none; }
   @starting-style { .offer-dialog[open] { transform: none; } }
 }
+
+/* ---------- Hero figures as a mechanical counter (roll-number.tsx) ----------
+   The real digit keeps its width and baseline but is not painted; ::before
+   draws the strip 0…digit at 1.6em steps, shifted to the final digit. The
+   window (contain: paint, which unlike overflow keeps the baseline) is the digit's box grown by padding for the old-style
+   descenders (7, 5) and side bearings, with matching negative margins so the
+   layout is unchanged; a neighbour on the strip never shows. motion-script.tsx rolls
+   the strip from 0 (Web Animation on ::before). */
+.roll-digit { position: relative; display: inline-block; contain: paint; -webkit-text-fill-color: transparent;
+  padding: 0.2em 0.3em 0.35em; margin: -0.2em -0.3em -0.35em; }
+.roll-digit::before { content: attr(data-seq); position: absolute; inset-inline: 0; top: -0.15em; text-align: center;
+  white-space: pre; line-height: 1.6em; -webkit-text-fill-color: currentColor; transform: translateY(calc(var(--to) * -1.6em)); }
+@media (forced-colors: active) { .roll-digit { -webkit-text-fill-color: currentColor; } .roll-digit::before { content: none; } }
 
 /* Triptych pause pill: the active bar fills over one rotation step. */
 @keyframes triptych-progress {

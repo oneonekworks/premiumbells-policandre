@@ -15,6 +15,10 @@
 // ends on the element's own styles (hover lifts keep working), and printing
 // finishes everything. Reduced motion: fades only, no settle. Dialogs (the
 // project panel, lightboxes, menus) keep their own motion and are skipped.
+// - the hero figures ([data-roll], roll-number.tsx) roll their digit strips up
+//   from 0 like a mechanical counter once half of the row is in the window,
+//   one figure after another (1.4s each, 150ms apart); each figure also rises
+//   in. During the home intro they wait for it (1.25s). Reduced motion: none.
 // It also marks <html data-intro-seen> when the home intro already played in
 // this tab session (home-intro in globals.css).
 //
@@ -64,6 +68,21 @@ var r=node.querySelectorAll(RISE),s=node.querySelectorAll(SETTLE),i;
 for(i=0;i<r.length;i++)prepare(r[i],false);for(i=0;i<s.length;i++)prepare(s[i],true)}
 new MutationObserver(function(list){list.forEach(function(m){m.addedNodes.forEach(scan)})}).observe(h,{childList:true,subtree:true});
 scan(h);
+var rio=new IntersectionObserver(function(entries){
+entries.forEach(function(e){if(!e.isIntersecting)return;rio.unobserve(e.target);
+var wait=e.target.closest('[data-intro]')&&!h.hasAttribute('data-intro-seen')&&performance.now()<1500?1250-performance.now():0;
+(e.target.__pbRoll||[]).forEach(function(x){play(x[0],Math.max(0,wait)+x[1])})})
+},{threshold:0.5});
+function roll(dl){if(seen.has(dl)||reduce)return;seen.add(dl);var list=[];
+Array.prototype.forEach.call(dl.children,function(row,i){
+var a=row.animate([{opacity:0,transform:'translateY('+rise+'px)'},{opacity:1,transform:'none'}],{duration:dur,easing:ease,fill:'backwards'});a.pause();pending.add(a);list.push([a,i*150]);
+Array.prototype.forEach.call(row.querySelectorAll('.roll-digit'),function(dg){
+var to=+dg.style.getPropertyValue('--to')||0;
+var b=dg.animate([{transform:'translateY(0)'},{transform:'translateY('+(-1.6*to)+'em)'}],{duration:1400,easing:ease,fill:'backwards',pseudoElement:'::before'});
+b.pause();pending.add(b);list.push([b,i*150])})});
+dl.__pbRoll=list;rio.observe(dl)}
+new MutationObserver(function(list){list.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;
+if(n.matches('[data-roll]'))roll(n);var r=n.querySelectorAll('[data-roll]');for(var i=0;i<r.length;i++)roll(r[i])})})}).observe(h,{childList:true,subtree:true});
 addEventListener('beforeprint',function(){pending.forEach(function(a){a.finish()});pending.clear()});
 }catch(e){if(pending)pending.forEach(function(a){a.finish()})}
 })();`;
