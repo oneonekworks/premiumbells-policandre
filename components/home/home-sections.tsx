@@ -149,11 +149,13 @@ export function HomeServices({section, catalogues, lang, dictionary}: Base & {se
           {cards.map(({service, metal}, index) => {
             const first = index === 0;
             const drawing = drawingServices.has(service.slug ?? '');
+            // The home card may have its own photo (Clopotar electronic since 2026-12-06).
+            const photo = service.homeCardImage?.asset ? service.homeCardImage : service.coverImage;
             return (
               <li key={service._id} className={first ? 'col-span-2 md:col-span-1' : undefined}>
                 <Link href={serviceHref(service, lang)} className="bo h-full max-md:before:top-9">
                   <span className={`ph relative ${first ? 'max-md:aspect-[16/10]' : ''} ${drawing ? 'bg-white outline-1 -outline-offset-1 outline-hairline' : ''}`}>
-                    <SanityImage image={service.coverImage && {...service.coverImage, alt: service.coverImage.alt ?? ''}}
+                    <SanityImage image={photo && {...photo, alt: photo.alt ?? ''}}
                       cover priority={first} sizes="(min-width: 768px) 33vw, 50vw" />
                   </span>
                   <span className="tx max-md:px-1.5 max-md:pb-[15px] max-md:pt-[13px]">

@@ -222,7 +222,7 @@ const publicPost = `_type == "blogPost" && ${notDraft} && language == $lang && d
 // project (60 today; small).
 const homeServiceFields = `_id, "public": ${publicService}, "title": ${localized('title')}, "slug": ${serviceSlug},
   "parentSlug": select($lang == "en" => parent->slug.en.current, parent->slug.ro.current), "cardLabel": ${localized('cardLabel')},
-  "shortName": ${localized('shortName')}, coverImage{${imageFields}}`;
+  "shortName": ${localized('shortName')}, coverImage{${imageFields}}, homeCardImage{${imageFields}}`;
 const homeProjectFields = `_id, "title": ${localized('title')}, "slug": slug.current, location, year,
   "categorySlug": select($lang == "en" => category->slug.en.current, category->slug.ro.current), "keySpec": specifications[0]{value, unit, "label": ${localized('label')}},
   "categoryTitle": select($lang == "en" => category->title.en, category->title.ro), "craft": category->craft, featured,
