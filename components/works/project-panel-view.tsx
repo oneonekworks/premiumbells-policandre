@@ -1,5 +1,6 @@
 'use client';
 
+import {openOffer} from '@/components/site/offer-dialog';
 import Link from 'next/link';
 import {usePathname, useRouter} from 'next/navigation';
 import {useLayoutEffect, useRef, useState, type ReactNode, type SyntheticEvent} from 'react';
@@ -237,9 +238,11 @@ export function ProjectPanelView({mode, href, closeHref, fallback, title, bar, c
             <div className="mt-6 lg:mt-auto lg:pt-5">
               <div className="flex flex-col items-stretch gap-3 border-t border-hairline pt-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-4">
                 <p className="text-[0.9375rem] leading-[1.4] text-ink-soft">{offer}</p>
-                <a href="#oferta" onClick={(event) => {
+                <a href="#oferta" data-offer-manual onClick={(event) => {
+                  // The panel closes first, then the offer request opens about this work.
                   event.preventDefault();
-                  close(() => document.getElementById('oferta')?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+                  event.stopPropagation();
+                  close(() => openOffer(category ? `${category.title} · ${title}` : title));
                 }} className="btn btn-quiet h-12 justify-center px-5 text-[0.9375rem] lg:h-11.5">{labels.offerCta}</a>
               </div>
               {previous && next ? (

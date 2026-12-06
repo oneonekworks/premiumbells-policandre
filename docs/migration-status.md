@@ -155,6 +155,30 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 ("Cereți o ofertă" opens a short request)
+
+- User's request: the offer buttons only jumped to the footer. Now every link to
+  `#oferta` opens one site-wide request window (`components/site/offer-dialog.tsx`,
+  native `<dialog>`, mounted in `app/[lang]/layout.tsx`): centred on desktop, a
+  bottom sheet on phones; Escape, the ×, or a click outside closes it. Without
+  JavaScript the links still land on the footer offer column.
+- Pre-filled subject: the link's `data-offer-subject`, joined to the page's
+  `data-offer-context` (service hero title), e.g. "Uși · Maica Domnului a Semnului,
+  3,0 m", "Clopote cu jug · 420 kg", "Policandre · Curtea de Argeș" (Project panel,
+  which closes first). Removable by the visitor.
+- Fields: name and phone (required), email and message (optional), the subject and
+  the page URL (hidden), honeypot `bot-field`. The call number stays on top.
+  Footer offer column: new "Trimiteți o cerere" button.
+- Netlify Forms (Next.js runtime v5): `public/__forms.html` declares form `oferta`
+  for detection; the dialog POSTs url-encoded to `/__forms.html`. Keep the field
+  names in both files in step.
+- **To do in the Netlify UI** (not code): Forms → enable form detection, then
+  redeploy; Forms → `oferta` → submission notifications → email: the developer's
+  address while testing, clopote.dl@gmail.com at launch. Submissions can only be
+  tested on a deploy (local POSTs to the static file don't reach Netlify).
+- Open: a privacy policy page; the consent line now only says the data is used to
+  answer the request. One browser test added (opens with subject, posts, thanks).
+
 ### 2026-12-06 (Uși: a door click brings its details into view)
 
 - User asked about switching the model on hover; decided against it (the model

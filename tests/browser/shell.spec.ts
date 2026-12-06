@@ -111,3 +111,25 @@ test('the footer is the v6.2 block: offer column, showroom, columns from the men
     await expect(page).toHaveURL(/\/servicii\/iconostase$/);
   }
 });
+
+test('"Cereți o ofertă" opens the short request about the page, and sends it to Netlify Forms', async ({page}) => {
+  let posted = '';
+  await page.route('**/__forms.html', (route) => {
+    if (route.request().method() !== 'POST') return route.continue();
+    posted = route.request().postData() ?? '';
+    return route.fulfill({status: 200, body: 'ok'});
+  });
+  // The dialog listens after hydration; a click before it lands on the footer (the no-JS path).
+  await page.goto('/servicii/clopote', {waitUntil: 'networkidle'});
+  await page.locator('footer a[href="#oferta"]').click();
+  const dialog = page.getByRole('dialog', {name: 'Cereți o ofertă'});
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('input[name=subject]')).toHaveValue('Clopote cu jug');
+  await dialog.getByLabel('Nume').fill('Test');
+  await dialog.getByLabel('Telefon').fill('0722000000');
+  await dialog.getByRole('button', {name: 'Trimiteți cererea'}).click();
+  // The dialog is named by its heading, which becomes "Mulțumim!" once sent.
+  await expect(page.getByRole('dialog', {name: 'Mulțumim!'})).toBeVisible();
+  expect(posted).toContain('form-name=oferta');
+  expect(posted).toContain('subject=Clopote+cu+jug');
+});

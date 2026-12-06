@@ -109,6 +109,8 @@ export function SiteFooter({lang, dictionary, shell}: {lang: Lang; dictionary: D
                 <MailIcon className="mr-2 size-4 flex-none max-md:hidden" /><span className="md:hidden">{offer.write}:&nbsp;</span>{company.email}
               </a>
               <p className="order-3 mt-1.5 max-w-[240px] text-[0.8125rem] leading-normal text-on-dark-soft max-md:max-w-none">{offerNote}</p>
+              {/* Opens the offer request (components/site/offer-dialog.tsx); without JavaScript it stays here. */}
+              <a href={`#${offerAnchor}`} className="btn btn-outline-light order-3 mt-3 min-h-11 w-fit px-5 text-[0.9375rem]">{offer.request}</a>
               <a href={shell.partners} className={`${link} order-6 mt-1 gap-1 md:mt-2.5`}>
                 {footer.collaborate} <ArrowV6Icon className="size-3.5" />
               </a>

@@ -7,7 +7,8 @@
  */
 export function QuietOffer({question, offer, call, onDark = false, className = ''}: {
   question: string;
-  offer: {href: string; label: string};
+  /** `subject` names what the request is about (the offer dialog shows it). */
+  offer: {href: string; label: string; subject?: string};
   call?: {href: string; label: string} | null;
   onDark?: boolean;
   className?: string;
@@ -23,7 +24,7 @@ export function QuietOffer({question, offer, call, onDark = false, className = '
             {call.label}
           </a>
         ) : null}
-        <a href={offer.href} className={`btn flex-1 sm:flex-none max-sm:min-h-12 ${onDark ? 'btn-outline-light min-h-11.5 px-5 text-ui' : 'btn-quiet'}`}>
+        <a href={offer.href} data-offer-subject={offer.subject} className={`btn flex-1 sm:flex-none max-sm:min-h-12 ${onDark ? 'btn-outline-light min-h-11.5 px-5 text-ui' : 'btn-quiet'}`}>
           {offer.label}
         </a>
       </span>

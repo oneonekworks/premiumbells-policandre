@@ -132,7 +132,7 @@ export function StoryHero({
   ) : null;
 
   return (
-    <section className={`m-hero pb-18 pt-7 lg:pt-11 ${tight ? 'lg:pb-20' : 'lg:pb-14'}`}>
+    <section data-offer-context={title} className={`m-hero pb-18 pt-7 lg:pt-11 ${tight ? 'lg:pb-20' : 'lg:pb-14'}`}>
       <div className="mx-auto max-w-(--container-page) md:px-6">
         <div className="px-5 md:px-0">
           <Breadcrumb items={crumbs} label={crumbLabel} />

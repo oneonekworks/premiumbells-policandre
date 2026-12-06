@@ -194,8 +194,8 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
           <b className="mt-0.5 block font-display text-[1.875rem] font-semibold leading-none lg:mt-1.5 lg:text-[3.5rem]">{title}</b>
           <p className="mt-0.5 font-display text-[1.1875rem] italic leading-[1.15] text-teal-700 lg:mt-1.5 lg:text-[1.625rem]">{humanLine}</p>
           <p className="mt-0.5 text-caption leading-[1.45] text-ink-soft lg:mt-2 lg:text-base">{sub}</p>
-          <a href="#oferta" className="btn btn-primary mt-5 max-lg:hidden">{offer}</a>
-          <a href="#oferta" className="text-link text-caption underline-offset-4 lg:hidden">{labels.offerShort}</a>
+          <a href="#oferta" data-offer-subject={title} className="btn btn-primary mt-5 max-lg:hidden">{offer}</a>
+          <a href="#oferta" data-offer-subject={title} className="text-link text-caption underline-offset-4 lg:hidden">{labels.offerShort}</a>
         </div>
       </aside>
 

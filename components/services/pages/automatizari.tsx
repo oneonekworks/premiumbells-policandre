@@ -115,7 +115,7 @@ export async function AutomatizariPage({lang, service, dictionary}: PageProps) {
                         return <SetBell key={bell} weight={weight} diameter={row.diameter} height={row.height} />;
                       })}
                     </div>
-                    <a href="#oferta" aria-label={`${copy.sets.offerFor} ${name}`} className="text-link self-start whitespace-nowrap !text-teal-700 lg:self-center">{copy.sets.offer}</a>
+                    <a href="#oferta" data-offer-subject={name} aria-label={`${copy.sets.offerFor} ${name}`} className="text-link self-start whitespace-nowrap !text-teal-700 lg:self-center">{copy.sets.offer}</a>
                   </li>
                 );
               })}
