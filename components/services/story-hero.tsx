@@ -26,12 +26,12 @@ export const metalBar: Record<HeroMetal, string> = {gold: 'bar-gold', bronze: 'b
 
 /** H1 sizes from the boards: phone px, then the desktop clamp. */
 const titleSizes = {
-  default: 'text-[4.75rem] lg:text-(length:--text-title)',          // Policandre, Uși (76 / 84)
-  wide: 'text-[4.5rem] lg:text-(length:--text-title)',              // Iconostase (72 / 84)
-  words: 'text-[3.875rem] lg:text-(length:--text-title)',           // Clopote cu jug, Clopotar electronic (62 / 84)
-  large: 'text-[4.75rem] lg:text-page',                             // La comandă (76 / 104)
-  long: 'text-[3.625rem] lg:text-[clamp(3.75rem,5vw,4.5rem)]',      // Recondiționare (58 / 72)
-  long2: 'text-[3.875rem] lg:text-[clamp(3.75rem,5.2vw,4.625rem)]', // Automatizări (62 / 74)
+  default: 'text-[4.75rem] lg:text-(length:--text-title)',          // Policandre, Uși (76 / 104)
+  wide: 'text-[4.5rem] lg:text-(length:--text-title)',              // Iconostase (72 / 104)
+  words: 'text-[3.875rem] lg:text-(length:--text-title)',           // Clopote cu jug, Clopotar electronic (62 / 104)
+  large: 'text-[4.75rem] lg:text-page',                             // La comandă (76 / 132)
+  long: 'text-[3.625rem] lg:text-[clamp(3.75rem,6.2vw,5.5rem)]',    // Recondiționare (58 / 88)
+  long2: 'text-[3.875rem] lg:text-[clamp(3.75rem,6.4vw,5.75rem)]',  // Automatizări (62 / 92)
 } as const;
 export type TitleSize = keyof typeof titleSizes;
 

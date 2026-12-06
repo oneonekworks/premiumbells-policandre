@@ -155,6 +155,20 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (original title sizes back, tighter spacing kept)
+
+- User's decision: the smaller titles lost the magazine feel; the real cause of the
+  scrolling was empty space, not type. All display sizes are back to the design:
+  hero 88, section 64, statement 46, figure 64, service H1 104 (`--text-title`),
+  La comandă 132, Recondiționare 88, Automatizări 92, Jurnal 116, article 72, home
+  slice titles 76, Despre noi key words 44. The `keep-scale` exception is gone
+  (no longer needed).
+- Kept from the scale-down: section padding (88 / 96), title → content 40, block →
+  block 56, hero photos tied to the window (now `100svh − 32rem`, 1280 wide) so the
+  88 headline, photos and figures still fit at 1728×995 (figures end at 981), and
+  the article cover tied to the window.
+- Phones unchanged; browser suite unchanged.
+
 ### 2026-12-06 (desktop spacing inside sections, page-by-page audit)
 
 - Audit at 1728×995 of every page type: section padding was already even (88);

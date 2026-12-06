@@ -172,7 +172,7 @@ export default async function BlogPostPage({params}: Props) {
           <div className="mx-auto max-w-[65.5rem] px-5 md:px-6">
             <Breadcrumb label={dictionary.services.breadcrumb} items={[{label: t.title, href: localizedHref(lang, '/blog')}, {label: kind}]} />
             <p className="mt-5 text-caption text-ink-soft lg:mt-8 lg:text-meta"><MetaLine post={post} lang={lang} dictionary={dictionary} /></p>
-            <h1 className="mt-3 font-display text-[2.75rem] font-medium leading-[1.06] tracking-[-0.015em] lg:mt-4 lg:text-[clamp(3rem,4vw,3.75rem)] lg:leading-[1.04]">{title}</h1>
+            <h1 className="mt-3 font-display text-[2.75rem] font-medium leading-[1.06] tracking-[-0.015em] lg:mt-4 lg:text-[clamp(3rem,5vw,4.5rem)] lg:leading-[1.04]">{title}</h1>
           </div>
           {post.cover?.asset && (
             <div className="mx-auto mt-7 max-w-[76.75rem] px-3 md:px-6 lg:mt-14">

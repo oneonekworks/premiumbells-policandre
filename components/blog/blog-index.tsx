@@ -71,7 +71,7 @@ export function BlogIndex({crumb, title, entries, kinds, labels}: {
         <div className="mx-auto max-w-(--container-page) px-5 md:px-6">
           {crumb}
           <div className="mt-4 grid gap-4 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
-            <h1 className="font-display text-[4.5rem] font-medium leading-[0.98] tracking-[-0.015em] lg:text-(length:--text-title)">{title}</h1>
+            <h1 className="font-display text-[4.5rem] font-medium leading-[0.98] tracking-[-0.015em] lg:text-[clamp(4.5rem,8vw,7.25rem)]">{title}</h1>
             {filter}
           </div>
           <div key={kind ?? 'all'} className={`${fade} -mx-5 mt-5 md:mx-0 lg:mt-14`}>{first?.featured}</div>

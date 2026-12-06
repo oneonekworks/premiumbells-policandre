@@ -184,7 +184,7 @@ export function HomeMapStory({section, works, places, lang, dictionary}: {
   const mapHref = localizedHref(lang, `${worksPath}?vedere=harta`);
 
   return (
-    <section id="lucrari" aria-labelledby="home-works" className="m-white keep-scale scroll-mt-header py-22 lg:py-14">
+    <section id="lucrari" aria-labelledby="home-works" className="m-white scroll-mt-header py-22 lg:py-14">
       <div className="mx-auto max-w-(--container-page) px-5 md:px-6">
         <div className="grid gap-3 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
           <div>

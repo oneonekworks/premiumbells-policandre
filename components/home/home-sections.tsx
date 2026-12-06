@@ -247,7 +247,7 @@ export function HomeAbout({section, dictionary}: Base & {section: Section<'about
               {section.points.map((point) => (
                 <li key={point._key}
                   className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-3.5 border-b border-hairline py-3.5 md:block md:border-0 md:p-0">
-                  <b className="block font-display text-[1.875rem] font-medium leading-none md:text-[2.75rem] lg:text-[2.25rem]">{point.key}</b>
+                  <b className="block font-display text-[1.875rem] font-medium leading-none md:text-[2.75rem]">{point.key}</b>
                   <span className="block text-meta leading-[1.45] text-ink-soft md:mt-2.5">{point.text}</span>
                 </li>
               ))}

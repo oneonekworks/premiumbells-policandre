@@ -72,28 +72,28 @@
   --glow-teal: 15 107 99;             /* patina (teal-700) */
 
   /* ---------- Type scale ---------- */
-  --text-hero: clamp(3.25rem, 6.2vw, 4rem);          /* 64 desktop (88 before 2026-12-06) · 52 mobile · homepage headline */
+  --text-hero: clamp(3.25rem, 6.2vw, 5.5rem);        /* 88 desktop · 52 mobile · homepage headline */
   --text-hero--line-height: 1;
   --text-hero--letter-spacing: -0.015em;
   --text-hero--font-weight: 500;
 
-  --text-page: clamp(4.5rem, 9vw, 6.5rem);           /* 104 desktop (132 before) · 72–76 mobile · La comandă H1 */
-  --text-title: clamp(4.5rem, 6vw, 4.75rem);         /* 76 desktop (104 before) · page H1: services, Jurnal, 404 */
+  --text-page: clamp(4.5rem, 9vw, 8.25rem);          /* 132 desktop · 72–76 mobile · La comandă H1 */
+  --text-title: clamp(4rem, 7vw, 6.5rem);            /* 104 desktop · page H1: services, 404 */
   --text-page--line-height: 0.95;
   --text-page--letter-spacing: -0.015em;
   --text-page--font-weight: 500;
 
-  --text-section: clamp(2.5rem, 4.6vw, 3rem);        /* 48 desktop (64 before; 64 kept in .keep-scale) · 40 mobile */
+  --text-section: clamp(2.5rem, 4.6vw, 4rem);        /* 64 desktop · 40 mobile */
   --text-section--line-height: 1;
   --text-section--letter-spacing: -0.015em;
   --text-section--font-weight: 500;
 
-  --text-statement: clamp(2rem, 3.2vw, 2.375rem);    /* 38 desktop (46 before) · 32 mobile */
+  --text-statement: clamp(2rem, 3.2vw, 2.875rem);    /* 46 desktop · 32 mobile */
   --text-statement--line-height: 1.15;
   --text-statement--letter-spacing: -0.015em;
   --text-statement--font-weight: 500;
 
-  --text-figure: clamp(3rem, 4.5vw, 3.25rem);        /* stats 52 desktop (64 before) · 48 mobile */
+  --text-figure: clamp(3rem, 4.5vw, 4rem);           /* stats 64 desktop · 48 mobile */
   --text-figure--line-height: 0.9;
   --text-figure--font-weight: 600;
 
@@ -221,12 +221,6 @@
   line-height: var(--text-section--line-height);
   letter-spacing: var(--text-section--letter-spacing);
   text-wrap: balance;
-}
-
-/* Close-up sections (the home map story): on desktop they keep the title size of
-   before the 2026-12-06 scale-down (64), on purpose, while the rest of the site went to 52. */
-@utility keep-scale {
-  --text-section: clamp(2.5rem, 4.6vw, 4rem);
 }
 
 /* ---------- Type helpers (v6) ---------- */
