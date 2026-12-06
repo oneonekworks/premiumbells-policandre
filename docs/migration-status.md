@@ -155,6 +155,15 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-06 (Servicii menu opens on hover)
+
+- User's request. With a mouse only (touch and keyboard unchanged): opens after the
+  pointer rests 150 ms on "Servicii" (passing over it does nothing), closes 300 ms
+  after leaving the button and the panel (a diagonal move into the panel keeps it).
+  A click still toggles; a click on a hover-opened menu pins it open until a click
+  outside, Escape or a navigation. Checked in Chrome: pass-over, rest, diagonal,
+  leave, pin, click outside, Enter / Escape, click toggle, navigation.
+
 ### 2026-12-06 (roomier Servicii mega menu)
 
 - User's feedback: the desktop mega menu felt crowded. Cause: ~165 px of text per

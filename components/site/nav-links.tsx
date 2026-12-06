@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
-import {useEffect, useId, useRef, useState} from 'react';
+import {useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent} from 'react';
 import {SanityImage} from '@/components/sanity-image';
 import type {ServiceGroup} from '@/lib/shell';
 import type {SanityImageValue} from '@/sanity/image';
@@ -115,6 +115,35 @@ function ServicesMenu({item, groups, works}: {item: NavItem; groups: ServiceGrou
   const button = useRef<HTMLButtonElement>(null);
   const current = groups.some((group) => group.items.some((child) => isActive(pathname, child.href)));
 
+  // Hover (a mouse only; touch and keyboard keep the click): opens after the pointer
+  // rests 150 ms on "Servicii" (passing over it on the way to another link does
+  // nothing) and closes 300 ms after it leaves the button and the panel, so a diagonal
+  // move into the panel does not close it. A menu opened by a click stays until a
+  // click outside, Escape or a navigation; a click on a hover-opened menu pins it.
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const byHover = useRef(false);
+  const later = (run: () => void, ms: number) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(run, ms);
+  };
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const onPointerEnter = (event: ReactPointerEvent) => {
+    if (event.pointerType !== 'mouse') return;
+    if (open) return clearTimeout(timer.current);
+    later(() => { byHover.current = true; setOpenOn(pathname); }, 150);
+  };
+  const onPointerLeave = (event: ReactPointerEvent) => {
+    if (event.pointerType !== 'mouse') return;
+    if (!open) return clearTimeout(timer.current);
+    if (byHover.current) later(close, 300);
+  };
+  const onButton = () => {
+    clearTimeout(timer.current);
+    if (open && byHover.current) { byHover.current = false; return; }
+    byHover.current = false;
+    setOpenOn(open ? null : pathname);
+  };
+
   useEffect(() => {
     if (!open) return;
     const onPointer = (event: PointerEvent) => {
@@ -134,13 +163,13 @@ function ServicesMenu({item, groups, works}: {item: NavItem; groups: ServiceGrou
   }, [open]);
 
   return (
-    <li ref={root}>
+    <li ref={root} onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
       <button
         ref={button}
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpenOn(open ? null : pathname)}
+        onClick={onButton}
         className={navClass(open || current)}
       >
         {item.label}
