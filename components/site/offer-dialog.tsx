@@ -82,6 +82,9 @@ export function OfferDialog({copy, phone, note, privacyHref, photo}: {
         body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
       });
       if (!response.ok) throw new Error(String(response.status));
+      // GA4 lead (a Key event in Analytics). Sent only after the visitor accepted
+      // analytics cookies; otherwise gtag only queues it (cookie-consent.tsx).
+      window.gtag?.('event', 'generate_lead', {form_name: offerFormName});
       setStatus('sent');
       form.reset();
     } catch {

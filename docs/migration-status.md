@@ -155,6 +155,17 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-12 (GA4 on the preview; offer requests counted as leads)
+
+- GA4 property created by the user ("Generate leads" + "Understand traffic"); the
+  measurement ID is in Netlify as `NEXT_PUBLIC_GA_ID` (not marked secret: it is
+  public and ships in the page). The site uses gtag directly, so the Google Tag
+  Manager container (`GTM-…`) Google also offers is not needed.
+- A sent offer request fires the GA4 `generate_lead` event (`form_name: oferta`,
+  `components/site/offer-dialog.tsx`), only for visitors who accepted cookies.
+  To do in GA: Admin → Events → mark `generate_lead` as a **Key event** once it
+  has appeared (after the first test request).
+
 ### 2026-12-06 (Uși: sharper hero insets)
 
 - User's photos: the two small cards over the Uși hero photo now show the
