@@ -79,7 +79,6 @@ const bellCommon = {
     kicker: 'Alegeți un rând sau un set',
     columns: ['Greutate', 'Diametru', 'Înălțime', 'Notă'] as [string, string, string, string],
     groups: ['Până la 100 kg', '100–1000 kg', '1–5 tone', 'Peste 5 tone'] as [string, string, string, string],
-    groupNotePlaceholder: '[Potrivit pentru: de la client]',
     person: '1,75 m',
     bells: 'clopote',
     ringer: 'clopotar electronic',

@@ -59,8 +59,8 @@ export type Shell = {
   showroom: {town: string; street: string; postcode: string; photo: SanityImageValue | null; mapsUrl: string | null; wazeUrl: string | null};
   /** "… primiți oferta în [X] zile lucrătoare": null keeps the [X] placeholder. */
   responseTime: string | null;
-  /** "Realizat cu ♥ de 11k.io": siteSettings.credit, else the dictionary line. */
-  credit: {text: string; name: string; href: string};
+  /** siteSettings.credit ("Realizat cu ♥ pentru Premium Bells"), else "Realizat cu ♥ de 11k.io". No name: the text alone. */
+  credit: {text: string; name: string | null; href: string | null};
   /** "Colaborează cu noi": siteSettings.partnersLink, else an e-mail. */
   partners: string;
   header: ShellLink[];
@@ -193,11 +193,11 @@ export const getShell = cache(async (lang: Lang, dictionary: Dictionary): Promis
       : {town: 'Buftea', street: 'Strada Agricultori 110', postcode: '070000', photo: null, mapsUrl: null, wazeUrl: null},
     // The sentence adds its own full stop.
     responseTime: settings.responseTime?.trim().replace(/\.+$/, '') || null,
-    credit: {
-      text: settings.credit?.text ?? dictionary.footer.credit,
-      name: settings.credit?.name ?? '11k.io',
-      href: settings.credit?.url ?? 'https://11k.io',
-    },
+    // The CMS line as written ("Realizat cu ♥ pentru Premium Bells"); its name and
+    // link show only when filled in. With no text at all: "Realizat cu ♥ de 11k.io".
+    credit: settings.credit?.text?.trim()
+      ? {text: settings.credit.text.trim(), name: settings.credit.name?.trim() || null, href: settings.credit.url ?? null}
+      : {text: dictionary.footer.credit, name: settings.credit?.name?.trim() || '11k.io', href: settings.credit?.url ?? 'https://11k.io'},
     partners: linkHref(settings.partnersLink, lang, contact) ?? `mailto:${email}`,
     header: withBlog(header),
     serviceGroups: groups,

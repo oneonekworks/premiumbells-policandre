@@ -25,7 +25,6 @@ export type BellGuideLabels = {
   columns: [string, string, string, string];
   groups: [string, string, string, string];
   groupNotes: [string | null, string | null, string | null, string | null];
-  groupNotePlaceholder: string;
   setsTitle: string;
   short: string;
   person: string;
@@ -223,7 +222,7 @@ export function BellGuide({kind, rows, sets, labels, initial}: {
                   <div role="row" className="border-b border-hairline bg-teal-tint px-3 py-2 lg:px-6 lg:py-[9px]">
                     <div role="cell" className="flex items-center justify-between gap-3">
                       <b className="text-caption font-semibold text-ink lg:text-meta">{labels.groups[heading]}</b>
-                      <span className="text-[0.8125rem] text-ink-soft lg:text-caption">{labels.groupNotes[heading] ?? labels.groupNotePlaceholder}</span>
+                      {labels.groupNotes[heading] ? <span className="text-[0.8125rem] text-ink-soft lg:text-caption">{labels.groupNotes[heading]}</span> : null}
                     </div>
                   </div>
                 ) : null}

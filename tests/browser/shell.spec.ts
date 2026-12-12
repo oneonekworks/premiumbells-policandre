@@ -98,7 +98,8 @@ test('the footer is the v6.2 block: offer column, showroom, columns from the men
   const footer = page.locator('footer#oferta');
   await expect(footer.getByRole('link', {name: /^\+40/})).toHaveAttribute('href', /^tel:/);
   await expect(footer.getByRole('link', {name: /Buftea/}).first()).toHaveAttribute('href', /google\.com\/maps/);
-  await expect(footer.getByRole('link', {name: '11k.io'})).toBeVisible();
+  // The credit line comes from the site settings (no fixed 11k.io link).
+  await expect(footer.getByText(/Realizat cu/)).toBeVisible();
   const solutions = page.getByRole('navigation', {name: 'Soluții'});
   test.skip(!(await solutions.count()), 'navigation singleton not published');
   await expect(solutions.getByRole('link', {name: 'Clopote'})).toHaveAttribute('href', '/servicii/clopote');

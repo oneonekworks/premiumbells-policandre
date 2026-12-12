@@ -128,7 +128,9 @@ export function SiteFooter({lang, dictionary, shell}: {lang: Lang; dictionary: D
                   <path fill="currentColor" d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8C20 15.8 12 21 12 21z" />
                 </svg>}
                 {creditAfter?.trim()}
-                <a href={shell.credit.href} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center font-semibold text-on-dark hover:underline hover:underline-offset-4">{shell.credit.name}</a>
+                {shell.credit.name && (shell.credit.href
+                  ? <a href={shell.credit.href} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center font-semibold text-on-dark hover:underline hover:underline-offset-4">{shell.credit.name}</a>
+                  : <span className="inline-flex min-h-10 items-center font-semibold text-on-dark">{shell.credit.name}</span>)}
               </p>
               <span className="flex items-center gap-2">
                 {site.english && <LanguageToggle current={lang} names={dictionary.language} missing={shell.missingPaths} variant="footer" />}

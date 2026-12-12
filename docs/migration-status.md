@@ -155,6 +155,17 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-12 (Bell tables without the placeholder note; footer credit from the CMS)
+
+- `/servicii/clopote` and `/servicii/clopote/fara-balans`: the size table's group
+  rows no longer show "[Potrivit pentru: de la client]". A group note appears only
+  when the bell page has one in Sanity (`sizes.groupNotes`).
+- Footer credit: the line is the site settings text as written (now "Realizat cu ♥
+  pentru Premium Bells"); the name and its link show only when "Nume" (and
+  "Adresă web") are filled in. Only with no text at all does it fall back to
+  "Realizat cu ♥ de 11k.io". The Studio's field description still says empty
+  fields keep "de 11k.io"; correct it on the next Studio change.
+
 ### 2026-12-12 (GA4 on the preview; offer requests counted as leads)
 
 - GA4 property created by the user ("Generate leads" + "Understand traffic"); the
