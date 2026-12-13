@@ -868,3 +868,9 @@ html:not([data-intro-seen]) [data-intro] .intro-late { animation: intro-fade var
 @keyframes works-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes panel-in { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+
+/* Netlify's free-plan "Powered by Netlify" badge (an iframe its injected HUD script
+   adds on the production site only). Hidden as a trial (user's decision, 2026-12-13),
+   against Netlify's free-plan terms: delete this rule, or upgrade the Netlify plan,
+   if Netlify objects. The owner toolbar (#nl-hud-frame) is left alone. */
+#nl-badge-frame { display: none !important; }

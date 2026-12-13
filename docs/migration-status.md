@@ -155,6 +155,16 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-13 (Netlify badge hidden, trial)
+
+- Netlify injects a "Powered by Netlify" badge on the production site of free-plan
+  accounts only (`/.netlify/scripts/hud?variant=public`, `data-account-tier="free"`;
+  branch previews have none). It cannot be hidden from Netlify's settings on the
+  free plan. User's decision: hide it with CSS for a few days as a trial
+  (`#nl-badge-frame { display: none !important; }` at the end of `app/globals.css`),
+  knowing it goes against Netlify's free-plan terms. The script stays. If Netlify
+  objects: delete that rule or upgrade the Netlify plan.
+
 ### 2026-12-13 (Cookie card, form messages, outlined header phone)
 
 - Cookie note v2 (`components/site/cookie-consent.tsx`): a small white card
