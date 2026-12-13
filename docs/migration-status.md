@@ -155,6 +155,27 @@ These items do not block completing the rest of Phase 0.
 
 ## Change log
 
+### 2026-12-13 (Cookie card, form messages, outlined header phone)
+
+- Cookie note v2 (`components/site/cookie-consent.tsx`): a small white card
+  ("Acceptați cookie-uri de analiză?" + "Ne arată ce pagini vă sunt utile. Fără
+  reclame. Detalii"), Refuz and Accept side by side at equal size, a soft rise-in.
+  Still bottom-left on desktop: Netlify's free-plan badge (injected by Netlify,
+  cannot be hidden on the free plan) holds the bottom-right. It now appears ~0.6 s
+  after the first gesture ends (pointerup / keyup / scroll), never on pointerdown,
+  so it cannot slide under a click in progress (the map filter test caught it).
+- Offer form: Romanian messages under the fields instead of the browser's English
+  bubbles (name missing, phone missing or under 9 digits, email malformed), focus
+  on the first one, cleared as soon as the field is fixed; placeholders "Prenume
+  și nume" and "07xx xxx xxx". Optional fields keep "(opțional)"; required ones
+  stay unmarked.
+- Header phone: outlined teal pill with a phone icon (the Works page style) on
+  every page, the round phone button too, so filled teal stays for "Cereți o
+  ofertă".
+- Not changed: the Netlify Forms notification email (plain text, Netlify's own
+  unsubscribe line) cannot be styled in Netlify; a custom email needs a function
+  and a mail service (separate session).
+
 ### 2026-12-12 (Bell tables without the placeholder note; footer credit from the CMS)
 
 - `/servicii/clopote` and `/servicii/clopote/fara-balans`: the size table's group

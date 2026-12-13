@@ -17,6 +17,21 @@ export function openOffer(subject?: string | null) {
 }
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
+type Field = 'name' | 'phone' | 'email';
+type Errors = Partial<Record<Field, string>>;
+
+/** Romanian messages under the fields instead of the browser's (English) bubbles. */
+function check(form: HTMLFormElement, copy: Dictionary['offerForm']): Errors {
+  const value = (name: Field) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() ?? '';
+  const errors: Errors = {};
+  if (!value('name')) errors.name = copy.nameMissing;
+  const digits = value('phone').replace(/\D/g, '');
+  if (!digits) errors.phone = copy.phoneMissing;
+  else if (digits.length < 9) errors.phone = copy.phoneInvalid;
+  const email = value('email');
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = copy.emailInvalid;
+  return errors;
+}
 
 /**
  * "Cereți o ofertă" as a short request (native <dialog>: top layer, focus kept
@@ -42,10 +57,12 @@ export function OfferDialog({copy, phone, note, privacyHref, photo}: {
   const dialog = useRef<HTMLDialogElement>(null);
   const [subject, setSubject] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>('idle');
+  const [errors, setErrors] = useState<Errors>({});
 
   useEffect(() => {
     const open = (next: string | null) => {
       setSubject(next);
+      setErrors({});
       setStatus((current) => (current === 'sent' ? 'idle' : current));
       if (!dialog.current?.open) dialog.current?.showModal();
     };
@@ -72,6 +89,13 @@ export function OfferDialog({copy, phone, note, privacyHref, photo}: {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
+    const found = check(form, copy);
+    setErrors(found);
+    const first = (['name', 'phone', 'email'] as const).find((name) => found[name]);
+    if (first) {
+      (form.elements.namedItem(first) as HTMLInputElement | null)?.focus();
+      return;
+    }
     const data = new FormData(form);
     data.set('page', location.href);
     setStatus('sending');
@@ -92,7 +116,8 @@ export function OfferDialog({copy, phone, note, privacyHref, photo}: {
     }
   };
 
-  const field = 'mt-1.5 block w-full rounded-[14px] border border-hairline bg-white px-4 text-body text-ink placeholder:text-ink-soft/70 focus-visible:border-teal-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-teal-700';
+  const field = 'mt-1.5 block w-full rounded-[14px] border border-hairline bg-white px-4 text-body font-normal text-ink placeholder:text-ink-soft/60 focus-visible:border-teal-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-teal-700 aria-invalid:border-[#b4442a] aria-invalid:bg-[#fffaf8]';
+  const invalid = (name: Field) => (errors[name] ? {'aria-invalid': true, 'aria-describedby': `oferta-${name}`} : {});
   const label = 'block text-[0.9375rem] font-semibold text-ink';
 
   return (
@@ -126,7 +151,11 @@ export function OfferDialog({copy, phone, note, privacyHref, photo}: {
               </a>
             </p>
 
-            <form name={offerFormName} onSubmit={submit} className="mt-4 grid gap-4">
+            <form name={offerFormName} onSubmit={submit} noValidate className="mt-4 grid gap-4"
+              onInput={(event) => {
+                const name = (event.target as HTMLInputElement).name as Field;
+                if (errors[name] && !check(event.currentTarget, copy)[name]) setErrors((current) => ({...current, [name]: undefined}));
+              }}>
               <input type="hidden" name="form-name" value={offerFormName} />
               <input type="hidden" name="subject" value={subject ?? ''} />
               {/* Honeypot (netlify-honeypot="bot-field" in public/__forms.html): people never see it. */}
@@ -144,14 +173,17 @@ export function OfferDialog({copy, phone, note, privacyHref, photo}: {
               ) : null}
 
               <label className={label}>{copy.name}
-                <input name="name" required autoComplete="name" className={`${field} h-12`} />
+                <input name="name" required autoComplete="name" placeholder={copy.nameHint} {...invalid('name')} className={`${field} h-12`} />
+                <FieldError id="oferta-name" text={errors.name} />
               </label>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className={label}>{copy.phone}
-                  <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" className={`${field} h-12`} />
+                  <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" placeholder={copy.phoneHint} {...invalid('phone')} className={`${field} h-12`} />
+                  <FieldError id="oferta-phone" text={errors.phone} />
                 </label>
                 <label className={label}>{copy.email} <span className="font-normal text-ink-soft">{copy.optional}</span>
-                  <input name="email" type="email" autoComplete="email" className={`${field} h-12`} />
+                  <input name="email" type="email" autoComplete="email" {...invalid('email')} className={`${field} h-12`} />
+                  <FieldError id="oferta-email" text={errors.email} />
                 </label>
               </div>
               <label className={label}>{copy.message} <span className="font-normal text-ink-soft">{copy.optional}</span>
@@ -179,4 +211,9 @@ export function OfferDialog({copy, phone, note, privacyHref, photo}: {
       </div>
     </dialog>
   );
+}
+
+/** The message under a field (red, as the send error), announced with the field. */
+function FieldError({id, text}: {id: string; text?: string}) {
+  return text ? <span id={id} className="mt-1.5 block text-caption font-normal leading-[1.4] text-[#7a2e1a]">{text}</span> : null;
 }

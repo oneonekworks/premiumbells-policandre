@@ -75,7 +75,7 @@ function stopAnalytics() {
 
 /**
  * A small consent note for analytics cookies (not a modal). It appears on the
- * visitor's first interaction (scroll, tap, key), sits bottom-left on desktop
+ * visitor's first interaction (scroll, tap, key; shortly after it), sits bottom-left on desktop
  * and above the bottom bar on phones, and remembers Accept / Decline in
  * localStorage. Nothing from Google loads before Accept. Rendered only when
  * NEXT_PUBLIC_GA_ID is set.
@@ -96,14 +96,18 @@ export function CookieConsent({measurementId, copy, privacyHref}: {
     window.addEventListener(consentEvent, reopen);
     if (choice) return () => window.removeEventListener(consentEvent, reopen);
 
-    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
+    // After the first gesture has finished (never on pointerdown): the card must
+    // not slide under a click in progress and swallow it.
+    const events = ['pointerup', 'keyup', 'scroll'] as const;
+    let timer = 0;
     const first = () => {
-      setOpen(true);
       for (const name of events) removeEventListener(name, first);
+      timer = window.setTimeout(() => setOpen(true), 600);
     };
     for (const name of events) addEventListener(name, first, {passive: true});
     return () => {
       window.removeEventListener(consentEvent, reopen);
+      window.clearTimeout(timer);
       for (const name of events) removeEventListener(name, first);
     };
   }, [measurementId]);
@@ -120,19 +124,25 @@ export function CookieConsent({measurementId, copy, privacyHref}: {
   };
 
   if (!open) return null;
+  // A small card (v2, 2026-12-13): a question, one line on why, two equal buttons
+  // (refusing is as easy as accepting). Bottom-left on desktop: Netlify's free-plan
+  // badge holds the bottom-right corner. Phones: full width, above the bottom bar.
   return (
     <section
-      aria-label={copy.label}
-      className="glass-light fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md items-center gap-2 rounded-card py-2 pl-4 pr-2 shadow-e2 transition-[bottom] duration-(--duration-fade) ease-light max-lg:[body:has([data-bottom-bar][data-shown])_&]:bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4.5rem)] lg:inset-x-auto lg:bottom-4 lg:left-4 lg:mx-0 lg:max-w-none [html:has(dialog[open])_&]:hidden"
+      aria-labelledby="cookie-titlu"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md animate-[intro-rise_var(--duration-open)_var(--ease-light)_both] rounded-card border border-hairline bg-surface px-4 pb-3.5 pt-3.5 shadow-e3 transition-[bottom] duration-(--duration-fade) ease-light motion-reduce:animate-none max-lg:[body:has([data-bottom-bar][data-shown])_&]:bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4.5rem)] lg:inset-x-auto lg:bottom-5 lg:left-5 lg:mx-0 lg:w-[23rem] lg:px-5 lg:pt-4 [html:has(dialog[open])_&]:hidden"
     >
-      <p className="min-w-0 flex-1 text-[0.8125rem] leading-[1.4] text-ink-soft md:text-caption md:leading-[1.4]">
-        {copy.text}{' '}
+      <p id="cookie-titlu" className="text-[0.9375rem] font-semibold leading-[1.35] text-ink">{copy.text}</p>
+      <p className="mt-1 text-caption leading-[1.45] text-ink-soft">
+        {copy.why}{' '}
         <Link href={privacyHref} className="font-semibold text-teal-700 underline underline-offset-[3px] hover:text-teal-900">{copy.more}</Link>
       </p>
-      <button type="button" onClick={() => choose('denied')}
-        className="btn min-h-10 flex-none px-3.5 text-[0.875rem] text-ink-soft hover:bg-teal-tint hover:text-ink">{copy.decline}</button>
-      <button type="button" onClick={() => choose('granted')}
-        className="btn btn-primary min-h-10 flex-none px-4 text-[0.875rem]">{copy.accept}</button>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button type="button" onClick={() => choose('denied')}
+          className="btn btn-quiet min-h-10 px-3 text-[0.875rem]">{copy.decline}</button>
+        <button type="button" onClick={() => choose('granted')}
+          className="btn btn-primary min-h-10 px-3 text-[0.875rem]">{copy.accept}</button>
+      </div>
     </section>
   );
 }

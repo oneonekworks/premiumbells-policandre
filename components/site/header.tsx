@@ -41,11 +41,14 @@ export function SiteHeader({lang, dictionary, shell}: {lang: Lang; dictionary: D
 
         <div className="hidden items-center gap-1.5 lg:flex">
           {languageToggle}
-          <a href={phone.href} className="btn btn-primary btn-sm works:bg-transparent works:text-teal-900 works:shadow-[inset_0_0_0_1px_rgb(11_58_54/0.35)] works:hover:bg-white">{phone.display}</a>
+          {/* Outlined, not filled (2026-12-13): the header stays calm; filled teal is kept for "Cereți o ofertă". */}
+          <a href={phone.href} className="btn btn-sm gap-2 bg-transparent text-teal-900 shadow-[inset_0_0_0_1px_rgb(11_58_54/0.35)] hover:bg-teal-tint works:hover:bg-white">
+            <PhoneV6Icon className="size-3.5" />{phone.display}
+          </a>
         </div>
 
         <div className="flex gap-1 lg:hidden">
-          <a href={phone.href} className="btn-icon bg-teal-900 text-white hover:bg-teal-950 works:bg-transparent works:text-teal-900 works:shadow-[inset_0_0_0_1px_rgb(11_58_54/0.35)] works:hover:bg-white">
+          <a href={phone.href} className="btn-icon bg-transparent text-teal-900 shadow-[inset_0_0_0_1px_rgb(11_58_54/0.35)] hover:bg-teal-tint works:hover:bg-white">
             <PhoneV6Icon className="size-4.5" />
             <span className="sr-only">{dictionary.offer.call}: {phone.display}</span>
           </a>
